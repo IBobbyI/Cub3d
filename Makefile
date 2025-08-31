@@ -6,7 +6,7 @@
 #    By: boschwie <boschwie@student.42nice.fr>      +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/08/30 17:30:27 by boschwie          #+#    #+#              #
-#    Updated: 2025/08/30 17:42:36 by boschwie         ###   ########.fr        #
+#    Updated: 2025/08/31 15:43:45 by boschwie         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -32,12 +32,13 @@ SRC			:= $(SRC:%=$(SRC_DIR)/%)
 
 INC			:= inc
 
-# LIB			:= $(MLX_DIR)
-# LIB_TARGET	:= .a
+MLX_REPO	:= https://github.com/42Paris/minilibx-linux.git
+MLX_DIR		:= mlx_linux
+MLX_TARGET	:= $(MLX_DIR)/libmlx_Linux.a
+MLXFLAGS	:= -L $(MLX_DIR) -lmlx_Linux -lX11 -lXext
 
-MLX_REPO = https://github.com/42Paris/minilibx-linux.git
-MLX_DIR = mlx_linux
-MLXFLAGS = -L $(MLX_DIR) -lmlx_Linux -lX11 -lXext -L$(LIB_D) -lft
+LIBS		:= $(MLX_TARGET)
+LIB_DIRS	:= $(MLX_DIR)
 
 BUILD_DIR	:= build
 OBJ			:= $(SRC:$(SRC_DIR)/%.c=$(BUILD_DIR)/%.o)
@@ -46,25 +47,18 @@ CC			:= cc
 CFLAGS		:= -Wall -Wextra -Werror -g3
 CPPFLAGS	:= $(INC:%=-I%)
 
-LDFLAGS		:= $(addprefix -L,$(dir $(LIB_TARGET)))
-LDLIBS		:= $(addprefix -l,$(LIB))
+LDFLAGS		:= -L $(LIB_DIRS)
+LDLIBS		:= $(MLX_FLAGS)
 
 MAKEFLAGS	+= --silent --no-print-directory
 
 all		: $(NAME)
 
-$(MLX_DIR):
-		printf "%-50b" \
-		"Compiling $(BOLD)$@... $(DEFAULT)"
-		git clone $(MLX_REPO) $(MLX_DIR)
-		@$(MAKE) -C $(MLX_DIR)
-		echo "$(GREEN)$(DONE)$(DEFAULT)"
-
-# $(LIB_TARGET):
-# 	printf "%-50b" "Compiling $(@F)... "
-# 	$(MAKE) -C $(@D) > /dev/null
-# 	touch $@
-# 	echo "$(GREEN)$(DONE)$(DEFAULT)"
+$(MLX_TARGET):
+	printf "%-50b" "Compiling $(BOLD)MiniLibX... $(DEFAULT)"
+	git clone $(MLX_REPO) $(MLX_DIR) 2> /dev/null
+	$(MAKE) -C $(MLX_DIR) > /dev/null 2>&1
+	echo "$(GREEN)$(DONE)$(DEFAULT)"
 
 $(BUILD_DIR)/%.o: $(SRC_DIR)/%.c
 	printf "%-50b" \
@@ -73,7 +67,7 @@ $(BUILD_DIR)/%.o: $(SRC_DIR)/%.c
 	$(CC) $(CFLAGS) $(CPPFLAGS) -o $@ -c $<
 	echo "$(GREEN)$(DONE)$(DEFAULT)"
 
-$(NAME): $(MLX_DIR) $(OBJ)
+$(NAME): $(LIBS) $(OBJ)
 	printf "%-50b" \
 		"Compiling $(BOLD)$@... $(DEFAULT)"
 	$(CC) $(LDFLAGS) $(OBJ) $(LDLIBS) -o $(NAME)
@@ -83,12 +77,13 @@ bonus	: all
 
 clean	:
 	printf "%-55b" "$(RED)Deleting $(BOLD)objects... $(DEFAULT)"
-	rm -rf $(BUILD_DIR) $(MLX_DIR)
+	rm -rf $(BUILD_DIR)
+	make clean -C $(LIB_DIRS) > /dev/null
 	echo "$(GREEN)$(DONE)$(DEFAULT)"
 
 fclean	: clean
 	printf "%-55b" "$(RED)Deleting $(BOLD)executables... $(DEFAULT)"
-	rm -f $(NAME)
+	rm -rf $(NAME) $(LIB_DIRS)
 	echo "$(GREEN)$(DONE)$(DEFAULT)"
 
 re		: fclean all
