@@ -6,7 +6,7 @@
 #    By: boschwie <boschwie@student.42nice.fr>      +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/08/30 17:30:27 by boschwie          #+#    #+#              #
-#    Updated: 2025/08/31 15:43:45 by boschwie         ###   ########.fr        #
+#    Updated: 2025/08/31 15:54:47 by boschwie         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -78,12 +78,17 @@ bonus	: all
 clean	:
 	printf "%-55b" "$(RED)Deleting $(BOLD)objects... $(DEFAULT)"
 	rm -rf $(BUILD_DIR)
-	make clean -C $(LIB_DIRS) > /dev/null
+	@if [ -d "$(LIB_DIRS)" ]; then \
+		$(MAKE) clean -C $(LIB_DIRS) > /dev/null; \
+	fi
 	echo "$(GREEN)$(DONE)$(DEFAULT)"
 
 fclean	: clean
 	printf "%-55b" "$(RED)Deleting $(BOLD)executables... $(DEFAULT)"
-	rm -rf $(NAME) $(LIB_DIRS)
+	@if [ -d "$(LIB_DIRS)" ]; then \
+		rm -rf $(LIB_DIRS); \
+	fi
+	rm -f $(NAME)
 	echo "$(GREEN)$(DONE)$(DEFAULT)"
 
 re		: fclean all
