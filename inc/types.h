@@ -1,0 +1,54 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   types.h                                            :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: boschwie <boschwie@student.42nice.fr>      +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/08/31 18:01:00 by boschwie          #+#    #+#             */
+/*   Updated: 2025/08/31 18:08:43 by boschwie         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#ifndef CUBE_H
+# define CUBE_H
+
+typedef struct s_ctxt
+{
+	struct s_mlx	mlx;
+	struct s_game	game;
+}			t_ctxt;
+
+typedef struct s_mlx
+{
+	void		*mlx;
+	void		*mlx_win;
+	void		*img;
+	char		*addr;
+	int			bits_per_pixel;
+	int			line_length;
+	int			endian;
+}				t_mlx;
+
+typedef struct s_game
+{
+	int				height;
+	int				width;
+	char			**map;
+	char			**map_dup;
+	t_pos			starting_position;
+}			t_game;
+
+typedef struct s_pos
+{
+	float	x;
+	float	y;
+	float	z;
+}			t_pos;
+
+typedef struct s_player
+{
+	struct s_pos	player_pos;
+}			s_pos;
+
+#endif	/*CUBE_H*/

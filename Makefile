@@ -6,7 +6,7 @@
 #    By: boschwie <boschwie@student.42nice.fr>      +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/08/30 17:30:27 by boschwie          #+#    #+#              #
-#    Updated: 2025/08/31 15:54:47 by boschwie         ###   ########.fr        #
+#    Updated: 2025/08/31 18:21:50 by boschwie         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -27,6 +27,8 @@ NAME		:= cub3D
 
 SRC_DIR		:= src
 SRC			:= main.c	\
+			   utils.c	\
+			   error.c	\
 
 SRC			:= $(SRC:%=$(SRC_DIR)/%)
 
