@@ -6,15 +6,42 @@
 /*   By: boschwie <boschwie@student.42nice.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/01 16:24:28 by boschwie          #+#    #+#             */
-/*   Updated: 2025/09/01 16:38:44 by boschwie         ###   ########.fr       */
+/*   Updated: 2025/09/01 18:07:40 by boschwie         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
+#include <fcntl.h>
+
 #include "cube.h"
+#include "helpers.h"
+
+int	check_extension(char *filename)
+{
+	size_t	len;
+	int		fd;
+	char	buf;
+
+	len = str_len(filename);
+	if (filename[len - 1] != 'b' || filename[len - 2] != 'u' || \
+	filename[len - 3] != 'c' || filename[len - 4] != '.')
+		return (-1);
+	fd = open(filename, O_RDONLY);
+	if (fd == -1)
+		return (-1);
+	if (read(fd, &buf, 0) == -1 || read(fd, &buf, 1) == 0)
+		return (-1);
+	close(fd);
+	return (0);
+}
 
 int	validate_arguments(char *filename)
 {
 	if (!filename)
 		return (1);
+	if (check_extension(filename))
+	{
+		basic_error("File has wrong extension");
+		return (1);
+	}
 	return (0);
 }

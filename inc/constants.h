@@ -6,7 +6,7 @@
 /*   By: boschwie <boschwie@student.42nice.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/31 18:02:04 by boschwie          #+#    #+#             */
-/*   Updated: 2025/09/01 16:15:30 by boschwie         ###   ########.fr       */
+/*   Updated: 2025/09/01 16:53:25 by boschwie         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,9 +23,9 @@
  * Key constants
 */
 # define ESC 65307
-# define W 119
-# define A 97
-# define S 115
-# define D 100
+# define UP 119
+# define LEFT 97
+# define DOWN 115
+# define RIGHT 100
 
 #endif	/*CONSTANTS_H*/

@@ -6,12 +6,13 @@
 /*   By: boschwie <boschwie@student.42nice.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/30 17:34:27 by boschwie          #+#    #+#             */
-/*   Updated: 2025/09/01 16:36:43 by boschwie         ###   ########.fr       */
+/*   Updated: 2025/09/01 18:07:11 by boschwie         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "cube.h"
 #include "types.h"
+#include "helpers.h"
 
 int	main(int ac, char **av)
 {
@@ -30,7 +31,8 @@ int	main(int ac, char **av)
 	if (!error)
 	{
 		initialize_mlx(av[1], ctxt);
-		mlx_hook(ctxt->mlx.mlx_win, 17, 0, &free_mlx, ctxt);
+		mlx_hook(ctxt->mlx.mlx_win, 2, 1, key_handler, ctxt);
+		mlx_hook(ctxt->mlx.mlx_win, 17, 0, free_mlx, ctxt);
 		mlx_loop(ctxt->mlx.mlx);
 	}
 	free(ctxt);
