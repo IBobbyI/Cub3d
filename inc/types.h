@@ -6,7 +6,7 @@
 /*   By: boschwie <boschwie@student.42nice.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/31 18:01:00 by boschwie          #+#    #+#             */
-/*   Updated: 2025/09/01 16:29:33 by boschwie         ###   ########.fr       */
+/*   Updated: 2025/09/01 18:32:30 by boschwie         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -44,7 +44,7 @@ typedef struct s_player
 {
 	struct s_pos	player_pos;
 	struct s_pos	player_dir;
-}			s_pos;
+}			t_player;
 
 typedef struct s_context
 {

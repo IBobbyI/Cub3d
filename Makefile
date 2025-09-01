@@ -6,7 +6,7 @@
 #    By: boschwie <boschwie@student.42nice.fr>      +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/08/30 17:30:27 by boschwie          #+#    #+#              #
-#    Updated: 2025/09/01 18:03:37 by boschwie         ###   ########.fr        #
+#    Updated: 2025/09/01 18:31:41 by boschwie         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -108,8 +108,16 @@ runv	: all
 		./$(NAME)
 
 norm   :
-	norminette -R CheckForbiddenSourceHeader $(SRC) $(INC)		\
-	| grep -Ew "\w*.c: E|Error" --color="always"
-
+	@printf "%-55b" "Checking $(BOLD)Norminette $(DEFAULT)...";
+	@NORM_OUTPUT=$$(norminette -R CheckForbiddenSourceHeader $(SRC) $(INC) 2>&1); \
+	ERRORS=$$(echo "$$NORM_OUTPUT" | grep -Ew "\w*.c: E|Error" || true); \
+	if [ -n "$$ERRORS" ]; then \
+		echo ""; \
+		echo "$$ERRORS" | grep -Ew "\w*.c: E|Error" --color="always"; \
+	else \
+		echo "" ;\
+		printf "%-55b" "👏$(BOLD)$(GREEN) Norm is okay$(DEFAULT)"; \
+		echo "$(GREEN)$(DONE)$(DEFAULT)"; \
+	fi
 
 .PHONY: all bonus clean fclean re run runv norm
