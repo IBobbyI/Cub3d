@@ -6,18 +6,33 @@
 /*   By: boschwie <boschwie@student.42nice.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/30 17:34:27 by boschwie          #+#    #+#             */
-/*   Updated: 2025/08/31 18:22:50 by boschwie         ###   ########.fr       */
+/*   Updated: 2025/09/01 16:36:43 by boschwie         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "cube.h"
+#include "types.h"
 
 int	main(int ac, char **av)
 {
-	(void)av;
+	int			error;
+	t_context	*ctxt;
+
+	error = 0;
+	ctxt = malloc(sizeof(t_context));
 	if (ac != 2)
+	{
 		basic_error("Wrong number of arguments");
+		return (1);
+	}
 	else
-		printf("Hello world\n");
+		error = validate_arguments(av[1]);
+	if (!error)
+	{
+		initialize_mlx(av[1], ctxt);
+		mlx_hook(ctxt->mlx.mlx_win, 17, 0, &free_mlx, ctxt);
+		mlx_loop(ctxt->mlx.mlx);
+	}
+	free(ctxt);
 	return (0);
 }

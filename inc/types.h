@@ -6,18 +6,19 @@
 /*   By: boschwie <boschwie@student.42nice.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/31 18:01:00 by boschwie          #+#    #+#             */
-/*   Updated: 2025/08/31 18:08:43 by boschwie         ###   ########.fr       */
+/*   Updated: 2025/09/01 16:29:33 by boschwie         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#ifndef CUBE_H
-# define CUBE_H
+#ifndef TYPES_H
+# define TYPES_H
 
-typedef struct s_ctxt
+typedef struct s_pos
 {
-	struct s_mlx	mlx;
-	struct s_game	game;
-}			t_ctxt;
+	float	x;
+	float	y;
+	float	z;
+}			t_pos;
 
 typedef struct s_mlx
 {
@@ -36,19 +37,19 @@ typedef struct s_game
 	int				width;
 	char			**map;
 	char			**map_dup;
-	t_pos			starting_position;
+	struct s_pos	starting_position;
 }			t_game;
-
-typedef struct s_pos
-{
-	float	x;
-	float	y;
-	float	z;
-}			t_pos;
 
 typedef struct s_player
 {
 	struct s_pos	player_pos;
+	struct s_pos	player_dir;
 }			s_pos;
 
-#endif	/*CUBE_H*/
+typedef struct s_context
+{
+	struct s_mlx	mlx;
+	struct s_game	game;
+}			t_context;
+
+#endif	/*TYPES_H*/

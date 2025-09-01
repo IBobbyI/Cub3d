@@ -6,7 +6,7 @@
 #    By: boschwie <boschwie@student.42nice.fr>      +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/08/30 17:30:27 by boschwie          #+#    #+#              #
-#    Updated: 2025/08/31 18:21:50 by boschwie         ###   ########.fr        #
+#    Updated: 2025/09/01 16:35:01 by boschwie         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -29,6 +29,8 @@ SRC_DIR		:= src
 SRC			:= main.c	\
 			   utils.c	\
 			   error.c	\
+			   mlx.c	\
+			   arguments.c	\
 
 SRC			:= $(SRC:%=$(SRC_DIR)/%)
 
@@ -37,7 +39,7 @@ INC			:= inc
 MLX_REPO	:= https://github.com/42Paris/minilibx-linux.git
 MLX_DIR		:= mlx_linux
 MLX_TARGET	:= $(MLX_DIR)/libmlx_Linux.a
-MLXFLAGS	:= -L $(MLX_DIR) -lmlx_Linux -lX11 -lXext
+MLX_FLAGS	:= -L $(MLX_DIR) -lmlx_Linux -lX11 -lXext
 
 LIBS		:= $(MLX_TARGET)
 LIB_DIRS	:= $(MLX_DIR)
