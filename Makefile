@@ -6,7 +6,7 @@
 #    By: boschwie <boschwie@student.42nice.fr>      +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/08/30 17:30:27 by boschwie          #+#    #+#              #
-#    Updated: 2025/09/01 18:31:41 by boschwie         ###   ########.fr        #
+#    Updated: 2025/09/02 09:55:17 by boschwie         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -26,12 +26,14 @@ DONE		:= ✅
 NAME		:= cub3D
 
 SRC_DIR		:= src
-SRC			:= main.c			\
-			   helpers.c			\
-			   error.c			\
-			   mlx.c			\
-			   arguments.c		\
-			   key_handler.c	\
+SRC			:= main.c				\
+			   error.c				\
+			   mlx.c				\
+			   arguments.c			\
+			   key_handler.c		\
+			   \
+			   helpers/helpers.c	\
+			   helpers/split.c		\
 
 SRC			:= $(SRC:%=$(SRC_DIR)/%)
 

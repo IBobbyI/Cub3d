@@ -6,7 +6,7 @@
 /*   By: boschwie <boschwie@student.42nice.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/01 18:03:25 by boschwie          #+#    #+#             */
-/*   Updated: 2025/09/01 18:31:44 by boschwie         ###   ########.fr       */
+/*   Updated: 2025/09/02 09:53:49 by boschwie         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,7 +18,18 @@
 /* Basic error function */
 void		basic_error(char *msg);
 
+/* Character related helpers */
+int			is_whitespace(char c);
+
 /* String related functions */
 size_t		str_len(char *str);
+int			str_cmp(char *s1, char *s2);
+char		*str_trim(char *str);
+
+char		**split(char *s, char c);
+
+/* String array related functions */
+size_t		strarray_size(char **array);
+void		strarray_delete_all(char **array);
 
 #endif	/*HELPERS_H*/
