@@ -6,7 +6,7 @@
 /*   By: boschwie <boschwie@student.42nice.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/31 18:01:00 by boschwie          #+#    #+#             */
-/*   Updated: 2025/09/02 09:39:31 by boschwie         ###   ########.fr       */
+/*   Updated: 2025/09/02 10:36:31 by boschwie         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,6 +20,13 @@ typedef struct s_pos
 	float	y;
 	float	z;
 }			t_pos;
+
+/* Basic vector structure */
+typedef struct s_vec
+{
+	float	x;
+	float	y;
+}			t_vec;
 
 /* Contains info on retrieved texture data from input file */
 typedef struct s_texture
@@ -72,8 +79,8 @@ typedef struct s_game
 typedef struct s_player
 {
 	struct s_pos	pos;
-	struct s_pos	dir;
-	struct s_pos	plane;
+	struct s_vec	dir;
+	struct s_vec	plane;
 	float			move_speed;
 	float			rot_speed;
 }			t_player;
