@@ -9,6 +9,7 @@
 		"iterator": "c",
 		"string_view": "c",
 		"format": "c",
-		"span": "c"
+		"span": "c",
+		"types.h": "c"
 	}
 }

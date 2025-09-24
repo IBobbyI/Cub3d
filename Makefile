@@ -6,7 +6,7 @@
 #    By: boschwie <boschwie@student.42nice.fr>      +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/08/30 17:30:27 by boschwie          #+#    #+#              #
-#    Updated: 2025/09/24 12:09:25 by boschwie         ###   ########.fr        #
+#    Updated: 2025/09/24 14:10:44 by boschwie         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -22,6 +22,7 @@ YELL		:= \033[1;33m
 
 DONE		:= ✅
 
+ARGS		?= maps/subject.cub
 
 NAME		:= cub3d
 
@@ -30,6 +31,8 @@ SRC_DIR		:= src
 SRC			:= main.c					\
 			   error.c					\
 			   mlx.c					\
+			   init.c					\
+			   map.c					\
 			   arguments.c				\
 			   key_handler.c			\
 			   \
@@ -104,13 +107,13 @@ fclean	: clean
 re		: fclean all
 
 run		: all
-	./$(NAME)
+	./$(NAME) $(ARGS)
 
 runv	: all
 	valgrind \
 		--leak-check=full --show-leak-kinds=all --track-fds=all	\
-		--suppressions=valgrind.supp							\
-		./$(NAME)
+		--track-origins=yes	\
+		./$(NAME) $(ARGS)
 
 norm	:
 	printf "%-55b" "Checking $(BOLD)Norminette $(DEFAULT)...";

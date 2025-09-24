@@ -6,7 +6,7 @@
 /*   By: boschwie <boschwie@student.42nice.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/01 16:24:28 by boschwie          #+#    #+#             */
-/*   Updated: 2025/09/24 11:55:47 by boschwie         ###   ########.fr       */
+/*   Updated: 2025/09/24 14:16:51 by boschwie         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,18 +21,38 @@ int	check_extension(char *filename)
 	size_t	len;
 	int		fd;
 	char	buf;
+	int		n;
 
+	if (!filename)
+	{
+		basic_error("No file provided");
+		return (ERROR);
+	}
 	len = str_len(filename);
+	if (len < 4)
+	{
+		basic_error("Wrong file extension");
+		return (ERROR);
+	}
 	if (filename[len - 1] != 'b' || filename[len - 2] != 'u' || filename[len
 		- 3] != 'c' || filename[len - 4] != '.')
 	{
+		basic_error("Wrong file extension");
 		return (ERROR);
 	}
 	fd = open(filename, O_RDONLY);
 	if (fd == -1)
+	{
+		basic_error("Open failed");
 		return (ERROR);
-	if (read(fd, &buf, 0) == -1 || read(fd, &buf, 1) == 0)
+	}
+	n = read(fd, &buf, 1);
+	if (n == -1 || n == 0)
+	{
+		basic_error("Read failed");
+		close(fd);
 		return (ERROR);
+	}
 	close(fd);
 	return (SUCCESS);
 }
@@ -42,6 +62,8 @@ int	validate_arguments(char *filename)
 	if (!filename)
 		return (ERROR);
 	if (check_extension(filename))
+		return (ERROR);
+	if (get_textures(filename))
 		return (ERROR);
 	return (SUCCESS);
 }

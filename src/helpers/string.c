@@ -6,9 +6,11 @@
 /*   By: boschwie <boschwie@student.42nice.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/31 18:18:26 by boschwie          #+#    #+#             */
-/*   Updated: 2025/09/24 12:02:00 by boschwie         ###   ########.fr       */
+/*   Updated: 2025/09/24 13:55:49 by boschwie         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
+
+#include <stdlib.h>
 
 #include "cube.h"
 #include "constants.h"
