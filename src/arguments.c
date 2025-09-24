@@ -6,7 +6,7 @@
 /*   By: boschwie <boschwie@student.42nice.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/01 16:24:28 by boschwie          #+#    #+#             */
-/*   Updated: 2025/09/24 14:16:51 by boschwie         ###   ########.fr       */
+/*   Updated: 2025/09/24 15:33:08 by boschwie         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,8 +34,8 @@ int	check_extension(char *filename)
 		basic_error("Wrong file extension");
 		return (ERROR);
 	}
-	if (filename[len - 1] != 'b' || filename[len - 2] != 'u' || filename[len
-		- 3] != 'c' || filename[len - 4] != '.')
+	if (filename[len - 1] != 'b' || filename[len - 2] != 'u'
+		|| filename[len - 3] != 'c' || filename[len - 4] != '.')
 	{
 		basic_error("Wrong file extension");
 		return (ERROR);
@@ -57,13 +57,18 @@ int	check_extension(char *filename)
 	return (SUCCESS);
 }
 
-int	validate_arguments(char *filename)
+int	validate_arguments(t_context *ctxt, char *filename)
 {
 	if (!filename)
 		return (ERROR);
 	if (check_extension(filename))
 		return (ERROR);
-	if (get_textures(filename))
+	// if (!ctxt || ctxt->game)
+	// {
+	// 	basic_error("Intern structure failure");
+	// 	return (ERROR);
+	// }
+	if (get_textures(filename, &ctxt->game->map_info))
 		return (ERROR);
 	return (SUCCESS);
 }

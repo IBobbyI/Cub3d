@@ -6,7 +6,7 @@
 /*   By: boschwie <boschwie@student.42nice.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/31 18:02:04 by boschwie          #+#    #+#             */
-/*   Updated: 2025/09/24 11:54:38 by boschwie         ###   ########.fr       */
+/*   Updated: 2025/09/24 15:38:21 by boschwie         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -33,4 +33,4 @@
 # define DOWN		115
 # define RIGHT		100
 
-#endif	/*CONSTANTS_H*/
+#endif /* CONSTANTS_H */

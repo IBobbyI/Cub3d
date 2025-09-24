@@ -6,7 +6,7 @@
 #    By: boschwie <boschwie@student.42nice.fr>      +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/08/30 17:30:27 by boschwie          #+#    #+#              #
-#    Updated: 2025/09/24 14:10:44 by boschwie         ###   ########.fr        #
+#    Updated: 2025/09/24 15:58:19 by boschwie         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -30,7 +30,7 @@ SRC_DIR		:= src
 
 SRC			:= main.c					\
 			   error.c					\
-			   mlx.c					\
+			   free.c					\
 			   init.c					\
 			   map.c					\
 			   arguments.c				\
@@ -40,6 +40,10 @@ SRC			:= main.c					\
 			   helpers/split.c			\
 			   helpers/char.c			\
 			   helpers/string_array.c	\
+			   helpers/memory.c			\
+			\
+			   debug/debug.c			\
+			\
 
 SRC			:= $(SRC:%=$(SRC_DIR)/%)
 

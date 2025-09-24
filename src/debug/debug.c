@@ -1,0 +1,40 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   debug.c                                            :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: boschwie <boschwie@student.42nice.fr>      +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/09/24 15:36:09 by boschwie          #+#    #+#             */
+/*   Updated: 2025/09/24 16:18:06 by boschwie         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#include <stdio.h>
+
+#include "types.h"
+#include "debug.h"
+
+/* Print retrieved map info (textures, filename and colors) */
+void	print_map_info(t_game *game)
+{
+	const char	*names[4] = { "NO", "SO", "WE", "EA" };
+	const char	*path;
+	int			i;
+
+	if (!game)
+		return ;
+	printf("%s\n\n", PREF);
+	printf(" Map file     : %s\n",
+		game->map_info.filename ? game->map_info.filename : "(none)");
+	printf(" ------------------------------------------------------------\n");
+	for (i = 0; i < 4; ++i)
+	{
+		path = game->map_info.texures[i].path ? game->map_info.texures[i].path : "(none)";
+		printf(" Texture %-2s   : %s\n", names[i], path);
+	}
+	printf(" ------------------------------------------------------------\n");
+	printf(" Floor color  : #%06X\n", (unsigned int)game->map_info.floor_color);
+	printf(" Ceil  color  : #%06X\n", (unsigned int)game->map_info.ceiling_color);
+	printf("\n");
+}

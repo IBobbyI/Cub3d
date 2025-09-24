@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   mlx.c                                              :+:      :+:    :+:   */
+/*   free.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: boschwie <boschwie@student.42nice.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/01 16:08:44 by boschwie          #+#    #+#             */
-/*   Updated: 2025/09/24 14:31:43 by boschwie         ###   ########.fr       */
+/*   Updated: 2025/09/24 16:13:37 by boschwie         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,11 +16,9 @@
 #include "types.h"
 #include "constants.h"
 
-int	free_mlx(t_context *ctxt)
+void	free_mlx(t_context *ctxt)
 {
-	if (ctxt && ctxt->mlx)
-	{
-		if (ctxt->mlx->img)
+	if (ctxt->mlx->img)
 			mlx_destroy_image(ctxt->mlx->mlx, ctxt->mlx->img);
 		if (ctxt->mlx->mlx_win)
 			mlx_destroy_window(ctxt->mlx->mlx, ctxt->mlx->mlx_win);
@@ -29,8 +27,50 @@ int	free_mlx(t_context *ctxt)
 			mlx_destroy_display(ctxt->mlx->mlx);
 			free(ctxt->mlx->mlx);
 		}
+}
+
+/* Free any strings in a s_map_info */
+void	free_map_info(t_map_info *mi)
+{
+	int i;
+
+	if (!mi)
+		return ;
+	if (mi->filename)
+	{
+		free(mi->filename);
+		mi->filename = NULL;
+	}
+	i = 0;
+	while (i < 4)
+	{
+		if (mi->texures[i].path)
+		{
+			free(mi->texures[i].path);
+			mi->texures[i].path = NULL;
+		}
+		i++;
+	}
+	mi->floor_color = 0;
+	mi->ceiling_color = 0;
+}
+
+/* Free any data in mlx_structure */
+int	free_structs(t_context *ctxt)
+{
+	if (ctxt && ctxt->mlx)
+	{
+		free_mlx(ctxt);
 		free(ctxt->mlx);
+		ctxt->mlx = NULL;
+	}
+	if (ctxt && ctxt->game)
+	{
+		free_map_info(&ctxt->game->map_info);
+		free(ctxt->game);
+		ctxt->game = NULL;
 	}
 	free(ctxt);
+	ctxt = NULL;
 	exit (SUCCESS);
 }

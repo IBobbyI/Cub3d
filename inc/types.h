@@ -6,7 +6,7 @@
 /*   By: boschwie <boschwie@student.42nice.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/31 18:01:00 by boschwie          #+#    #+#             */
-/*   Updated: 2025/09/24 12:35:22 by boschwie         ###   ########.fr       */
+/*   Updated: 2025/09/24 15:38:41 by boschwie         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,6 +31,7 @@ typedef struct s_vec
 /* Contains info on retrieved texture data from input file */
 typedef struct s_texture
 {
+	char				*path;
 	void				*img;
 	char				*addr;
 	int					width;
@@ -70,7 +71,7 @@ typedef struct s_game
 	char				**map_dup;
 	struct s_pos		starting_position;
 	char				starting_direction;
-	struct	s_map_info	map_info;
+	struct s_map_info	map_info;
 }						t_game;
 
 /* Contains playr information */
@@ -91,4 +92,4 @@ typedef struct s_context
 	struct s_player		*player;
 }						t_context;
 
-#endif	/*TYPES_H*/
+#endif /* TYPES_H */

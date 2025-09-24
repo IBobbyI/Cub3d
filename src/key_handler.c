@@ -6,7 +6,7 @@
 /*   By: boschwie <boschwie@student.42nice.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/01 16:50:28 by boschwie          #+#    #+#             */
-/*   Updated: 2025/09/24 13:55:05 by boschwie         ###   ########.fr       */
+/*   Updated: 2025/09/24 16:09:00 by boschwie         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,7 +19,7 @@ int	key_handler(int key, t_context *ctxt)
 {
 	if (key == ESC)
 	{
-		free_mlx(ctxt);
+		free_structs(ctxt);
 	}
 	else if (key == UP)
 		printf("Pressed [UP]\n");
