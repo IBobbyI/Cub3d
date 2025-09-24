@@ -1,6 +1,7 @@
 Phase 1: Map Parsing and Validation
 
 	Step 1: Parse the .cub file format
+		Validate map extension ✅
 		Implement texture path parsing (NO, SO, WE, EA)
 		Parse floor and ceiling colors (F, C)
 		Extract the map data
