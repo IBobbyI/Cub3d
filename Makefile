@@ -6,7 +6,7 @@
 #    By: boschwie <boschwie@student.42nice.fr>      +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/08/30 17:30:27 by boschwie          #+#    #+#              #
-#    Updated: 2025/09/24 12:01:23 by boschwie         ###   ########.fr        #
+#    Updated: 2025/09/24 12:09:25 by boschwie         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -23,7 +23,7 @@ YELL		:= \033[1;33m
 DONE		:= ✅
 
 
-NAME		:= cub3D
+NAME		:= cub3d
 
 SRC_DIR		:= src
 
