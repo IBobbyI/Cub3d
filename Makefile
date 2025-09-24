@@ -6,7 +6,7 @@
 #    By: boschwie <boschwie@student.42nice.fr>      +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/08/30 17:30:27 by boschwie          #+#    #+#              #
-#    Updated: 2025/09/02 09:55:17 by boschwie         ###   ########.fr        #
+#    Updated: 2025/09/24 12:01:23 by boschwie         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -26,14 +26,17 @@ DONE		:= ✅
 NAME		:= cub3D
 
 SRC_DIR		:= src
-SRC			:= main.c				\
-			   error.c				\
-			   mlx.c				\
-			   arguments.c			\
-			   key_handler.c		\
+
+SRC			:= main.c					\
+			   error.c					\
+			   mlx.c					\
+			   arguments.c				\
+			   key_handler.c			\
 			   \
-			   helpers/helpers.c	\
-			   helpers/split.c		\
+			   helpers/string.c			\
+			   helpers/split.c			\
+			   helpers/char.c			\
+			   helpers/string_array.c	\
 
 SRC			:= $(SRC:%=$(SRC_DIR)/%)
 
@@ -109,9 +112,9 @@ runv	: all
 		--suppressions=valgrind.supp							\
 		./$(NAME)
 
-norm   :
-	@printf "%-55b" "Checking $(BOLD)Norminette $(DEFAULT)...";
-	@NORM_OUTPUT=$$(norminette -R CheckForbiddenSourceHeader $(SRC) $(INC) 2>&1); \
+norm	:
+	printf "%-55b" "Checking $(BOLD)Norminette $(DEFAULT)...";
+	NORM_OUTPUT=$$(norminette -R CheckForbiddenSourceHeader $(SRC_DIR) $(INC) 2>&1); \
 	ERRORS=$$(echo "$$NORM_OUTPUT" | grep -Ew "\w*.c: E|Error" || true); \
 	if [ -n "$$ERRORS" ]; then \
 		echo ""; \

@@ -1,16 +1,18 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   helpers.c                                          :+:      :+:    :+:   */
+/*   string.c                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: boschwie <boschwie@student.42nice.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/31 18:18:26 by boschwie          #+#    #+#             */
-/*   Updated: 2025/09/02 10:01:09 by boschwie         ###   ########.fr       */
+/*   Updated: 2025/09/24 12:02:00 by boschwie         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "cube.h"
+#include "constants.h"
+#include "helpers.h"
 
 /* Returns the length of a string */
 size_t	str_len(char *str)
@@ -19,7 +21,7 @@ size_t	str_len(char *str)
 
 	i = 0;
 	if (!str || !str[0])
-		return (0);
+		return (SUCCESS);
 	while (str[i])
 		i++;
 	return (i);
@@ -38,12 +40,6 @@ int	str_cmp(char *s1, char *s2)
 	while (s1[i] && s2[i] && s1[i] == s2[i])
 		i++;
 	return (s1[i] - s2[i]);
-}
-
-/* Takes a character as argument and checks if it is a whitespace or not */
-int	is_whitespace(char c)
-{
-	return (c == ' ' || c == '\t' || c == '\n' || c == '\r');
 }
 
 /* Function that allocates a new string that will take
@@ -74,30 +70,4 @@ char	*str_trim(char *str)
 		result[i] = start[i];
 	result[i] = '\0';
 	return (result);
-}
-
-/* Function that returns the number of strings in a string array */
-size_t	strarray_size(char **array)
-{
-	size_t	i;
-
-	i = 0;
-	while (array[i])
-		i++;
-	return (i);
-}
-
-/* Free function that frees a string array fully and frees
- * the initial pointer as well*/
-void	strarray_delete_all(char **array)
-{
-	size_t	i;
-
-	i = 0;
-	while (array[i])
-	{
-		free(array[i]);
-		i++;
-	}
-	free(array);
 }

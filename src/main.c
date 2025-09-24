@@ -6,13 +6,14 @@
 /*   By: boschwie <boschwie@student.42nice.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/30 17:34:27 by boschwie          #+#    #+#             */
-/*   Updated: 2025/09/01 18:07:11 by boschwie         ###   ########.fr       */
+/*   Updated: 2025/09/24 11:55:01 by boschwie         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "cube.h"
 #include "types.h"
 #include "helpers.h"
+#include "constants.h"
 
 int	main(int ac, char **av)
 {
@@ -23,8 +24,8 @@ int	main(int ac, char **av)
 	ctxt = malloc(sizeof(t_context));
 	if (ac != 2)
 	{
-		basic_error("Wrong number of arguments");
-		return (1);
+		basic_error("Expecting path to map file");
+		return (ERROR);
 	}
 	else
 		error = validate_arguments(av[1]);
@@ -36,5 +37,5 @@ int	main(int ac, char **av)
 		mlx_loop(ctxt->mlx.mlx);
 	}
 	free(ctxt);
-	return (0);
+	return (SUCCESS);
 }

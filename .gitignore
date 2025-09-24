@@ -3,7 +3,10 @@ build/
 *.o
 
 # Executable
-minishell
+cub3d
+
+#MinilibX
+mlx_linux/
 
 # Docs
 #doc/
