@@ -6,7 +6,7 @@
 /*   By: boschwie <boschwie@student.42nice.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/31 17:57:21 by boschwie          #+#    #+#             */
-/*   Updated: 2025/09/24 16:07:12 by boschwie         ###   ########.fr       */
+/*   Updated: 2025/10/05 16:24:59 by boschwie         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,7 +14,7 @@
 # define CUBE_H
 
 # include <../mlx_linux/mlx.h>
-
+# include <unistd.h>
 # include "types.h"
 
 /* Structure initialization */
@@ -25,7 +25,9 @@ int			initialize_mlx(char *filename, t_context *ctxt);
 
 /* Argument validation and Parsing */
 int			validate_arguments(t_context *ctxt, char *filename);
+int			get_map(char *filename, struct s_game *game);
 int			get_textures(char *filename, t_map_info *map_info);
+int			append_char(char **buf, size_t *len, size_t *cap, char c);
 
 /* Free structures */
 int			free_structs(t_context *ctxt);

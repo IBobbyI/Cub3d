@@ -6,7 +6,7 @@
 /*   By: boschwie <boschwie@student.42nice.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/31 18:18:26 by boschwie          #+#    #+#             */
-/*   Updated: 2025/09/24 13:55:49 by boschwie         ###   ########.fr       */
+/*   Updated: 2025/10/05 16:13:28 by boschwie         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -72,4 +72,27 @@ char	*str_trim(char *str)
 		result[i] = start[i];
 	result[i] = '\0';
 	return (result);
+}
+
+/* Duplicate using workspace helper */
+char	*str_dup(const char *s)
+{
+	size_t	i;
+	size_t	len;
+	char	*dup;
+
+	if (!s)
+		return (NULL);
+	len = str_len((char *)s);
+	dup = malloc(len + 1);
+	if (!dup)
+		return (NULL);
+	i = 0;
+	while (i < len)
+	{
+		dup[i] = s[i];
+		i++;
+	}
+	dup[i] = '\0';
+	return (dup);
 }

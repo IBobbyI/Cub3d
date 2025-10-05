@@ -6,7 +6,7 @@
 /*   By: boschwie <boschwie@student.42nice.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/01 18:03:25 by boschwie          #+#    #+#             */
-/*   Updated: 2025/09/24 15:51:00 by boschwie         ###   ########.fr       */
+/*   Updated: 2025/10/05 16:13:44 by boschwie         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,6 +25,7 @@ int			is_whitespace(char c);
 size_t		str_len(char *str);
 int			str_cmp(char *s1, char *s2);
 char		*str_trim(char *str);
+char		*str_dup(const char *s);
 
 /* Memory management functions */
 void		*mem_set(void *s, int c, size_t n);

@@ -6,7 +6,7 @@
 /*   By: boschwie <boschwie@student.42nice.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/24 12:22:32 by boschwie          #+#    #+#             */
-/*   Updated: 2025/09/24 15:56:48 by boschwie         ###   ########.fr       */
+/*   Updated: 2025/10/05 16:13:16 by boschwie         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,7 +18,6 @@
 #include "cube.h"
 #include "helpers.h"
 
-/* No globals: fill provided t_map_info */
 static int	texture_index(char *key)
 {
 	if (!key)
@@ -34,31 +33,8 @@ static int	texture_index(char *key)
 	return (-1);
 }
 
-/* Duplicate using workspace helper str_len and manual copy (no strlen/memcpy) */
-static char	*str_dup(const char *s)
-{
-	size_t	i;
-	size_t	len;
-	char	*dup;
-
-	if (!s)
-		return (NULL);
-	len = str_len((char *)s);
-	dup = malloc(len + 1);
-	if (!dup)
-		return (NULL);
-	i = 0;
-	while (i < len)
-	{
-		dup[i] = s[i];
-		i++;
-	}
-	dup[i] = '\0';
-	return (dup);
-}
-
 /* Append single char into growing buffer (caller maintains len/cap) */
-static int	append_char(char **buf, size_t *len, size_t *cap, char c)
+int	append_char(char **buf, size_t *len, size_t *cap, char c)
 {
 	char	*new;
 	size_t	i;
@@ -123,7 +99,7 @@ static int	process_line(char *line, struct s_map_info *map_info, int *found)
 }
 
 /* Parse the file, extract the 4 texture paths (NO, SO, WE, EA).
- * Fill the provided map_info structure. Uses open/read/close only.
+ * Fill the provided map_info structure.
  */
 int	get_textures(char *filename, struct s_map_info *map_info)
 {

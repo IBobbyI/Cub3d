@@ -6,7 +6,7 @@
 /*   By: boschwie <boschwie@student.42nice.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/24 15:36:09 by boschwie          #+#    #+#             */
-/*   Updated: 2025/09/24 16:18:06 by boschwie         ###   ########.fr       */
+/*   Updated: 2025/10/05 16:22:15 by boschwie         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,6 +21,8 @@ void	print_map_info(t_game *game)
 	const char	*names[4] = { "NO", "SO", "WE", "EA" };
 	const char	*path;
 	int			i;
+	size_t		r;
+	char		*row;
 
 	if (!game)
 		return ;
@@ -37,4 +39,20 @@ void	print_map_info(t_game *game)
 	printf(" Floor color  : #%06X\n", (unsigned int)game->map_info.floor_color);
 	printf(" Ceil  color  : #%06X\n", (unsigned int)game->map_info.ceiling_color);
 	printf("\n");
+	 if (!game->map)
+	{
+		printf(" Map not loaded\n");
+		return ;
+	}
+	printf(" Map (%d x %d):\n", game->height, game->width);
+	r = 0;
+	while (r < (size_t)game->height)
+	{
+		row = game->map[r];
+		if (row)
+			printf(" |%s|\n", row);
+		else
+			printf(" |%.*s|\n", game->width, "                                        ");
+		r++;
+	}
 }

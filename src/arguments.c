@@ -6,7 +6,7 @@
 /*   By: boschwie <boschwie@student.42nice.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/01 16:24:28 by boschwie          #+#    #+#             */
-/*   Updated: 2025/09/24 15:33:08 by boschwie         ###   ########.fr       */
+/*   Updated: 2025/10/05 16:24:24 by boschwie         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -63,12 +63,9 @@ int	validate_arguments(t_context *ctxt, char *filename)
 		return (ERROR);
 	if (check_extension(filename))
 		return (ERROR);
-	// if (!ctxt || ctxt->game)
-	// {
-	// 	basic_error("Intern structure failure");
-	// 	return (ERROR);
-	// }
 	if (get_textures(filename, &ctxt->game->map_info))
+		return (ERROR);
+	if (get_map(filename, ctxt->game))
 		return (ERROR);
 	return (SUCCESS);
 }

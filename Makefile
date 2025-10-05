@@ -6,7 +6,7 @@
 #    By: boschwie <boschwie@student.42nice.fr>      +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/08/30 17:30:27 by boschwie          #+#    #+#              #
-#    Updated: 2025/09/24 15:58:19 by boschwie         ###   ########.fr        #
+#    Updated: 2025/10/05 16:05:22 by boschwie         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -33,6 +33,7 @@ SRC			:= main.c					\
 			   free.c					\
 			   init.c					\
 			   map.c					\
+			   parse_map.c				\
 			   arguments.c				\
 			   key_handler.c			\
 			   \
