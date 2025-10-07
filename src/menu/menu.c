@@ -16,9 +16,52 @@
 #include "constants.h"
 #include "helpers.h"
 
+#define MENU_BG			"src/assets/menu/bg.xpm"
+#define MENU_TITLE		"src/assets/menu/title.xpm"
+#define MENU_ITEM_START	"src/assets/menu/item_start.xpm"
+#define MENU_ITEM_HELP	"src/assets/menu/item_help.xpm"
+#define MENU_ITEM_SET	"src/assets/menu/item_settings.xpm"
+#define MENU_ITEM_QUIT	"src/assets/menu/item_quit.xpm"
+#define MENU_SELECTOR	"src/assets/menu/selector.xpm"
+
 static void	draw_menu_line(t_context *ctxt, int x, int y, int color, char *text)
 {
 	mlx_string_put(ctxt->mlx->mlx, ctxt->mlx->mlx_win, x, y, color, text);
+}
+
+static int	load_menu_images(t_context *ctxt)
+{
+	int	ok;
+
+	ok = SUCCESS;
+	if (load_xpm_into_texture(ctxt->mlx, MENU_BG, &ctxt->menu.img_bg) == ERROR)
+		ok = ERROR;
+	if (load_xpm_into_texture(ctxt->mlx, MENU_TITLE, &ctxt->menu.img_title)
+		== ERROR)
+		ok = ERROR;
+	if (load_xpm_into_texture(ctxt->mlx, MENU_ITEM_START,
+			&ctxt->menu.img_item_start) == ERROR)
+		ok = ERROR;
+	if (load_xpm_into_texture(ctxt->mlx, MENU_ITEM_HELP,
+			&ctxt->menu.img_item_help) == ERROR)
+		ok = ERROR;
+	if (load_xpm_into_texture(ctxt->mlx, MENU_ITEM_SET,
+			&ctxt->menu.img_item_settings) == ERROR)
+		ok = ERROR;
+	if (load_xpm_into_texture(ctxt->mlx, MENU_ITEM_QUIT,
+			&ctxt->menu.img_item_quit) == ERROR)
+		ok = ERROR;
+	if (load_xpm_into_texture(ctxt->mlx, MENU_SELECTOR,
+			&ctxt->menu.img_selector) == ERROR)
+		ok = ERROR;
+	return (ok);
+}
+
+static int	items_images_ready(t_context *ctxt)
+{
+	return (ctxt->menu.img_item_start.img && ctxt->menu.img_item_help.img
+		&& ctxt->menu.img_item_settings.img && ctxt->menu.img_item_quit.img
+		&& ctxt->menu.img_selector.img);
 }
 
 int	init_menu(t_context *ctxt)
@@ -28,6 +71,7 @@ int	init_menu(t_context *ctxt)
 	ctxt->menu.page = MENU_MAIN;
 	ctxt->state = APP_MENU;
 	ctxt->texture_pack = 0;
+	load_menu_images(ctxt);
 	return (SUCCESS);
 }
 
@@ -75,6 +119,47 @@ static void	draw_main_selector(t_context *ctxt, int sel, int x, int y)
 		draw_menu_line(ctxt, x, y + 72, 0x00AAAAAA, "  Quit");
 }
 
+static void	draw_main_selector_images(t_context *ctxt, int sel, int x_hint, int y_start)
+{
+	(void)x_hint;
+	// Gather button sizes
+	const int w0 = ctxt->menu.img_item_start.width;
+	const int h0 = ctxt->menu.img_item_start.height;
+	const int w1 = ctxt->menu.img_item_help.width;
+	const int h1 = ctxt->menu.img_item_help.height;
+	const int w2 = ctxt->menu.img_item_settings.width;
+	const int h2 = ctxt->menu.img_item_settings.height;
+	const int w3 = ctxt->menu.img_item_quit.width;
+	const int h3 = ctxt->menu.img_item_quit.height;
+	// Dynamic spacing between buttons
+	const int gap = 24;
+	// Compute max width and centered X
+	int max_w = w0;
+	if (w1 > max_w) max_w = w1;
+	if (w2 > max_w) max_w = w2;
+	if (w3 > max_w) max_w = w3;
+	const int x = (WDW_WIDTH - max_w) / 2;
+	// Compute Y positions for each button row
+	int ys[4];
+	int y = y_start;
+	ys[0] = y;              y += h0 + gap;
+	ys[1] = y;              y += h1 + gap;
+	ys[2] = y;              y += h2 + gap;
+	ys[3] = y;
+	// Draw buttons
+	draw_texture(ctxt, &ctxt->menu.img_item_start,    x, ys[0]);
+	draw_texture(ctxt, &ctxt->menu.img_item_help,     x, ys[1]);
+	draw_texture(ctxt, &ctxt->menu.img_item_settings, x, ys[2]);
+	draw_texture(ctxt, &ctxt->menu.img_item_quit,     x, ys[3]);
+	// Draw selector to the left, vertically centered on selected row
+	const int sel_margin = 24;
+	const int sel_x = x - ctxt->menu.img_selector.width - sel_margin;
+	const int sel_y = ys[sel]
+		+ ((sel == 0 ? h0 : sel == 1 ? h1 : sel == 2 ? h2 : h3)
+			- ctxt->menu.img_selector.height) / 2;
+	draw_texture(ctxt, &ctxt->menu.img_selector, sel_x, sel_y);
+}
+
 static void	draw_start_selector(t_context *ctxt, int sel, int x, int y)
 {
 	if (sel == 0)
@@ -113,16 +198,44 @@ static void	draw_settings_page(t_context *ctxt, int x, int y)
 
 int	render_menu(t_context *ctxt)
 {
+	int	W;
+	int	H;
+	int	left;
+	int	top_title;
+	int	top_menu;
+
+	W = WDW_WIDTH;
+	H = WDW_HEIGHT;
+	left = W / 10;
+	top_title = H / 12;
+	top_menu = H / 6;
 	mlx_clear_window(ctxt->mlx->mlx, ctxt->mlx->mlx_win);
-	draw_menu_line(ctxt, 40, 40, 0x00FFCC00, "Cub3D - Menu");
+	if (ctxt->menu.img_bg.img)
+		draw_texture(ctxt, &ctxt->menu.img_bg, 0, 0);
+	int title_y = top_title;
+	if (ctxt->menu.img_title.img)
+	{
+		int title_x = (W - ctxt->menu.img_title.width) / 2;
+		draw_texture(ctxt, &ctxt->menu.img_title, title_x, title_y);
+	}
+	else
+		draw_menu_line(ctxt, left, top_title, 0x00FFCC00, "Cub3D - Menu");
+	int start_y = top_menu;
+	if (ctxt->menu.img_title.img)
+		start_y = title_y + ctxt->menu.img_title.height + 32;
 	if (ctxt->menu.page == MENU_MAIN)
-		draw_main_selector(ctxt, ctxt->menu.selected, 40, 100);
+	{
+		if (items_images_ready(ctxt))
+			draw_main_selector_images(ctxt, ctxt->menu.selected, W / 2, start_y);
+		else
+			draw_main_selector(ctxt, ctxt->menu.selected, left, top_menu);
+	}
 	else if (ctxt->menu.page == MENU_START)
-		draw_start_selector(ctxt, ctxt->menu.selected, 40, 100);
+		draw_start_selector(ctxt, ctxt->menu.selected, left, top_menu);
 	else if (ctxt->menu.page == MENU_HELP)
-		draw_help_page(ctxt, 40, 100);
+		draw_help_page(ctxt, left, top_menu);
 	else if (ctxt->menu.page == MENU_SETTINGS)
-		draw_settings_page(ctxt, 40, 100);
+		draw_settings_page(ctxt, left, top_menu);
 	return (SUCCESS);
 }
 

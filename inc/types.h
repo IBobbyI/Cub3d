@@ -6,7 +6,7 @@
 /*   By: boschwie <boschwie@student.42nice.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/31 18:01:00 by boschwie          #+#    #+#             */
-/*   Updated: 2025/10/07 15:44:35 by boschwie         ###   ########.fr       */
+/*   Updated: 2025/10/07 18:26:37 by boschwie         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -117,6 +117,13 @@ typedef	struct s_menu
 	int					open;
 	int					selected;
 	t_menu_page			page;
+	t_texture			img_bg;
+	t_texture			img_title;
+	t_texture			img_item_start;
+	t_texture			img_item_help;
+	t_texture			img_item_settings;
+	t_texture			img_item_quit;
+	t_texture			img_selector;
 }						t_menu;
 
 /* Main structure containing needed data for program to run */

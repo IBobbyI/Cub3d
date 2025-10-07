@@ -6,7 +6,7 @@
 #    By: boschwie <boschwie@student.42nice.fr>      +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/08/30 17:30:27 by boschwie          #+#    #+#              #
-#    Updated: 2025/10/07 16:00:59 by boschwie         ###   ########.fr        #
+#    Updated: 2025/10/07 18:33:11 by boschwie         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -45,6 +45,7 @@ SRC			:= main.c					\
 			   parsing/map_utils.c		\
 			\
 			   render/render.c			\
+			   render/texture.c			\
 			\
 			   helpers/string.c			\
 			   helpers/split.c			\

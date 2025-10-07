@@ -6,7 +6,7 @@
 /*   By: boschwie <boschwie@student.42nice.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/31 17:57:21 by boschwie          #+#    #+#             */
-/*   Updated: 2025/10/07 16:07:35 by boschwie         ###   ########.fr       */
+/*   Updated: 2025/10/07 18:27:24 by boschwie         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -49,6 +49,11 @@ int			push_line(char ***arr, size_t *count, size_t *cap,
 
 /* Rendering */
 int			render_game(t_context *ctxt);
+
+/* Textures (XPM) */
+int			load_xpm_into_texture(t_mlx *mlx, const char *path, t_texture *out);
+void		destroy_texture(t_mlx *mlx, t_texture *tex);
+int			draw_texture(t_context *ctxt, t_texture *tex, int x, int y);
 
 /* Free structures */
 int			free_structs(t_context *ctxt);
