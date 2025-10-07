@@ -6,7 +6,7 @@
 /*   By: boschwie <boschwie@student.42nice.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/24 12:22:32 by boschwie          #+#    #+#             */
-/*   Updated: 2025/10/07 10:19:36 by boschwie         ###   ########.fr       */
+/*   Updated: 2025/10/07 14:43:43 by boschwie         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -37,7 +37,7 @@ static int	texture_index(char *key)
 
 static int	set_texture(struct s_map_info *map_info, char **parts, int *found)
 {
-	int idx;
+	int	idx;
 
 	idx = texture_index(parts[0]);
 	if (idx >= 0)
@@ -58,9 +58,9 @@ static int	set_texture(struct s_map_info *map_info, char **parts, int *found)
 /* Process one logical line (no trailing newline) */
 static int	process_line(char *line, struct s_map_info *map_info, int *found)
 {
-	char *trimmed;
-	char **parts;
-	int rc;
+	char	*trimmed;
+	char	**parts;
+	int		rc;
 
 	trimmed = str_trim(line);
 	if (!trimmed)
@@ -98,10 +98,10 @@ static int	open_file(char *filename, int *fd)
 
 static int	process_file(int fd, struct s_map_info *map_info, int *found)
 {
-	char *line;
-	size_t line_len;
-	size_t line_cap;
-	int rc;
+	char	*line;
+	size_t	line_len;
+	size_t	line_cap;
+	int		rc;
 
 	line = NULL;
 	line_len = 0;
@@ -116,7 +116,7 @@ static int	process_file(int fd, struct s_map_info *map_info, int *found)
 			return (ERROR);
 		}
 		if (rc == 0)
-			break;
+			break ;
 		rc = process_line(line, map_info, found);
 		if (rc == ERROR)
 		{
@@ -125,7 +125,7 @@ static int	process_file(int fd, struct s_map_info *map_info, int *found)
 		}
 		line_len = 0;
 		if (*found >= 4)
-			break;
+			break ;
 	}
 	if (line)
 		free(line);
@@ -137,9 +137,9 @@ static int	process_file(int fd, struct s_map_info *map_info, int *found)
  */
 int	get_textures(char *filename, struct s_map_info *map_info)
 {
-	int fd;
-	int found;
-	int rc;
+	int	fd;
+	int	found;
+	int	rc;
 
 	if (!filename || !map_info)
 		return (ERROR);

@@ -6,7 +6,7 @@
 /*   By: boschwie <boschwie@student.42nice.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/01 16:08:44 by boschwie          #+#    #+#             */
-/*   Updated: 2025/09/24 16:13:37 by boschwie         ###   ########.fr       */
+/*   Updated: 2025/10/07 14:42:32 by boschwie         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,20 +19,20 @@
 void	free_mlx(t_context *ctxt)
 {
 	if (ctxt->mlx->img)
-			mlx_destroy_image(ctxt->mlx->mlx, ctxt->mlx->img);
-		if (ctxt->mlx->mlx_win)
-			mlx_destroy_window(ctxt->mlx->mlx, ctxt->mlx->mlx_win);
-		if (ctxt->mlx->mlx)
-		{
-			mlx_destroy_display(ctxt->mlx->mlx);
-			free(ctxt->mlx->mlx);
-		}
+		mlx_destroy_image(ctxt->mlx->mlx, ctxt->mlx->img);
+	if (ctxt->mlx->mlx_win)
+		mlx_destroy_window(ctxt->mlx->mlx, ctxt->mlx->mlx_win);
+	if (ctxt->mlx->mlx)
+	{
+		mlx_destroy_display(ctxt->mlx->mlx);
+		free(ctxt->mlx->mlx);
+	}
 }
 
 /* Free any strings in a s_map_info */
 void	free_map_info(t_map_info *mi)
 {
-	int i;
+	int	i;
 
 	if (!mi)
 		return ;

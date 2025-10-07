@@ -16,12 +16,12 @@
 #include "constants.h"
 #include "cube.h"
 
-int append_char(char **buf, size_t *len, size_t *cap, char c)
+int	append_char(char **buf, size_t *len, size_t *cap, char c)
 {
-	char *new;
-	size_t i;
-	size_t new_cap;
-	int rc;
+	char	*new;
+	size_t	i;
+	size_t	new_cap;
+	int		rc;
 
 	rc = SUCCESS;
 	if (*len + 1 >= *cap)
@@ -52,11 +52,11 @@ int append_char(char **buf, size_t *len, size_t *cap, char c)
 	return (rc);
 }
 
-int read_line(int fd, char **line, size_t *len, size_t *cap)
+int	read_line(int fd, char **line, size_t *len, size_t *cap)
 {
-	ssize_t nr;
-	char c;
-	int rc;
+	ssize_t	nr;
+	char	c;
+	int		rc;
 
 	while (1)
 	{

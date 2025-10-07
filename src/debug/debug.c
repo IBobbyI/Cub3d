@@ -6,7 +6,7 @@
 /*   By: boschwie <boschwie@student.42nice.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/24 15:36:09 by boschwie          #+#    #+#             */
-/*   Updated: 2025/10/05 16:22:15 by boschwie         ###   ########.fr       */
+/*   Updated: 2025/10/07 14:48:54 by boschwie         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,7 +18,7 @@
 /* Print retrieved map info (textures, filename and colors) */
 void	print_map_info(t_game *game)
 {
-	const char	*names[4] = { "NO", "SO", "WE", "EA" };
+	const char	*names[4] = {"NO", "SO", "WE", "EA"};
 	const char	*path;
 	int			i;
 	size_t		r;
@@ -32,14 +32,16 @@ void	print_map_info(t_game *game)
 	printf(" ------------------------------------------------------------\n");
 	for (i = 0; i < 4; ++i)
 	{
-		path = game->map_info.texures[i].path ? game->map_info.texures[i].path : "(none)";
+		path = game->map_info.texures[i].path ?
+		game->map_info.texures[i].path : "(none)";
 		printf(" Texture %-2s   : %s\n", names[i], path);
 	}
 	printf(" ------------------------------------------------------------\n");
 	printf(" Floor color  : #%06X\n", (unsigned int)game->map_info.floor_color);
-	printf(" Ceil  color  : #%06X\n", (unsigned int)game->map_info.ceiling_color);
+	printf(" Ceil  color  : #%06X\n",
+		(unsigned int)game->map_info.ceiling_color);
 	printf("\n");
-	 if (!game->map)
+	if (!game->map)
 	{
 		printf(" Map not loaded\n");
 		return ;
@@ -52,7 +54,8 @@ void	print_map_info(t_game *game)
 		if (row)
 			printf(" |%s|\n", row);
 		else
-			printf(" |%.*s|\n", game->width, "                                        ");
+			printf(" |%.*s|\n", game->width,
+				"                                        ");
 		r++;
 	}
 }
