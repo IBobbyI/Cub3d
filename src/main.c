@@ -6,7 +6,7 @@
 /*   By: boschwie <boschwie@student.42nice.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/30 17:34:27 by boschwie          #+#    #+#             */
-/*   Updated: 2025/10/07 15:00:48 by boschwie         ###   ########.fr       */
+/*   Updated: 2025/10/07 15:33:04 by boschwie         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,10 +21,8 @@
 
 int	main(int ac, char **av)
 {
-	int			error;
 	t_context	*ctxt;
 
-	error = 0;
 	ctxt = malloc(sizeof(t_context));
 	if (!ctxt)
 		return (ERROR);
@@ -45,23 +43,14 @@ int	main(int ac, char **av)
 		return (ERROR);
 	}
 	mem_set(ctxt->game, 0, sizeof(*(ctxt->game)));
-	if (ac != 2)
-	{
-		free_structs(ctxt);
-		free(ctxt);
-		basic_error("Expecting path to map file");
-		return (ERROR);
-	}
-	else
-		error = validate_arguments(ctxt, av[1]);
-	if (!error)
-	{
-		print_map_info(ctxt->game);
-		initialize_mlx(av[1], ctxt);
-		mlx_hook(ctxt->mlx->mlx_win, 2, 1, key_handler, ctxt);
-		mlx_hook(ctxt->mlx->mlx_win, 17, 0, free_structs, ctxt);
-		mlx_loop(ctxt->mlx->mlx);
-	}
+	initialize_mlx("Cub3D", ctxt);
+	if (ac == 2)
+		ctxt->pending_map_path = av[1];
+	init_menu(ctxt);
+	mlx_hook(ctxt->mlx->mlx_win, 2, 1, key_handler, ctxt);
+	mlx_hook(ctxt->mlx->mlx_win, 17, 0, free_structs, ctxt);
+	mlx_loop_hook(ctxt->mlx->mlx, app_loop, ctxt);
+	mlx_loop(ctxt->mlx->mlx);
 	free_structs(ctxt);
 	return (SUCCESS);
 }

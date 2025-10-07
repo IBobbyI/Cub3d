@@ -6,7 +6,7 @@
 /*   By: boschwie <boschwie@student.42nice.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/31 17:57:21 by boschwie          #+#    #+#             */
-/*   Updated: 2025/10/07 15:00:41 by boschwie         ###   ########.fr       */
+/*   Updated: 2025/10/07 16:00:07 by boschwie         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,23 +17,20 @@
 # include <unistd.h>
 # include "types.h"
 
-struct s_collect_state
-{
-	char	*line;
-	size_t	len;
-	size_t	cap;
-	char	**lines;
-	size_t	count;
-	size_t	caparr;
-	int		in_map;
-	size_t	maxw;
-};
-
 /* Structure initialization */
 void		initialize_ctxt(t_context *ctxt, t_game *game, t_player *player);
 
 /* Mlx related functions */
 int			initialize_mlx(char *filename, t_context *ctxt);
+
+/* App/menu loop and control */
+int			app_loop(t_context *ctxt);
+int			init_menu(t_context *ctxt);
+void		open_menu(t_context *ctxt);
+void		close_menu(t_context *ctxt);
+void		toggle_menu(t_context *ctxt);
+int			render_menu(t_context *ctxt);
+int			attempt_start_game(t_context *ctxt);
 
 /* Argument validation and Parsing */
 int			validate_arguments(t_context *ctxt, char *filename);
@@ -48,6 +45,9 @@ char		**collect_map_lines(const char *filename, size_t *out_count,
 int			is_map_line(const char *s);
 int			push_line(char ***arr, size_t *count, size_t *cap,
 				const char *line);
+
+/* Rendering */
+int			render_game(t_context *ctxt);
 
 /* Free structures */
 int			free_structs(t_context *ctxt);

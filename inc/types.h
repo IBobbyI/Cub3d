@@ -6,7 +6,7 @@
 /*   By: boschwie <boschwie@student.42nice.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/31 18:01:00 by boschwie          #+#    #+#             */
-/*   Updated: 2025/09/24 15:38:41 by boschwie         ###   ########.fr       */
+/*   Updated: 2025/10/07 15:44:35 by boschwie         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -53,6 +53,19 @@ typedef struct s_mlx
 	int					endian;
 }						t_mlx;
 
+/* Used to collect map info */
+struct s_collect_state
+{
+	char	*line;
+	size_t	len;
+	size_t	cap;
+	char	**lines;
+	size_t	count;
+	size_t	caparr;
+	int		in_map;
+	size_t	maxw;
+};
+
 /* Contains map info retrieved from input file */
 typedef struct s_map_info
 {
@@ -84,12 +97,38 @@ typedef struct s_player
 	float				rot_speed;
 }						t_player;
 
+typedef enum e_app_state
+{
+	APP_MENU,
+	APP_PLAYING,
+	APP_PAUSED
+}						t_app_state;
+
+typedef enum e_menu_page
+{
+	MENU_MAIN,
+	MENU_START,
+	MENU_HELP,
+	MENU_SETTINGS
+}						t_menu_page;
+
+typedef	struct s_menu
+{
+	int					open;
+	int					selected;
+	t_menu_page			page;
+}						t_menu;
+
 /* Main structure containing needed data for program to run */
 typedef struct s_context
 {
 	struct s_mlx		*mlx;
 	struct s_game		*game;
 	struct s_player		*player;
+	t_app_state			state;
+	struct s_menu		menu;
+	int					texture_pack;
+	char				*pending_map_path;
 }						t_context;
 
 #endif /* TYPES_H */
