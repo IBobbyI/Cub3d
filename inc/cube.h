@@ -6,7 +6,7 @@
 /*   By: boschwie <boschwie@student.42nice.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/31 17:57:21 by boschwie          #+#    #+#             */
-/*   Updated: 2025/10/07 16:00:07 by boschwie         ###   ########.fr       */
+/*   Updated: 2025/10/07 16:07:35 by boschwie         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,6 +30,7 @@ void		open_menu(t_context *ctxt);
 void		close_menu(t_context *ctxt);
 void		toggle_menu(t_context *ctxt);
 int			render_menu(t_context *ctxt);
+int			menu_handle_key(t_context *ctxt, int key);
 int			attempt_start_game(t_context *ctxt);
 
 /* Argument validation and Parsing */

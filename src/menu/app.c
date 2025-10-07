@@ -17,8 +17,6 @@
 
 static int	handle_menu_keys(t_context *ctxt, int key)
 {
-	extern int	menu_handle_key(t_context *, int);
-
 	return (menu_handle_key(ctxt, key));
 }
 
