@@ -6,7 +6,7 @@
 /*   By: boschwie <boschwie@student.42nice.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/31 18:02:04 by boschwie          #+#    #+#             */
-/*   Updated: 2025/09/24 15:38:21 by boschwie         ###   ########.fr       */
+/*   Updated: 2025/10/07 10:25:39 by boschwie         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,5 +32,9 @@
 # define LEFT		97
 # define DOWN		115
 # define RIGHT		100
+# define ARR_UP		65362
+# define ARR_LEFT	65361
+# define ARR_DOWN	65364
+# define ARR_RIGHT	65363
 
 #endif /* CONSTANTS_H */
