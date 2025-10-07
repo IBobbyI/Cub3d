@@ -59,6 +59,7 @@ int	push_line(char ***arr, size_t *count, size_t *cap, const char *line)
 		tmp = malloc(newcap * sizeof(char *));
 		if (!tmp)
 			return (ERROR);
+		mem_set(tmp, 0, newcap * sizeof(char *));
 		while (i < *count)
 		{
 			tmp[i] = (*arr)[i];
@@ -73,5 +74,6 @@ int	push_line(char ***arr, size_t *count, size_t *cap, const char *line)
 	if (!(*arr)[(*count)])
 		return (ERROR);
 	(*count)++;
+	(*arr)[(*count)] = NULL;
 	return (SUCCESS);
 }

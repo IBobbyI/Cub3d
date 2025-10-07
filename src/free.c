@@ -6,7 +6,7 @@
 /*   By: boschwie <boschwie@student.42nice.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/01 16:08:44 by boschwie          #+#    #+#             */
-/*   Updated: 2025/10/07 14:42:32 by boschwie         ###   ########.fr       */
+/*   Updated: 2025/10/07 15:00:26 by boschwie         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,6 +15,21 @@
 #include "cube.h"
 #include "types.h"
 #include "constants.h"
+
+void	free_map_grid(char **map, int height)
+{
+	int r;
+
+	if (!map)
+		return ;
+	r = 0;
+	while (r < height)
+	{
+		free(map[r]);
+		r++;
+	}
+	free(map);
+}
 
 void	free_mlx(t_context *ctxt)
 {
@@ -66,6 +81,7 @@ int	free_structs(t_context *ctxt)
 	}
 	if (ctxt && ctxt->game)
 	{
+		free_map_grid(ctxt->game->map, ctxt->game->height);
 		free_map_info(&ctxt->game->map_info);
 		free(ctxt->game);
 		ctxt->game = NULL;

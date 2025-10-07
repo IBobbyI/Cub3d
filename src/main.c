@@ -6,7 +6,7 @@
 /*   By: boschwie <boschwie@student.42nice.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/30 17:34:27 by boschwie          #+#    #+#             */
-/*   Updated: 2025/10/07 09:49:49 by boschwie         ###   ########.fr       */
+/*   Updated: 2025/10/07 15:00:48 by boschwie         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -62,7 +62,6 @@ int	main(int ac, char **av)
 		mlx_hook(ctxt->mlx->mlx_win, 17, 0, free_structs, ctxt);
 		mlx_loop(ctxt->mlx->mlx);
 	}
-	initialize_ctxt(ctxt, NULL, NULL);
 	free_structs(ctxt);
 	return (SUCCESS);
 }

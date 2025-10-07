@@ -6,7 +6,7 @@
 /*   By: boschwie <boschwie@student.42nice.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/24 15:36:09 by boschwie          #+#    #+#             */
-/*   Updated: 2025/10/07 14:48:54 by boschwie         ###   ########.fr       */
+/*   Updated: 2025/10/07 15:02:37 by boschwie         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,8 +32,8 @@ void	print_map_info(t_game *game)
 	printf(" ------------------------------------------------------------\n");
 	for (i = 0; i < 4; ++i)
 	{
-		path = game->map_info.texures[i].path ?
-		game->map_info.texures[i].path : "(none)";
+		path = game->map_info.texures[i].path
+			? game->map_info.texures[i].path : "(none)";
 		printf(" Texture %-2s   : %s\n", names[i], path);
 	}
 	printf(" ------------------------------------------------------------\n");

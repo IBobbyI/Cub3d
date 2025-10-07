@@ -6,7 +6,7 @@
 /*   By: boschwie <boschwie@student.42nice.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/31 17:57:21 by boschwie          #+#    #+#             */
-/*   Updated: 2025/10/07 14:46:33 by boschwie         ###   ########.fr       */
+/*   Updated: 2025/10/07 15:00:41 by boschwie         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -53,6 +53,7 @@ int			push_line(char ***arr, size_t *count, size_t *cap,
 int			free_structs(t_context *ctxt);
 void		free_mlx(t_context *ctxt);
 void		free_map_info(t_map_info *mi);
+void		free_map_grid(char **map, int height);
 
 /* Key handling */
 int			key_handler(int key, t_context *ctxt);
