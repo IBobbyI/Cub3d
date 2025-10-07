@@ -1,3 +1,0 @@
--I
-./inc
-./mlx_linux/
