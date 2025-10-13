@@ -15,14 +15,7 @@
 #include "cube.h"
 #include "constants.h"
 #include "helpers.h"
-
-#define MENU_BG			"src/assets/menu/bg.xpm"
-#define MENU_TITLE		"src/assets/menu/title.xpm"
-#define MENU_ITEM_START	"src/assets/menu/item_start.xpm"
-#define MENU_ITEM_HELP	"src/assets/menu/item_help.xpm"
-#define MENU_ITEM_SET	"src/assets/menu/item_settings.xpm"
-#define MENU_ITEM_QUIT	"src/assets/menu/item_quit.xpm"
-#define MENU_SELECTOR	"src/assets/menu/selector.xpm"
+#include "textures.h"
 
 static void	draw_menu_line(t_context *ctxt, int x, int y, int color, char *text)
 {
@@ -282,58 +275,6 @@ static void	set_menu_page(t_context *ctxt, t_menu_page page)
 	ctxt->menu.page = page;
 	ctxt->menu.selected = 0;
 }
-/*
- * For later usage, if we want to further customize the
- * game experience with different texture packs
- */
-// static void	apply_texture_pack_paths(t_context *ctxt)
-// {
-// 	const char	*no;
-// 	const char	*so;
-// 	const char	*we;
-// 	const char	*ea;
-// 	int			i;
-
-// 	no = NULL;
-// 	so = NULL;
-// 	we = NULL;
-// 	ea = NULL;
-// 	if (ctxt->texture_pack == 0)
-// 	{
-// 		no = "assets/pack1/no.xpm";
-// 		so = "assets/pack1/so.xpm";
-// 		we = "assets/pack1/we.xpm";
-// 		ea = "assets/pack1/ea.xpm";
-// 	}
-// 	else if (ctxt->texture_pack == 1)
-// 	{
-// 		no = "assets/pack2/no.xpm";
-// 		so = "assets/pack2/so.xpm";
-// 		we = "assets/pack2/we.xpm";
-// 		ea = "assets/pack2/ea.xpm";
-// 	}
-// 	else if (ctxt->texture_pack == 2)
-// 	{
-// 		no = "assets/pack3/no.xpm";
-// 		so = "assets/pack3/so.xpm";
-// 		we = "assets/pack3/we.xpm";
-// 		ea = "assets/pack3/ea.xpm";
-// 	}
-// 	i = 0;
-// 	while (i < 4)
-// 	{
-// 		if (ctxt->game->map_info.texures[i].path)
-// 		{
-// 			free(ctxt->game->map_info.texures[i].path);
-// 			ctxt->game->map_info.texures[i].path = NULL;
-// 		}
-// 		i++;
-// 	}
-// 	ctxt->game->map_info.texures[0].path = str_dup((char *)no);
-// 	ctxt->game->map_info.texures[1].path = str_dup((char *)so);
-// 	ctxt->game->map_info.texures[2].path = str_dup((char *)we);
-// 	ctxt->game->map_info.texures[3].path = str_dup((char *)ea);
-// }
 
 static int	select_main(t_context *ctxt)
 {
