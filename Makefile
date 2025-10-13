@@ -3,10 +3,10 @@
 #                                                         :::      ::::::::    #
 #    Makefile                                           :+:      :+:    :+:    #
 #                                                     +:+ +:+         +:+      #
-#    By: boschwie <boschwie@student.42nice.fr>      +#+  +:+       +#+         #
+#    By: rlarbi <rlarbi@student.42nice.fr>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/08/30 17:30:27 by boschwie          #+#    #+#              #
-#    Updated: 2025/10/13 10:46:40 by boschwie         ###   ########.fr        #
+#    Updated: 2025/10/13 12:48:32 by rlarbi           ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -24,7 +24,7 @@ DONE		:= ✅
 
 ARGS		?= maps/subject.cub
 
-NAME		:= cub3d
+NAME		:= cub3D
 
 SRC_DIR		:= src
 
