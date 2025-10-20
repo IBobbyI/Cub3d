@@ -6,7 +6,7 @@
 #    By: boschwie <boschwie@student.42nice.fr>      +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/08/30 17:30:27 by boschwie          #+#    #+#              #
-#    Updated: 2025/10/20 12:20:47 by boschwie         ###   ########.fr        #
+#    Updated: 2025/10/20 12:35:51 by boschwie         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -41,10 +41,8 @@ SRC			:= main.c					\
 			   parsing/map_utils.c		\
 			   \
 			   helpers/string.c			\
-			   helpers/split.c			\
 			   helpers/char.c			\
 			   helpers/string_array.c	\
-			   helpers/memory.c			\
 			\
 			   key_handler.c			\
 			\
