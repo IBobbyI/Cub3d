@@ -6,7 +6,7 @@
 /*   By: boschwie <boschwie@student.42nice.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/31 17:57:21 by boschwie          #+#    #+#             */
-/*   Updated: 2025/10/07 15:00:41 by boschwie         ###   ########.fr       */
+/*   Updated: 2025/10/26 18:55:56 by boschwie         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,6 +15,7 @@
 
 # include <../mlx_linux/mlx.h>
 # include <unistd.h>
+
 # include "types.h"
 
 struct s_collect_state
