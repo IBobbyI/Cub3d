@@ -1,26 +1,20 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   memory.c                                           :+:      :+:    :+:   */
+/*   isprint.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: boschwie <boschwie@student.42nice.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/09/24 15:49:39 by boschwie          #+#    #+#             */
-/*   Updated: 2025/09/24 15:50:00 by boschwie         ###   ########.fr       */
+/*   Created: 2023/11/06 16:33:39 by bschwiet          #+#    #+#             */
+/*   Updated: 2025/09/24 17:13:48 by boschwie         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include <unistd.h>
+#include "core.h"
 
-void	*mem_set(void *s, int c, size_t n)
+int	is_print(int c)
 {
-	size_t	i;
-
-	i = 0;
-	while (i < n)
-	{
-		((char *)s)[i] = c;
-		i++;
-	}
-	return (s);
+	if (c >= 32 && c < 127)
+		return (16384);
+	return (0);
 }

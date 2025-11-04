@@ -6,7 +6,7 @@
 /*   By: boschwie <boschwie@student.42nice.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/24 12:22:32 by boschwie          #+#    #+#             */
-/*   Updated: 2025/10/07 14:43:43 by boschwie         ###   ########.fr       */
+/*   Updated: 2025/10/26 19:38:30 by boschwie         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -62,7 +62,7 @@ static int	process_line(char *line, struct s_map_info *map_info, int *found)
 	char	**parts;
 	int		rc;
 
-	trimmed = str_trim(line);
+	trimmed = str_trim(line, "\n\r\t ");
 	if (!trimmed)
 		return (SUCCESS);
 	if (trimmed[0] == '\0')
@@ -79,12 +79,6 @@ static int	process_line(char *line, struct s_map_info *map_info, int *found)
 	return (rc);
 }
 
-static int	init_map_info(struct s_map_info *map_info)
-{
-	mem_set(map_info, 0, sizeof(*map_info));
-	return (SUCCESS);
-}
-
 static int	open_file(char *filename, int *fd)
 {
 	*fd = open(filename, O_RDONLY);
@@ -99,36 +93,25 @@ static int	open_file(char *filename, int *fd)
 static int	process_file(int fd, struct s_map_info *map_info, int *found)
 {
 	char	*line;
-	size_t	line_len;
-	size_t	line_cap;
 	int		rc;
 
-	line = NULL;
-	line_len = 0;
-	line_cap = 0;
 	*found = 0;
 	while (1)
 	{
-		rc = read_line(fd, &line, &line_len, &line_cap);
-		if (rc == -1)
-		{
-			free(line);
+		line = get_next_line(fd);
+		if (!line)
 			return (ERROR);
-		}
-		if (rc == 0)
-			break ;
 		rc = process_line(line, map_info, found);
-		if (rc == ERROR)
-		{
-			free(line);
-			return (ERROR);
-		}
-		line_len = 0;
-		if (*found >= 4)
-			break ;
-	}
-	if (line)
 		free(line);
+		if (rc == ERROR)
+			return (ERROR);
+		if (*found >= 4)
+		{
+			while ((line = get_next_line(fd)) != NULL)
+				free(line);
+			return (SUCCESS);
+		}
+	}
 	return (SUCCESS);
 }
 
@@ -142,9 +125,6 @@ int	get_textures(char *filename, struct s_map_info *map_info)
 	int	rc;
 
 	if (!filename || !map_info)
-		return (ERROR);
-	rc = init_map_info(map_info);
-	if (rc == ERROR)
 		return (ERROR);
 	rc = open_file(filename, &fd);
 	if (rc == ERROR)

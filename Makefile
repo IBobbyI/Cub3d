@@ -6,7 +6,7 @@
 #    By: rlarbi <rlarbi@student.42nice.fr>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/08/30 17:30:27 by boschwie          #+#    #+#              #
-#    Updated: 2025/10/13 12:48:32 by rlarbi           ###   ########.fr        #
+#    Updated: 2025/11/04 16:56:57 by rlarbi           ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -48,10 +48,8 @@ SRC			:= main.c					\
 			   render/texture.c			\
 			\
 			   helpers/string.c			\
-			   helpers/split.c			\
 			   helpers/char.c			\
 			   helpers/string_array.c	\
-			   helpers/memory.c			\
 			\
 			   debug/debug.c			\
 			\
@@ -65,18 +63,22 @@ MLX_DIR		:= mlx_linux
 MLX_TARGET	:= $(MLX_DIR)/libmlx_Linux.a
 MLX_FLAGS	:= -L $(MLX_DIR) -lmlx_Linux -lX11 -lXext
 
-LIBS		:= $(MLX_TARGET)
-LIB_DIRS	:= $(MLX_DIR)
+LIBFT_DIR	:= libft
+LIBFT_TARGET:= $(LIBFT_DIR)/libft.a
+LIBFT_FLAGS	:= -L $(LIBFT_DIR) -lft
+
+LIBS		:= $(MLX_TARGET) $(LIBFT_TARGET)
+LIB_DIRS	:= $(MLX_DIR) $(LIBFT_DIR)
 
 BUILD_DIR	:= build
 OBJ			:= $(SRC:$(SRC_DIR)/%.c=$(BUILD_DIR)/%.o)
 
 CC			:= cc
 CFLAGS		:= -Wall -Wextra -Werror -g3
-CPPFLAGS	:= $(INC:%=-I%)
+INC_FLAGS	:= $(INC:%=-I%)
 
-LDFLAGS		:= -L $(LIB_DIRS)
-LDLIBS		:= $(MLX_FLAGS)
+LDFLAGS		:= -L $(MLX_DIR) -L $(LIBFT_DIR)
+LDLIBS		:= $(MLX_FLAGS) $(LIBFT_FLAGS)
 
 MAKEFLAGS	+= --silent --no-print-directory
 
@@ -88,11 +90,16 @@ $(MLX_TARGET):
 	$(MAKE) -C $(MLX_DIR) > /dev/null 2>&1
 	echo "$(GREEN)$(DONE)$(DEFAULT)"
 
+$(LIBFT_TARGET):
+	printf "%-50b" "Compiling $(BOLD)libft... $(DEFAULT)"
+	$(MAKE) -C $(LIBFT_DIR) > /dev/null 2>&1
+	echo "$(GREEN)$(DONE)$(DEFAULT)"
+
 $(BUILD_DIR)/%.o: $(SRC_DIR)/%.c
 	printf "%-50b" \
 		"Compiling $(BOLD)$(patsubst $(SRC_DIR)/%,%,$<)... $(DEFAULT)"
 	mkdir -p $(@D)
-	$(CC) $(CFLAGS) $(CPPFLAGS) -o $@ -c $<
+	$(CC) $(CFLAGS) $(INC_FLAGS) -o $@ -c $<
 	echo "$(GREEN)$(DONE)$(DEFAULT)"
 
 $(NAME): $(LIBS) $(OBJ)
@@ -107,14 +114,18 @@ clean	:
 	printf "%-55b" "$(RED)Deleting $(BOLD)objects... $(DEFAULT)"
 	rm -rf $(BUILD_DIR)
 	@if [ -d "$(LIB_DIRS)" ]; then \
-		$(MAKE) clean -C $(LIB_DIRS) > /dev/null; \
+		$(MAKE) clean -C $(MLX_DIR) > /dev/null; \
+		$(MAKE) clean -C $(LIBFT_DIR) > /dev/null; \
 	fi
 	echo "$(GREEN)$(DONE)$(DEFAULT)"
 
 fclean	: clean
 	printf "%-55b" "$(RED)Deleting $(BOLD)executables... $(DEFAULT)"
-	@if [ -d "$(LIB_DIRS)" ]; then \
-		rm -rf $(LIB_DIRS); \
+	@if [ -d "$(MLX_DIR)" ]; then \
+		rm -rf $(MLX_DIR); \
+	fi
+	@if [ -d "$(LIBFT_DIR)" ]; then \
+		$(MAKE) fclean -C $(LIBFT_DIR) > /dev/null; \
 	fi
 	rm -f $(NAME)
 	echo "$(GREEN)$(DONE)$(DEFAULT)"

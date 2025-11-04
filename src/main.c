@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   main.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: boschwie <boschwie@student.42nice.fr>      +#+  +:+       +#+        */
+/*   By: rlarbi <rlarbi@student.42nice.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/30 17:34:27 by boschwie          #+#    #+#             */
-/*   Updated: 2025/10/07 15:33:04 by boschwie         ###   ########.fr       */
+/*   Updated: 2025/11/04 16:56:29 by rlarbi           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,16 +26,14 @@ int	main(int ac, char **av)
 	ctxt = malloc(sizeof(t_context));
 	if (!ctxt)
 		return (ERROR);
-	mem_set(ctxt, 0, sizeof(*ctxt));
-	ctxt->mlx = malloc(sizeof(*(ctxt->mlx)));
+	ctxt->mlx = c_alloc(1, sizeof(*(ctxt->mlx)));
 	if (!ctxt->mlx)
 	{
 		free_structs(ctxt);
 		free(ctxt);
 		return (ERROR);
 	}
-	mem_set(ctxt->mlx, 0, sizeof(*(ctxt->mlx)));
-	ctxt->game = malloc(sizeof(*(ctxt->game)));
+	ctxt->game = c_alloc(1, sizeof(*(ctxt->game)));
 	if (!ctxt->game)
 	{
 		free_structs(ctxt);
