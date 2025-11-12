@@ -6,7 +6,7 @@
 #    By: rlarbi <rlarbi@student.42nice.fr>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/08/30 17:30:27 by boschwie          #+#    #+#              #
-#    Updated: 2025/11/04 16:56:57 by rlarbi           ###   ########.fr        #
+#    Updated: 2025/11/04 17:57:14 by rlarbi           ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -45,7 +45,9 @@ SRC			:= main.c					\
 			   parsing/map_utils.c		\
 			\
 			   render/render.c			\
+			   render/raycast.c			\
 			   render/texture.c			\
+			   render/texture_mapping.c	\
 			\
 			   helpers/string.c			\
 			   helpers/char.c			\
@@ -78,7 +80,7 @@ CFLAGS		:= -Wall -Wextra -Werror -g3
 INC_FLAGS	:= $(INC:%=-I%)
 
 LDFLAGS		:= -L $(MLX_DIR) -L $(LIBFT_DIR)
-LDLIBS		:= $(MLX_FLAGS) $(LIBFT_FLAGS)
+LDLIBS		:= $(MLX_FLAGS) $(LIBFT_FLAGS) -lm
 
 MAKEFLAGS	+= --silent --no-print-directory
 

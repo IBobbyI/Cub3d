@@ -6,7 +6,7 @@
 /*   By: rlarbi <rlarbi@student.42nice.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/31 17:57:21 by boschwie          #+#    #+#             */
-/*   Updated: 2025/11/04 16:55:22 by rlarbi           ###   ########.fr       */
+/*   Updated: 2025/11/04 17:57:14 by rlarbi           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,6 +17,7 @@
 # include <unistd.h>
 
 # include "types.h"
+# include "raycast.h"
 
 /* Structure initialization */
 void		initialize_ctxt(t_context *ctxt, t_game *game, t_player *player);
@@ -50,6 +51,8 @@ int			push_line(char ***arr, size_t *count, size_t *cap,
 
 /* Rendering */
 int			render_game(t_context *ctxt);
+int			render_raycast(t_context *ctxt);
+void			draw_minimap(t_context *ctxt);
 
 /* Textures (XPM) */
 int			load_xpm_into_texture(t_mlx *mlx, const char *path, t_texture *out);
@@ -64,5 +67,6 @@ void		free_map_grid(char **map, int height);
 
 /* Key handling */
 int			key_handler(int key, t_context *ctxt);
+int			key_release_handler(int key, t_context *ctxt);
 
 #endif /* CUBE_H */

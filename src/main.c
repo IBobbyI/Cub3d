@@ -6,13 +6,12 @@
 /*   By: rlarbi <rlarbi@student.42nice.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/30 17:34:27 by boschwie          #+#    #+#             */
-/*   Updated: 2025/11/04 16:56:29 by rlarbi           ###   ########.fr       */
+/*   Updated: 2025/11/04 18:44:54 by rlarbi           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include <stdlib.h>
 #include <stdio.h>
-
 #include "cube.h"
 #include "types.h"
 #include "helpers.h"
@@ -45,7 +44,10 @@ int	main(int ac, char **av)
 	if (ac == 2)
 		ctxt->pending_map_path = av[1];
 	init_menu(ctxt);
+	if (ctxt->pending_map_path)
+		attempt_start_game(ctxt);
 	mlx_hook(ctxt->mlx->mlx_win, 2, 1, key_handler, ctxt);
+	mlx_hook(ctxt->mlx->mlx_win, 3, 2, key_release_handler, ctxt);
 	mlx_hook(ctxt->mlx->mlx_win, 17, 0, free_structs, ctxt);
 	mlx_loop_hook(ctxt->mlx->mlx, app_loop, ctxt);
 	mlx_loop(ctxt->mlx->mlx);

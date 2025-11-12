@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   types.h                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: boschwie <boschwie@student.42nice.fr>      +#+  +:+       +#+        */
+/*   By: rlarbi <rlarbi@student.42nice.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/31 18:01:00 by boschwie          #+#    #+#             */
-/*   Updated: 2025/10/07 18:26:37 by boschwie         ###   ########.fr       */
+/*   Updated: 2025/11/12 17:15:50 by rlarbi           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -51,6 +51,8 @@ typedef struct s_mlx
 	int					bits_per_pixel;
 	int					line_length;
 	int					endian;
+	int					screen_width;
+	int					screen_height;
 }						t_mlx;
 
 /* Used to collect map info */
@@ -95,6 +97,12 @@ typedef struct s_player
 	struct s_vec		plane;
 	float				move_speed;
 	float				rot_speed;
+	int			moving_forward;
+	int			moving_backward;
+	int			moving_left;
+	int			moving_right;
+	int			turning_left;
+	int			turning_right;
 }						t_player;
 
 typedef enum e_app_state

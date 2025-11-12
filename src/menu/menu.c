@@ -11,7 +11,7 @@
 /* ************************************************************************** */
 
 #include <stdlib.h>
-
+#include <stdio.h>
 #include "cube.h"
 #include "constants.h"
 #include "helpers.h"
@@ -351,6 +351,45 @@ int	attempt_start_game(t_context *ctxt)
 	}
 	if (validate_arguments(ctxt, ctxt->pending_map_path))
 		return (ERROR);
+	/* create and initialize player */
+	ctxt->player = c_alloc(1, sizeof(*(ctxt->player)));
+	if (!ctxt->player)
+	{
+		basic_error("Memory allocation failed");
+		return (ERROR);
+	}
+	ctxt->player->pos.x = ctxt->game->starting_position.x;
+	ctxt->player->pos.y = ctxt->game->starting_position.y;
+	ctxt->player->pos.z = 0.0f;
+	if (ctxt->game->starting_direction == 'N')
+	{
+		ctxt->player->dir.x = 0.0f;
+		ctxt->player->dir.y = -1.0f;
+	}
+	else if (ctxt->game->starting_direction == 'S')
+	{
+		ctxt->player->dir.x = 0.0f;
+		ctxt->player->dir.y = 1.0f;
+	}
+	else if (ctxt->game->starting_direction == 'E')
+	{
+		ctxt->player->dir.x = 1.0f;
+		ctxt->player->dir.y = 0.0f;
+	}
+	else if (ctxt->game->starting_direction == 'W')
+	{
+		ctxt->player->dir.x = -1.0f;
+		ctxt->player->dir.y = 0.0f;
+	}
+	else
+	{
+		ctxt->player->dir.x = 1.0f;
+		ctxt->player->dir.y = 0.0f;
+	}
+	ctxt->player->plane.x = -ctxt->player->dir.y * 0.66f;
+	ctxt->player->plane.y = ctxt->player->dir.x * 0.66f;
+	ctxt->player->move_speed = 0.05f;
+	ctxt->player->rot_speed = 0.03f;
 	close_menu(ctxt);
 	return (SUCCESS);
 }
