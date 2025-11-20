@@ -6,7 +6,7 @@
 /*   By: boschwie <boschwie@student.42nice.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/01 16:08:44 by boschwie          #+#    #+#             */
-/*   Updated: 2025/10/07 15:00:26 by boschwie         ###   ########.fr       */
+/*   Updated: 2025/11/20 15:43:58 by boschwie         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,7 +18,7 @@
 
 void	free_map_grid(char **map, int height)
 {
-	int r;
+	int	r;
 
 	if (!map)
 		return ;
@@ -59,10 +59,10 @@ void	free_map_info(t_map_info *mi)
 	i = 0;
 	while (i < 4)
 	{
-		if (mi->texures[i].path)
+		if (mi->textures[i].path)
 		{
-			free(mi->texures[i].path);
-			mi->texures[i].path = NULL;
+			free(mi->textures[i].path);
+			mi->textures[i].path = NULL;
 		}
 		i++;
 	}

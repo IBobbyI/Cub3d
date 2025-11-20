@@ -41,39 +41,3 @@ int	is_map_line(const char *s)
 	}
 	return (has_map);
 }
-
-int	push_line(char ***arr, size_t *count, size_t *cap, const char *line)
-{
-	char	**tmp;
-	size_t	i;
-	size_t	newcap;
-
-	i = 0;
-	newcap = 0;
-	if (*count + 1 >= *cap)
-	{
-		if (*cap == 0)
-			newcap = 16;
-		else
-			newcap = (*cap * 2);
-		tmp = malloc(newcap * sizeof(char *));
-		if (!tmp)
-			return (ERROR);
-		mem_set(tmp, 0, newcap * sizeof(char *));
-		while (i < *count)
-		{
-			tmp[i] = (*arr)[i];
-			i++;
-		}
-		if (*arr)
-			free(*arr);
-		*arr = tmp;
-		*cap = newcap;
-	}
-	(*arr)[(*count)] = str_dup(line);
-	if (!(*arr)[(*count)])
-		return (ERROR);
-	(*count)++;
-	(*arr)[(*count)] = NULL;
-	return (SUCCESS);
-}

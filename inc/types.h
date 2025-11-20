@@ -6,7 +6,7 @@
 /*   By: boschwie <boschwie@student.42nice.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/31 18:01:00 by boschwie          #+#    #+#             */
-/*   Updated: 2025/09/24 15:38:41 by boschwie         ###   ########.fr       */
+/*   Updated: 2025/11/20 15:43:19 by boschwie         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -57,7 +57,7 @@ typedef struct s_mlx
 typedef struct s_map_info
 {
 	char				*filename;
-	struct s_texture	texures[4];
+	struct s_texture	textures[4];
 	int					floor_color;
 	int					ceiling_color;
 }						t_map_info;

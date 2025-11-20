@@ -6,24 +6,18 @@
 /*   By: boschwie <boschwie@student.42nice.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/24 12:19:50 by boschwie          #+#    #+#             */
-/*   Updated: 2025/09/24 12:42:08 by boschwie         ###   ########.fr       */
+/*   Updated: 2025/11/20 15:40:58 by boschwie         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "cube.h"
 #include "constants.h"
 
-void	initialize_ctxt(t_context *ctxt, t_game *game, t_player *player)
-{
-	ctxt->game = game;
-	ctxt->player = player;
-}
-
 int	initialize_mlx(char *filename, t_context *ctxt)
 {
 	ctxt->mlx->mlx = mlx_init();
-	ctxt->mlx->mlx_win = mlx_new_window(ctxt->mlx->mlx, WDW_HEIGHT, WDW_WIDTH,
+	ctxt->mlx->mlx_win = mlx_new_window(ctxt->mlx->mlx, WDW_WIDTH, WDW_HEIGHT,
 			filename);
-	ctxt->mlx->img = mlx_new_image(ctxt->mlx->mlx, WDW_HEIGHT, WDW_WIDTH);
+	ctxt->mlx->img = mlx_new_image(ctxt->mlx->mlx, WDW_WIDTH, WDW_HEIGHT);
 	return (SUCCESS);
 }

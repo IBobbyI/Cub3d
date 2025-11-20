@@ -18,117 +18,124 @@
 #include "helpers.h"
 #include "cube.h"
 
-static void	init_state(struct s_collect_state *state)
+static void	strip_eol(char *s)
 {
-	state->line = NULL;
-	state->len = 0;
-	state->cap = 0;
-	state->lines = NULL;
-	state->count = 0;
-	state->caparr = 0;
-	state->in_map = 0;
-	state->maxw = 0;
+	size_t	len;
+
+	if (!s)
+		return ;
+	len = str_len(s);
+	while (len > 0 && (s[len - 1] == '\n' || s[len - 1] == '\r'))
+	{
+		s[len - 1] = '\0';
+		len--;
+	}
 }
 
-static int	process_char(struct s_collect_state *state, char c)
+static void	clear_nodes_keep_content(t_list **head)
 {
-	if (c == '\n')
+	t_list	*cur;
+	t_list	*next;
+
+	if (!head || !*head)
+		return ;
+	cur = *head;
+	while (cur)
 	{
-		if (append_char(&state->line, &state->len, &state->cap, '\0') == ERROR)
-			return (ERROR);
-		state->len--;
-		if (is_map_line(state->line))
-		{
-			state->in_map = 1;
-			if (push_line(&state->lines, &state->count,
-					&state->caparr, state->line) == ERROR)
-				return (ERROR);
-			if (str_len(state->line) > state->maxw)
-				state->maxw = str_len(state->line);
-		}
-		else if (state->in_map && state->line[0] != '\0')
-			state->in_map = 0;
-		free(state->line);
-		state->line = NULL;
-		state->len = 0;
-		state->cap = 0;
+		next = cur->next;
+		free(cur);
+		cur = next;
 	}
-	else
-	{
-		if (append_char(&state->line, &state->len, &state->cap, c) == ERROR)
-			return (ERROR);
-	}
-	return (SUCCESS);
+	*head = NULL;
 }
 
-static int	process_remaining(struct s_collect_state *state)
+static char	**list_to_array(t_list *head, size_t *out_count)
 {
-	if (state->line && state->len > 0)
-	{
-		if (append_char(&state->line, &state->len, &state->cap, '\0') == ERROR)
-			return (ERROR);
-		if (is_map_line(state->line))
-		{
-			if (push_line(&state->lines, &state->count,
-					&state->caparr, state->line) == ERROR)
-				return (ERROR);
-			if (str_len(state->line) > state->maxw)
-				state->maxw = str_len(state->line);
-		}
-		free(state->line);
-	}
-	return (SUCCESS);
-}
-
-static int	read_loop(int fd, struct s_collect_state *state)
-{
-	ssize_t	nr;
-	char	buf[1024];
+	size_t	n;
 	size_t	i;
+	char	**arr;
+	t_list	*cur;
 
-	nr = read(fd, buf, sizeof(buf));
-	while (nr > 0)
+	n = lst_size(head);
+	arr = malloc(sizeof(char *) * (n + 1));
+	if (!arr)
+		return (NULL);
+	i = 0;
+	cur = head;
+	while (cur)
 	{
-		i = 0;
-		while (i < (size_t)nr)
-		{
-			if (process_char(state, buf[i]) == ERROR)
-				return (ERROR);
-			i++;
-		}
-		nr = read(fd, buf, sizeof(buf));
+		arr[i++] = (char *)cur->content;
+		cur = cur->next;
 	}
-	return (SUCCESS);
+	arr[i] = NULL;
+	*out_count = n;
+	return (arr);
 }
 
 char	**collect_map_lines(const char *filename, size_t *out_count,
 			size_t *out_maxw)
 {
-	int						fd;
-	struct s_collect_state	state;
+	int		fd;
+	char	*line;
+	t_list	*head;
+	t_list	*node;
+	size_t	maxw;
+	int		in_map;
+	char	**arr;
+	t_list	*next;
 
-	init_state(&state);
+	*out_count = 0;
+	*out_maxw = 0;
+	head = NULL;
+	maxw = 0;
+	in_map = 0;
 	fd = open(filename, O_RDONLY);
 	if (fd < 0)
 	{
 		basic_error("open failed");
 		return (NULL);
 	}
-	if (read_loop(fd, &state) == ERROR)
+	line = get_next_line(fd);
+	while (line != NULL)
 	{
-		free(state.line);
-		close(fd);
-		strarray_delete_all(state.lines);
-		return (NULL);
-	}
-	if (process_remaining(&state) == ERROR)
-	{
-		close(fd);
-		strarray_delete_all(state.lines);
-		return (NULL);
+		strip_eol(line);
+		if (is_map_line(line))
+		{
+			in_map = 1;
+			node = lst_new(str_dup(line));
+			if (!node || !node->content)
+			{
+				if (node)
+					free(node);
+				basic_error("Allocation failed");
+				while (head)
+				{
+					next = head->next;
+					free(head->content);
+					free(head);
+					head = next;
+				}
+				free(line);
+				close(fd);
+				return (NULL);
+			}
+			lst_add_back(&head, node);
+			if (str_len(node->content) > maxw)
+				maxw = str_len(node->content);
+		}
+		else if (in_map && line[0] != '\n' && line[0] != '\0')
+		{
+			free(line);
+			break ;
+		}
+		free(line);
+		line = get_next_line(fd);
 	}
 	close(fd);
-	*out_count = state.count;
-	*out_maxw = state.maxw;
-	return (state.lines);
+	if (!head)
+		return (NULL);
+	arr = list_to_array(head, out_count);
+	clear_nodes_keep_content(&head);
+	*out_maxw = maxw;
+	return (arr);
 }

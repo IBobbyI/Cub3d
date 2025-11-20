@@ -6,14 +6,34 @@
 /*   By: boschwie <boschwie@student.42nice.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/24 15:36:09 by boschwie          #+#    #+#             */
-/*   Updated: 2025/10/07 15:02:37 by boschwie         ###   ########.fr       */
+/*   Updated: 2025/11/20 15:59:14 by boschwie         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include <stdio.h>
+#include <dirent.h>
 
 #include "types.h"
 #include "debug.h"
+
+void	print_fd_count(const char *tag)
+{
+	DIR				*d;
+	struct dirent	*e;
+	int				count;
+
+	count = 0;
+	d = opendir("/proc/self/fd");
+	if (!d)
+		return ;
+	while ((e = readdir(d)))
+	{
+		if (e->d_name[0] != '.')
+			count++;
+	}
+	closedir(d);
+	printf("[FD DEBUG] %s -> open fd count: %d\n", tag, count);
+}
 
 /* Print retrieved map info (textures, filename and colors) */
 void	print_map_info(t_game *game)
@@ -32,8 +52,8 @@ void	print_map_info(t_game *game)
 	printf(" ------------------------------------------------------------\n");
 	for (i = 0; i < 4; ++i)
 	{
-		path = game->map_info.texures[i].path
-			? game->map_info.texures[i].path : "(none)";
+		path = game->map_info.textures[i].path
+			? game->map_info.textures[i].path : "(none)";
 		printf(" Texture %-2s   : %s\n", names[i], path);
 	}
 	printf(" ------------------------------------------------------------\n");

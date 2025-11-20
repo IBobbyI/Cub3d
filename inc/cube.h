@@ -6,7 +6,7 @@
 /*   By: boschwie <boschwie@student.42nice.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/31 17:57:21 by boschwie          #+#    #+#             */
-/*   Updated: 2025/10/26 18:55:56 by boschwie         ###   ########.fr       */
+/*   Updated: 2025/11/20 15:36:42 by boschwie         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,21 +18,6 @@
 
 # include "types.h"
 
-struct s_collect_state
-{
-	char	*line;
-	size_t	len;
-	size_t	cap;
-	char	**lines;
-	size_t	count;
-	size_t	caparr;
-	int		in_map;
-	size_t	maxw;
-};
-
-/* Structure initialization */
-void		initialize_ctxt(t_context *ctxt, t_game *game, t_player *player);
-
 /* Mlx related functions */
 int			initialize_mlx(char *filename, t_context *ctxt);
 
@@ -40,15 +25,11 @@ int			initialize_mlx(char *filename, t_context *ctxt);
 int			validate_arguments(t_context *ctxt, char *filename);
 int			get_map(char *filename, struct s_game *game);
 int			get_textures(char *filename, t_map_info *map_info);
-int			append_char(char **buf, size_t *len, size_t *cap, char c);
-int			read_line(int fd, char **line, size_t *len, size_t *cap);
 char		**pad_lines_to_map(char **lines, size_t count, size_t maxw);
 int			find_and_set_player(struct s_game *game);
 char		**collect_map_lines(const char *filename, size_t *out_count,
 				size_t *out_maxw);
 int			is_map_line(const char *s);
-int			push_line(char ***arr, size_t *count, size_t *cap,
-				const char *line);
 
 /* Free structures */
 int			free_structs(t_context *ctxt);

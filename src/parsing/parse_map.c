@@ -13,11 +13,12 @@
 #include <fcntl.h>
 #include <unistd.h>
 #include <stdlib.h>
-#include <stdio.h>
 
 #include "constants.h"
 #include "helpers.h"
 #include "cube.h"
+
+#include "debug.h"
 
 /* Public: orchestrate map loading using the small helpers above */
 int	get_map(char *filename, struct s_game *game)
@@ -34,7 +35,9 @@ int	get_map(char *filename, struct s_game *game)
 	map = NULL;
 	if (!filename || !game)
 		return (ERROR);
+	// print_fd_count("before collect_map_lines");
 	lines = collect_map_lines(filename, &count, &maxw);
+	// print_fd_count("after collect_map_lines");
 	if (!lines || count == 0)
 	{
 		basic_error("No map found");
