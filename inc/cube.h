@@ -6,7 +6,7 @@
 /*   By: boschwie <boschwie@student.42nice.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/31 17:57:21 by boschwie          #+#    #+#             */
-/*   Updated: 2025/11/20 15:36:42 by boschwie         ###   ########.fr       */
+/*   Updated: 2025/11/20 18:05:37 by boschwie         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,9 +17,23 @@
 # include <unistd.h>
 
 # include "types.h"
+# include "raycast.h"
+
+/* Structure initialization */
+void		initialize_ctxt(t_context *ctxt, t_game *game, t_player *player);
 
 /* Mlx related functions */
 int			initialize_mlx(char *filename, t_context *ctxt);
+
+/* App/menu loop and control */
+int			app_loop(t_context *ctxt);
+int			init_menu(t_context *ctxt);
+void		open_menu(t_context *ctxt);
+void		close_menu(t_context *ctxt);
+void		toggle_menu(t_context *ctxt);
+int			render_menu(t_context *ctxt);
+int			menu_handle_key(t_context *ctxt, int key);
+int			attempt_start_game(t_context *ctxt);
 
 /* Argument validation and Parsing */
 int			validate_arguments(t_context *ctxt, char *filename);
@@ -31,6 +45,16 @@ char		**collect_map_lines(const char *filename, size_t *out_count,
 				size_t *out_maxw);
 int			is_map_line(const char *s);
 
+/* Rendering */
+int			render_game(t_context *ctxt);
+int			render_raycast(t_context *ctxt);
+void			draw_minimap(t_context *ctxt);
+
+/* Textures (XPM) */
+int			load_xpm_into_texture(t_mlx *mlx, const char *path, t_texture *out);
+void		destroy_texture(t_mlx *mlx, t_texture *tex);
+int			draw_texture(t_context *ctxt, t_texture *tex, int x, int y);
+
 /* Free structures */
 int			free_structs(t_context *ctxt);
 void		free_mlx(t_context *ctxt);
@@ -39,5 +63,6 @@ void		free_map_grid(char **map, int height);
 
 /* Key handling */
 int			key_handler(int key, t_context *ctxt);
+int			key_release_handler(int key, t_context *ctxt);
 
 #endif /* CUBE_H */

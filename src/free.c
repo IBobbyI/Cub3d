@@ -6,7 +6,7 @@
 /*   By: boschwie <boschwie@student.42nice.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/01 16:08:44 by boschwie          #+#    #+#             */
-/*   Updated: 2025/11/20 15:43:58 by boschwie         ###   ########.fr       */
+/*   Updated: 2025/11/20 18:07:01 by boschwie         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -75,6 +75,13 @@ int	free_structs(t_context *ctxt)
 {
 	if (ctxt && ctxt->mlx)
 	{
+		destroy_texture(ctxt->mlx, &ctxt->menu.img_bg);
+		destroy_texture(ctxt->mlx, &ctxt->menu.img_title);
+		destroy_texture(ctxt->mlx, &ctxt->menu.img_item_start);
+		destroy_texture(ctxt->mlx, &ctxt->menu.img_item_help);
+		destroy_texture(ctxt->mlx, &ctxt->menu.img_item_settings);
+		destroy_texture(ctxt->mlx, &ctxt->menu.img_item_quit);
+		destroy_texture(ctxt->mlx, &ctxt->menu.img_selector);
 		free_mlx(ctxt);
 		free(ctxt->mlx);
 		ctxt->mlx = NULL;

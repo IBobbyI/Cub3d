@@ -6,7 +6,7 @@
 /*   By: boschwie <boschwie@student.42nice.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/31 18:01:00 by boschwie          #+#    #+#             */
-/*   Updated: 2025/11/20 15:43:19 by boschwie         ###   ########.fr       */
+/*   Updated: 2025/11/20 18:06:52 by boschwie         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -51,7 +51,22 @@ typedef struct s_mlx
 	int					bits_per_pixel;
 	int					line_length;
 	int					endian;
+	int					screen_width;
+	int					screen_height;
 }						t_mlx;
+
+/* Used to collect map info */
+struct s_collect_state
+{
+	char	*line;
+	size_t	len;
+	size_t	cap;
+	char	**lines;
+	size_t	count;
+	size_t	caparr;
+	int		in_map;
+	size_t	maxw;
+};
 
 /* Contains map info retrieved from input file */
 typedef struct s_map_info
@@ -82,7 +97,42 @@ typedef struct s_player
 	struct s_vec		plane;
 	float				move_speed;
 	float				rot_speed;
+	int			moving_forward;
+	int			moving_backward;
+	int			moving_left;
+	int			moving_right;
+	int			turning_left;
+	int			turning_right;
 }						t_player;
+
+typedef enum e_app_state
+{
+	APP_MENU,
+	APP_PLAYING,
+	APP_PAUSED
+}						t_app_state;
+
+typedef enum e_menu_page
+{
+	MENU_MAIN,
+	MENU_START,
+	MENU_HELP,
+	MENU_SETTINGS
+}						t_menu_page;
+
+typedef	struct s_menu
+{
+	int					open;
+	int					selected;
+	t_menu_page			page;
+	t_texture			img_bg;
+	t_texture			img_title;
+	t_texture			img_item_start;
+	t_texture			img_item_help;
+	t_texture			img_item_settings;
+	t_texture			img_item_quit;
+	t_texture			img_selector;
+}						t_menu;
 
 /* Main structure containing needed data for program to run */
 typedef struct s_context
@@ -90,6 +140,10 @@ typedef struct s_context
 	struct s_mlx		*mlx;
 	struct s_game		*game;
 	struct s_player		*player;
+	t_app_state			state;
+	struct s_menu		menu;
+	int					texture_pack;
+	char				*pending_map_path;
 }						t_context;
 
 #endif /* TYPES_H */

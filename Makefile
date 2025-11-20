@@ -6,7 +6,7 @@
 #    By: boschwie <boschwie@student.42nice.fr>      +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/08/30 17:30:27 by boschwie          #+#    #+#              #
-#    Updated: 2025/11/20 15:17:55 by boschwie         ###   ########.fr        #
+#    Updated: 2025/11/20 18:06:07 by boschwie         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -24,7 +24,7 @@ DONE		:= ✅
 
 ARGS		?= maps/subject.cub
 
-NAME		:= cub3d
+NAME		:= cub3D
 
 SRC_DIR		:= src
 
@@ -32,6 +32,10 @@ SRC			:= main.c					\
 			   error.c					\
 			   free.c					\
 			   init.c					\
+			\
+			   menu/menu.c				\
+			   menu/app.c				\
+			\
 			   parsing/map.c			\
 			   parsing/parse_map.c		\
 			   parsing/arguments.c		\
@@ -39,11 +43,14 @@ SRC			:= main.c					\
 			   parsing/map_builder.c	\
 			   parsing/map_utils.c		\
 			\
+			   render/render.c			\
+			   render/raycast.c			\
+			   render/texture.c			\
+			   render/texture_mapping.c	\
+			\
 			   helpers/string.c			\
 			   helpers/char.c			\
 			   helpers/string_array.c	\
-			\
-			   key_handler.c			\
 			\
 			   debug/debug.c			\
 			\
@@ -72,7 +79,7 @@ CFLAGS		:= -Wall -Wextra -Werror -g3
 INC_FLAGS	:= $(INC:%=-I%)
 
 LDFLAGS		:= -L $(MLX_DIR) -L $(LIBFT_DIR)
-LDLIBS		:= $(MLX_FLAGS) $(LIBFT_FLAGS)
+LDLIBS		:= $(MLX_FLAGS) $(LIBFT_FLAGS) -lm
 
 MAKEFLAGS	+= --silent --no-print-directory
 
