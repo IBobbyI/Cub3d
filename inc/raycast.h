@@ -29,4 +29,8 @@ typedef struct s_ray
 	int		side;
 }	t_ray;
 
+void	my_mlx_pixel_put(t_mlx *mlx, int x, int y, int color);
+void	draw_textured_column(t_context *ctxt, t_ray *ray, int x,
+			int *draw_limits);
+
 #endif

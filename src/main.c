@@ -48,6 +48,7 @@ int	main(int ac, char **av)
 		attempt_start_game(ctxt);
 	mlx_hook(ctxt->mlx->mlx_win, 2, 1, key_handler, ctxt);
 	mlx_hook(ctxt->mlx->mlx_win, 3, 2, key_release_handler, ctxt);
+	mlx_hook(ctxt->mlx->mlx_win, 6, 1L << 6, mouse_motion_handler, ctxt);
 	mlx_hook(ctxt->mlx->mlx_win, 17, 0, free_structs, ctxt);
 	mlx_loop_hook(ctxt->mlx->mlx, app_loop, ctxt);
 	mlx_loop(ctxt->mlx->mlx);

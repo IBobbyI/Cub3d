@@ -103,6 +103,9 @@ typedef struct s_player
 	int			moving_right;
 	int			turning_left;
 	int			turning_right;
+	int					mouse_x;
+	int					mouse_y;
+	float				mouse_sensitivity;
 }						t_player;
 
 typedef enum e_app_state

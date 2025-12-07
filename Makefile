@@ -3,10 +3,10 @@
 #                                                         :::      ::::::::    #
 #    Makefile                                           :+:      :+:    :+:    #
 #                                                     +:+ +:+         +:+      #
-#    By: boschwie <boschwie@student.42nice.fr>      +#+  +:+       +#+         #
+#    By: rlarbi <rlarbi@student.42nice.fr>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/08/30 17:30:27 by boschwie          #+#    #+#              #
-#    Updated: 2025/11/20 18:06:07 by boschwie         ###   ########.fr        #
+#    Updated: 2025/11/04 17:57:14 by rlarbi           ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -39,6 +39,7 @@ SRC			:= main.c					\
 			   parsing/map.c			\
 			   parsing/parse_map.c		\
 			   parsing/arguments.c		\
+			   parsing/line_utils.c		\
 			   parsing/map_reader.c		\
 			   parsing/map_builder.c	\
 			   parsing/map_utils.c		\

@@ -167,6 +167,40 @@ static void	rotate_player(t_player *pl, double angle)
 	pl->plane.y = old_plane_x * sin(angle) + pl->plane.y * cos(angle);
 }
 
+// Handle mouse rotation
+int	mouse_motion_handler(int x, int y, t_context *ctxt)
+{
+	int		delta_x;
+	double	rotation_angle;
+	int		center_x;
+	int		center_y;
+
+	(void)y;
+	if (!ctxt || !ctxt->player)
+		return (SUCCESS);
+	if (ctxt->state != APP_PLAYING)
+		return (SUCCESS);
+	center_x = ctxt->mlx->screen_width / 2;
+	center_y = ctxt->mlx->screen_height / 2;
+	if (ctxt->player->mouse_x == -1)
+	{
+		ctxt->player->mouse_x = center_x;
+		ctxt->player->mouse_y = center_y;
+		mlx_mouse_move(ctxt->mlx->mlx, ctxt->mlx->mlx_win, center_x, center_y);
+		return (SUCCESS);
+	}
+	delta_x = x - center_x;
+	if (delta_x != 0)
+	{
+		rotation_angle = delta_x * ctxt->player->mouse_sensitivity;
+		rotate_player(ctxt->player, rotation_angle);
+		mlx_mouse_move(ctxt->mlx->mlx, ctxt->mlx->mlx_win, center_x, center_y);
+	}
+	ctxt->player->mouse_x = center_x;
+	ctxt->player->mouse_y = center_y;
+	return (SUCCESS);
+}
+
 // Apply rotation based on player input
 static void	apply_rotation(t_player *pl)
 {

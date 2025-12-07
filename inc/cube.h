@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   cube.h                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: boschwie <boschwie@student.42nice.fr>      +#+  +:+       +#+        */
+/*   By: rlarbi <rlarbi@student.42nice.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/31 17:57:21 by boschwie          #+#    #+#             */
-/*   Updated: 2025/11/20 18:05:37 by boschwie         ###   ########.fr       */
+/*   Updated: 2025/11/04 17:57:14 by rlarbi           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,6 +31,7 @@ int			init_menu(t_context *ctxt);
 void		open_menu(t_context *ctxt);
 void		close_menu(t_context *ctxt);
 void		toggle_menu(t_context *ctxt);
+void		reset_mouse_state(t_context *ctxt);
 int			render_menu(t_context *ctxt);
 int			menu_handle_key(t_context *ctxt, int key);
 int			attempt_start_game(t_context *ctxt);
@@ -39,11 +40,15 @@ int			attempt_start_game(t_context *ctxt);
 int			validate_arguments(t_context *ctxt, char *filename);
 int			get_map(char *filename, struct s_game *game);
 int			get_textures(char *filename, t_map_info *map_info);
+int			append_char(char **buf, size_t *len, size_t *cap, char c);
+int			read_line(int fd, char **line, size_t *len, size_t *cap);
 char		**pad_lines_to_map(char **lines, size_t count, size_t maxw);
 int			find_and_set_player(struct s_game *game);
 char		**collect_map_lines(const char *filename, size_t *out_count,
 				size_t *out_maxw);
 int			is_map_line(const char *s);
+int			push_line(char ***arr, size_t *count, size_t *cap,
+				const char *line);
 
 /* Rendering */
 int			render_game(t_context *ctxt);
@@ -64,5 +69,8 @@ void		free_map_grid(char **map, int height);
 /* Key handling */
 int			key_handler(int key, t_context *ctxt);
 int			key_release_handler(int key, t_context *ctxt);
+
+/* Mouse handling */
+int			mouse_motion_handler(int x, int y, t_context *ctxt);
 
 #endif /* CUBE_H */

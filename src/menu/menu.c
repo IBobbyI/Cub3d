@@ -84,12 +84,28 @@ void	close_menu(t_context *ctxt)
 		ctxt->state = APP_PLAYING;
 }
 
+void	reset_mouse_state(t_context *ctxt)
+{
+	if (ctxt->player)
+	{
+		ctxt->player->mouse_x = -1;
+		ctxt->player->mouse_y = -1;
+	}
+}
+
 void	toggle_menu(t_context *ctxt)
 {
 	if (ctxt->menu.open)
+	{
 		close_menu(ctxt);
+		mlx_mouse_hide(ctxt->mlx->mlx, ctxt->mlx->mlx_win);
+		reset_mouse_state(ctxt);
+	}
 	else
+	{
 		open_menu(ctxt);
+		mlx_mouse_show(ctxt->mlx->mlx, ctxt->mlx->mlx_win);
+	}
 }
 
 static void	draw_main_selector(t_context *ctxt, int sel, int x, int y)
@@ -344,6 +360,8 @@ static int	select_current(t_context *ctxt)
 
 int	attempt_start_game(t_context *ctxt)
 {
+	int	i;
+
 	if (!ctxt->pending_map_path)
 	{
 		basic_error("No map file provided");
@@ -351,6 +369,18 @@ int	attempt_start_game(t_context *ctxt)
 	}
 	if (validate_arguments(ctxt, ctxt->pending_map_path))
 		return (ERROR);
+	/* Load textures from XPM files */
+	i = 0;
+	while (i < 4)
+	{
+		if (load_xpm_into_texture(ctxt->mlx, ctxt->game->map_info.textures[i].path,
+			&ctxt->game->map_info.textures[i]) == ERROR)
+		{
+			basic_error("Failed to load texture");
+			return (ERROR);
+		}
+		i++;
+	}
 	/* create and initialize player */
 	ctxt->player = c_alloc(1, sizeof(*(ctxt->player)));
 	if (!ctxt->player)
@@ -390,6 +420,10 @@ int	attempt_start_game(t_context *ctxt)
 	ctxt->player->plane.y = ctxt->player->dir.x * 0.66f;
 	ctxt->player->move_speed = 0.05f;
 	ctxt->player->rot_speed = 0.03f;
+	ctxt->player->mouse_x = -1;
+	ctxt->player->mouse_y = -1;
+	ctxt->player->mouse_sensitivity = 0.001f;
+	mlx_mouse_hide(ctxt->mlx->mlx, ctxt->mlx->mlx_win);
 	close_menu(ctxt);
 	return (SUCCESS);
 }

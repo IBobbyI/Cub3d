@@ -17,7 +17,7 @@
 #include <stdio.h>
 
 // Put a pixel of a given color at (x, y) in the mlx image
-static void	my_mlx_pixel_put(t_mlx *mlx, int x, int y, int color)
+void	my_mlx_pixel_put(t_mlx *mlx, int x, int y, int color)
 {
 	char	*dst;
 	int		bpp;
@@ -31,13 +31,14 @@ static void	my_mlx_pixel_put(t_mlx *mlx, int x, int y, int color)
 	*(unsigned int *)dst = (unsigned int)color;
 }
 
-// Draw a vertical line at column x from draw_start to draw_end with wall_color
-static void	draw_vertical_line(t_context *ctxt, int x, int draw_start,
-		int draw_end, int wall_color)
+// Draw a vertical line at column x from draw_start to draw_end with texture
+static void	draw_vertical_line(t_context *ctxt, t_ray *ray, int x,
+		int draw_start, int draw_end)
 {
 	int	y;
 	int	ceiling_color;
 	int	floor_color;
+	int	draw_limits[2];
 
 	ceiling_color = ctxt->game->map_info.ceiling_color;
 	floor_color = ctxt->game->map_info.floor_color;
@@ -47,11 +48,10 @@ static void	draw_vertical_line(t_context *ctxt, int x, int draw_start,
 		my_mlx_pixel_put(ctxt->mlx, x, y, ceiling_color);
 		++y;
 	}
-	while (y <= draw_end)
-	{
-		my_mlx_pixel_put(ctxt->mlx, x, y, wall_color);
-		++y;
-	}
+	draw_limits[0] = draw_start;
+	draw_limits[1] = draw_end;
+	draw_textured_column(ctxt, ray, x, draw_limits);
+	y = draw_end + 1;
 	while (y < ctxt->mlx->screen_height)
 	{
 		my_mlx_pixel_put(ctxt->mlx, x, y, floor_color);
@@ -150,16 +150,12 @@ static void	cast_one_ray(t_context *ctxt, int x)
 	t_ray	ray;
 	int		line_height;
 	int		draw_limits[2];
-	int		wall_color;
 
 	init_ray(&ray, ctxt->player, x, ctxt->mlx->screen_width);
 	perform_dda(&ray, ctxt);
 	calc_wall_params(&ray, ctxt->player, &line_height, draw_limits,
 		ctxt->mlx->screen_height);
-	wall_color = 0x00FFFFFF;
-	if (ray.side == 1)
-		wall_color = 0x007F7F7F;
-	draw_vertical_line(ctxt, x, draw_limits[0], draw_limits[1], wall_color);
+	draw_vertical_line(ctxt, &ray, x, draw_limits[0], draw_limits[1]);
 }
 
 // Draw a cell at (screen_x, screen_y) with size cell_s and color
