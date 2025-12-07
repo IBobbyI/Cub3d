@@ -16,6 +16,7 @@
 #include "types.h"
 #include "constants.h"
 
+/* Free 2D map array by freeing each row then the array itself */
 void	free_map_grid(char **map, int height)
 {
 	int	r;
@@ -31,6 +32,7 @@ void	free_map_grid(char **map, int height)
 	free(map);
 }
 
+/* Free MLX resources: image, window, display and MLX pointer */
 void	free_mlx(t_context *ctxt)
 {
 	if (ctxt->mlx->img)

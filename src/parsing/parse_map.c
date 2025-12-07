@@ -20,7 +20,7 @@
 
 #include "debug.h"
 
-/* Public: orchestrate map loading using the small helpers above */
+/* Loads map from file, pads lines, and finds player start position */
 int	get_map(char *filename, struct s_game *game)
 {
 	char	**lines;

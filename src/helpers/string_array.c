@@ -24,8 +24,7 @@ size_t	strarray_size(char **array)
 	return (i);
 }
 
-/* Free function that frees a string array fully and frees
- * the initial pointer as well*/
+/* Free all strings in array and the array pointer itself */
 void	strarray_delete_all(char **array)
 {
 	size_t	i;

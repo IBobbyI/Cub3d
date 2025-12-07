@@ -16,6 +16,7 @@
 #include "types.h"
 #include "debug.h"
 
+/* Count and print number of open file descriptors for debugging */
 void	print_fd_count(const char *tag)
 {
 	DIR				*d;

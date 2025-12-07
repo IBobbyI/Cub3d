@@ -18,6 +18,7 @@
 #include "helpers.h"
 #include "cube.h"
 
+/* Removes trailing newline and carriage return characters from string */
 static void	strip_eol(char *s)
 {
 	size_t	len;
@@ -32,6 +33,7 @@ static void	strip_eol(char *s)
 	}
 }
 
+/* Frees linked list nodes but keeps the content pointers intact */
 static void	clear_nodes_keep_content(t_list **head)
 {
 	t_list	*cur;
@@ -49,6 +51,7 @@ static void	clear_nodes_keep_content(t_list **head)
 	*head = NULL;
 }
 
+/* Converts linked list of strings to null-terminated array */
 static char	**list_to_array(t_list *head, size_t *out_count)
 {
 	size_t	n;
@@ -72,6 +75,7 @@ static char	**list_to_array(t_list *head, size_t *out_count)
 	return (arr);
 }
 
+/* Reads map lines from file and returns them as string array */
 char	**collect_map_lines(const char *filename, size_t *out_count,
 			size_t *out_maxw)
 {

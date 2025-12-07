@@ -13,6 +13,7 @@
 #include "cube.h"
 #include "constants.h"
 
+/* Main game render function: clear window and draw raycast view */
 int	render_game(t_context *ctxt)
 {
 	mlx_clear_window(ctxt->mlx->mlx, ctxt->mlx->mlx_win);

@@ -13,11 +13,13 @@
 #include "cube.h"
 #include "helpers.h"
 
+/* Write error prefix in red color to stderr */
 static void	prefix(void)
 {
 	write(2, "\033[1m\033[31mError : \033[0m", 21);
 }
 
+/* Display error message with red prefix to stderr */
 void	basic_error(char *msg)
 {
 	prefix();

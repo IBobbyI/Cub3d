@@ -13,6 +13,7 @@
 #include "cube.h"
 #include "raycast.h"
 
+/* Select wall texture based on ray side and direction (NO/SO/WE/EA) */
 static t_texture	*select_texture(t_context *ctxt, int side, double ray_dir_x,
 		double ray_dir_y)
 {
@@ -32,20 +33,27 @@ static t_texture	*select_texture(t_context *ctxt, int side, double ray_dir_x,
 	}
 }
 
+/* Calculate exact wall hit position for texture mapping */
 static double	calc_wall_x(t_ray *ray, t_player *pl)
 {
 	double	wall_x;
+	double	perp_dist;
 
 	if (ray->side == 0)
-		wall_x = pl->pos.y + ((ray->map_x - pl->pos.x
-					+ (1 - ray->step_x) / 2.0) / ray->ray_dir_x) * ray->ray_dir_y;
+	{
+		perp_dist = ray->side_dist_x - ray->delta_dist_x;
+		wall_x = pl->pos.y + perp_dist * ray->ray_dir_y;
+	}
 	else
-		wall_x = pl->pos.x + ((ray->map_y - pl->pos.y
-					+ (1 - ray->step_y) / 2.0) / ray->ray_dir_y) * ray->ray_dir_x;
+	{
+		perp_dist = ray->side_dist_y - ray->delta_dist_y;
+		wall_x = pl->pos.x + perp_dist * ray->ray_dir_x;
+	}
 	wall_x -= (int)wall_x;
 	return (wall_x);
 }
 
+/* Get pixel color from texture at coordinates (tex_x, tex_y) */
 static int	get_texture_pixel(t_texture *tex, int tex_x, int tex_y)
 {
 	char	*pixel;
@@ -58,6 +66,7 @@ static int	get_texture_pixel(t_texture *tex, int tex_x, int tex_y)
 	return (*(int *)pixel);
 }
 
+/* Draw textured vertical wall column with correct texture mapping */
 void	draw_textured_column(t_context *ctxt, t_ray *ray, int x,
 		int *draw_limits)
 {
@@ -68,6 +77,7 @@ void	draw_textured_column(t_context *ctxt, t_ray *ray, int x,
 	int			tex_y;
 	double		step;
 	double		tex_pos;
+	int			line_height;
 
 	tex = select_texture(ctxt, ray->side, ray->ray_dir_x, ray->ray_dir_y);
 	wall_x = calc_wall_x(ray, ctxt->player);
@@ -75,13 +85,19 @@ void	draw_textured_column(t_context *ctxt, t_ray *ray, int x,
 	if ((ray->side == 0 && ray->ray_dir_x > 0)
 		|| (ray->side == 1 && ray->ray_dir_y < 0))
 		tex_x = tex->width - tex_x - 1;
-	step = 1.0 * tex->height / (draw_limits[1] - draw_limits[0]);
-	tex_pos = (draw_limits[0] - ctxt->mlx->screen_height / 2
-			+ (draw_limits[1] - draw_limits[0]) / 2) * step;
+	line_height = draw_limits[1] - draw_limits[0];
+	step = 1.0 * tex->height / line_height;
+	tex_pos = 0;
+	if (draw_limits[0] < 0)
+		tex_pos = -draw_limits[0] * step;
 	y = draw_limits[0];
+	if (y < 0)
+		y = 0;
 	while (y <= draw_limits[1])
 	{
-		tex_y = (int)tex_pos & (tex->height - 1);
+		tex_y = (int)tex_pos;
+		if (tex_y >= tex->height)
+			tex_y = tex->height - 1;
 		tex_pos += step;
 		my_mlx_pixel_put(ctxt->mlx, x, y, get_texture_pixel(tex, tex_x, tex_y));
 		++y;

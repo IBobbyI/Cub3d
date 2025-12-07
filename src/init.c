@@ -13,6 +13,7 @@
 #include "cube.h"
 #include "constants.h"
 
+/* Initialize MLX: connection, window, image and get screen dimensions */
 int	initialize_mlx(char *filename, t_context *ctxt)
 {
 	int	screen_w;

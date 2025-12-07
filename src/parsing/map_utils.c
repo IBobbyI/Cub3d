@@ -16,6 +16,7 @@
 #include "helpers.h"
 #include "constants.h"
 
+/* Checks if line contains valid map characters (0,1,N,S,E,W,spaces) */
 int	is_map_line(const char *s)
 {
 	size_t	i;

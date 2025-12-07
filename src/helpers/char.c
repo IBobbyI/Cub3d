@@ -10,7 +10,7 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-/* Takes a character as argument and checks if it is a whitespace or not */
+/* Check if character is a whitespace (space, tab, newline, CR) */
 int	is_whitespace(char c)
 {
 	return (c == ' ' || c == '\t' || c == '\n' || c == '\r');

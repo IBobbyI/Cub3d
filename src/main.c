@@ -6,7 +6,7 @@
 /*   By: rlarbi <rlarbi@student.42nice.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/30 17:34:27 by boschwie          #+#    #+#             */
-/*   Updated: 2025/11/04 18:44:54 by rlarbi           ###   ########.fr       */
+/*   Updated: 2025/12/07 18:19:35 by rlarbi           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,6 +18,7 @@
 #include "constants.h"
 #include "debug.h"
 
+/*Initialize context, MLX, menu and start game loop */
 int	main(int ac, char **av)
 {
 	t_context	*ctxt;

@@ -6,7 +6,7 @@
 /*   By: rlarbi <rlarbi@student.42nice.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/13 00:00:00 by rlarbi            #+#    #+#             */
-/*   Updated: 2025/11/12 16:59:56 by rlarbi           ###   ########.fr       */
+/*   Updated: 2025/12/07 18:13:35 by rlarbi           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,5 +32,19 @@ typedef struct s_ray
 void	my_mlx_pixel_put(t_mlx *mlx, int x, int y, int color);
 void	draw_textured_column(t_context *ctxt, t_ray *ray, int x,
 			int *draw_limits);
+void	draw_vertical_line(t_context *ctxt, t_ray *ray, int x,
+			int draw_start, int draw_end);
+void	init_ray(t_ray *ray, t_player *pl, int x, int screen_w);
+int		perform_dda(t_ray *ray, t_context *ctxt);
+void	calc_wall_params(t_ray *ray, int *line_h,
+			int *draw_limits, int screen_h);
+void	cast_one_ray(t_context *ctxt, int x);
+void	draw_minimap(t_context *ctxt);
+
+/* Minimap draw helpers */
+void	draw_cell_at(t_context *ctxt, int screen_x, int screen_y,
+			int cell_s, int color);
+void	draw_player_center(t_context *ctxt, int center_x, int center_y);
+int		get_tile_color(t_context *ctxt, int tile_x, int tile_y);
 
 #endif

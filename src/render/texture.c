@@ -13,6 +13,7 @@
 #include "cube.h"
 #include "constants.h"
 
+/* Load XPM file into texture structure with image data */
 int	load_xpm_into_texture(t_mlx *mlx, const char *path, t_texture *out)
 {
 	int	w;
@@ -30,6 +31,7 @@ int	load_xpm_into_texture(t_mlx *mlx, const char *path, t_texture *out)
 	return (SUCCESS);
 }
 
+/* Destroy texture image and reset all fields to zero/NULL */
 void	destroy_texture(t_mlx *mlx, t_texture *tex)
 {
 	if (!mlx || !mlx->mlx || !tex)
@@ -47,6 +49,7 @@ void	destroy_texture(t_mlx *mlx, t_texture *tex)
 	tex->endian = 0;
 }
 
+/* Draw texture image to window at position (x, y) */
 int	draw_texture(t_context *ctxt, t_texture *tex, int x, int y)
 {
 	if (!ctxt || !ctxt->mlx || !ctxt->mlx->mlx || !ctxt->mlx->mlx_win

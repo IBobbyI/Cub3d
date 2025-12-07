@@ -16,6 +16,7 @@
 #include "constants.h"
 #include "cube.h"
 
+/* Appends a character to buffer, reallocating if needed */
 int	append_char(char **buf, size_t *len, size_t *cap, char c)
 {
 	char	*new;
@@ -52,6 +53,7 @@ int	append_char(char **buf, size_t *len, size_t *cap, char c)
 	return (rc);
 }
 
+/* Reads a line from file descriptor into dynamically allocated buffer */
 int	read_line(int fd, char **line, size_t *len, size_t *cap)
 {
 	ssize_t	nr;
