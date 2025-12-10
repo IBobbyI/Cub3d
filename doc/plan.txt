@@ -3,14 +3,14 @@ Phase 1: Map Parsing and Validation
 	Step 1: Parse the .cub file format
 		Validate map extension ✅
 		Implement texture path parsing (NO, SO, WE, EA) ✅
-		Parse floor and ceiling colors (F, C)
+		Parse floor and ceiling colors (F, C) ✅
 		Extract the map data ✅
-		Validate map format and characters
+		Validate map format and characters ✅
 
 	Step 2: Map validation
 		Check for valid characters (0, 1, N, S, E, W)
 		Ensure map is surrounded by walls
-		Find player starting position and direction
+		Find player starting position and direction ✅
 		Validate single player spawn point
 
 Phase 2: Basic Rendering Setup

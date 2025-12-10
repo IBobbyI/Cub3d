@@ -3,10 +3,10 @@
 #                                                         :::      ::::::::    #
 #    Makefile                                           :+:      :+:    :+:    #
 #                                                     +:+ +:+         +:+      #
-#    By: rlarbi <rlarbi@student.42nice.fr>          +#+  +:+       +#+         #
+#    By: boschwie <boschwie@student.42nice.fr>      +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/08/30 17:30:27 by boschwie          #+#    #+#              #
-#    Updated: 2025/12/07 18:13:39 by rlarbi           ###   ########.fr        #
+#    Updated: 2025/12/10 18:47:10 by boschwie         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -22,55 +22,55 @@ YELL		:= \033[1;33m
 
 DONE		:= ✅
 
-ARGS		?= maps/subject.cub
+ARGS		?= maps/test_large.cub
 
-NAME		:= cub3D
+NAME		:= cub3d
 
 SRC_DIR		:= src
 
-SRC			:= main.c					\
-			   error.c					\
-			   free.c					\
-			   init.c					\
+SRC			:= main.c								\
+			   error.c								\
+			   free.c								\
+			   init.c								\
 			\
-		   menu/menu.c				\
-		   menu/menu_init.c			\
-		   menu/menu_state.c		\
-		   menu/menu_render.c		\
-		   menu/menu_navigation.c	\
-		   menu/menu_selection.c	\
-		   menu/player_init.c		\
-		   menu/app.c				\
-		   menu/input_handlers.c	\
-		   menu/player_movement.c	\
-		   menu/player_rotation.c	\
+			   menu/menu.c							\
+			   menu/menu_init.c						\
+			   menu/menu_state.c					\
+			   menu/menu_render.c					\
+			   menu/menu_navigation.c				\
+			   menu/menu_selection.c				\
+			   menu/player_init.c					\
+			   menu/app.c							\
+			   menu/input_handlers.c				\
+			   menu/player_movement.c				\
+			   menu/player_rotation.c				\
 			\
-		   parsing/map.c			\
-		   parsing/parse_rgb.c		\
-		   parsing/parse_texture_config.c	\
-		   parsing/parse_config_validation.c	\
-		   parsing/parse_map.c		\
-		   parsing/arguments.c		\
-		   parsing/line_utils.c		\
-		   parsing/map_reader.c		\
-		   parsing/map_builder.c	\
-		   parsing/map_utils.c		\
+			   parsing/map.c						\
+			   parsing/parse_rgb.c					\
+			   parsing/parse_texture_config.c		\
+			   parsing/parse_config_validation.c	\
+			   parsing/parse_map.c					\
+			   parsing/arguments.c					\
+			   parsing/line_utils.c					\
+			   parsing/map_reader.c					\
+			   parsing/map_builder.c				\
+			   parsing/map_utils.c					\
 			\
-		   render/render.c			\
-		   render/raycast.c			\
-		   render/raycast_utils.c	\
-		   render/raycast_init.c	\
-		   render/raycast_core.c	\
-		   render/minimap_render.c	\
-		   render/minimap_draw.c	\
-		   render/texture.c			\
-		   render/texture_mapping.c	\
+			   render/render.c						\
+			   render/raycast.c						\
+			   render/raycast_utils.c				\
+			   render/raycast_init.c				\
+			   render/raycast_core.c				\
+			   render/minimap_render.c				\
+			   render/minimap_draw.c				\
+			   render/texture.c						\
+			   render/texture_mapping.c				\
 			\
-			   helpers/string.c			\
-			   helpers/char.c			\
-			   helpers/string_array.c	\
+			   helpers/string.c						\
+			   helpers/char.c						\
+			   helpers/string_array.c				\
 			\
-			   debug/debug.c			\
+			   debug/debug.c						\
 			\
 
 SRC			:= $(SRC:%=$(SRC_DIR)/%)
