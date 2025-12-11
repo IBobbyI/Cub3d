@@ -3,15 +3,24 @@
 /*                                                        :::      ::::::::   */
 /*   raycast.h                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: rlarbi <rlarbi@student.42nice.fr>          +#+  +:+       +#+        */
+/*   By: boschwie <boschwie@student.42nice.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/13 00:00:00 by rlarbi            #+#    #+#             */
-/*   Updated: 2025/12/07 18:40:20 by rlarbi           ###   ########.fr       */
+/*   Updated: 2025/12/11 18:27:22 by boschwie         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef RAYCAST_H
 # define RAYCAST_H
+
+typedef struct s_line_params
+{
+	int	dx;
+	int	dy;
+	int	step_x;
+	int	step_y;
+	int	err;
+}	t_line_params;
 
 typedef struct s_ray
 {
@@ -45,6 +54,8 @@ void	draw_minimap(t_context *ctxt);
 void	draw_cell_at(t_context *ctxt, int screen_x, int screen_y,
 			int cell_s, int color);
 void	draw_player_center(t_context *ctxt, int center_x, int center_y);
+void	draw_player_fov(t_context *ctxt, int center_x, int center_y,
+			int cell_s, int minimap_size);
 int		get_tile_color(t_context *ctxt, int tile_x, int tile_y);
 
 #endif

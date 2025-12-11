@@ -6,7 +6,7 @@
 #    By: boschwie <boschwie@student.42nice.fr>      +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/08/30 17:30:27 by boschwie          #+#    #+#              #
-#    Updated: 2025/12/10 18:47:10 by boschwie         ###   ########.fr        #
+#    Updated: 2025/12/10 19:08:03 by boschwie         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -104,25 +104,25 @@ MAKEFLAGS	+= --silent --no-print-directory
 all		: $(NAME)
 
 $(MLX_TARGET):
-	printf "%-50b" "Compiling $(BOLD)MiniLibX... $(DEFAULT)"
+	printf "%-60b" "Compiling $(BOLD)MiniLibX... $(DEFAULT)"
 	git clone $(MLX_REPO) $(MLX_DIR) 2> /dev/null
 	$(MAKE) -C $(MLX_DIR) > /dev/null 2>&1
 	echo "$(GREEN)$(DONE)$(DEFAULT)"
 
 $(LIBFT_TARGET):
-	printf "%-50b" "Compiling $(BOLD)libft... $(DEFAULT)"
+	printf "%-60b" "Compiling $(BOLD)libft... $(DEFAULT)"
 	$(MAKE) -C $(LIBFT_DIR) > /dev/null 2>&1
 	echo "$(GREEN)$(DONE)$(DEFAULT)"
 
 $(BUILD_DIR)/%.o: $(SRC_DIR)/%.c
-	printf "%-50b" \
+	printf "%-60b" \
 		"Compiling $(BOLD)$(patsubst $(SRC_DIR)/%,%,$<)... $(DEFAULT)"
 	mkdir -p $(@D)
 	$(CC) $(CFLAGS) $(INC_FLAGS) -o $@ -c $<
 	echo "$(GREEN)$(DONE)$(DEFAULT)"
 
 $(NAME): $(LIBS) $(OBJ)
-	printf "%-50b" \
+	printf "%-60b" \
 		"Compiling $(BOLD)$@... $(DEFAULT)"
 	$(CC) $(LDFLAGS) $(OBJ) $(LDLIBS) -o $(NAME)
 	echo "$(GREEN)$(DONE)$(DEFAULT)"
