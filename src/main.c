@@ -53,6 +53,5 @@ int	main(int ac, char **av)
 	mlx_hook(ctxt->mlx->mlx_win, 17, 0, free_structs, ctxt);
 	mlx_loop_hook(ctxt->mlx->mlx, app_loop, ctxt);
 	mlx_loop(ctxt->mlx->mlx);
-	free_structs(ctxt);
 	return (SUCCESS);
 }

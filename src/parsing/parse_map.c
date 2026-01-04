@@ -67,5 +67,17 @@ int	get_map(char *filename, struct s_game *game)
 		game->map = NULL;
 		return (ERROR);
 	}
+	if (validate_map_closed(game) == ERROR)
+	{
+		r = 0;
+		while (r < (size_t)game->height)
+		{
+			free(game->map[r]);
+			r++;
+		}
+		free(game->map);
+		game->map = NULL;
+		return (ERROR);
+	}
 	return (SUCCESS);
 }

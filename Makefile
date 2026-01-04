@@ -3,10 +3,10 @@
 #                                                         :::      ::::::::    #
 #    Makefile                                           :+:      :+:    :+:    #
 #                                                     +:+ +:+         +:+      #
-#    By: boschwie <boschwie@student.42nice.fr>      +#+  +:+       +#+         #
+#    By: rlarbi <rlarbi@student.42nice.fr>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/08/30 17:30:27 by boschwie          #+#    #+#              #
-#    Updated: 2025/12/10 19:08:03 by boschwie         ###   ########.fr        #
+#    Updated: 2026/01/04 16:38:12 by rlarbi           ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -44,27 +44,29 @@ SRC			:= main.c								\
 			   menu/input_handlers.c				\
 			   menu/player_movement.c				\
 			   menu/player_rotation.c				\
+			   menu/door_system.c					\
 			\
-			   parsing/map.c						\
-			   parsing/parse_rgb.c					\
-			   parsing/parse_texture_config.c		\
-			   parsing/parse_config_validation.c	\
-			   parsing/parse_map.c					\
-			   parsing/arguments.c					\
-			   parsing/line_utils.c					\
-			   parsing/map_reader.c					\
-			   parsing/map_builder.c				\
-			   parsing/map_utils.c					\
+		   parsing/map.c						\
+		   parsing/parse_rgb.c					\
+		   parsing/parse_texture_config.c		\
+		   parsing/parse_config_validation.c	\
+		   parsing/parse_map.c					\
+		   parsing/map_validation.c				\
+		   parsing/arguments.c					\
+		   parsing/line_utils.c					\
+		   parsing/map_reader.c					\
+		   parsing/map_builder.c				\
+		   parsing/map_utils.c					\
 			\
-			   render/render.c						\
-			   render/raycast.c						\
-			   render/raycast_utils.c				\
-			   render/raycast_init.c				\
-			   render/raycast_core.c				\
-			   render/minimap_render.c				\
-			   render/minimap_draw.c				\
-			   render/texture.c						\
-			   render/texture_mapping.c				\
+		   render/render.c						\
+		   render/raycast.c						\
+		   render/raycast_utils.c				\
+		   render/raycast_init.c				\
+		   render/raycast_core.c				\
+		   render/minimap_render.c				\
+		   render/minimap_draw.c				\
+		   render/texture.c						\
+		   render/texture_mapping.c				\
 			\
 			   helpers/string.c						\
 			   helpers/char.c						\

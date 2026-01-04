@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   types.h                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: boschwie <boschwie@student.42nice.fr>      +#+  +:+       +#+        */
+/*   By: rlarbi <rlarbi@student.42nice.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/31 18:01:00 by boschwie          #+#    #+#             */
-/*   Updated: 2025/11/20 18:06:52 by boschwie         ###   ########.fr       */
+/*   Updated: 2026/01/04 17:20:23 by rlarbi           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -73,6 +73,7 @@ typedef struct s_map_info
 {
 	char				*filename;
 	struct s_texture	textures[4];
+	struct s_texture	door_texture;
 	int					floor_color;
 	int					ceiling_color;
 }						t_map_info;
@@ -87,6 +88,7 @@ typedef struct s_game
 	struct s_pos		starting_position;
 	char				starting_direction;
 	struct s_map_info	map_info;
+	char				**door_open_state;
 }						t_game;
 
 /* Contains playr information */
@@ -97,12 +99,13 @@ typedef struct s_player
 	struct s_vec		plane;
 	float				move_speed;
 	float				rot_speed;
-	int			moving_forward;
-	int			moving_backward;
-	int			moving_left;
-	int			moving_right;
-	int			turning_left;
-	int			turning_right;
+	int					moving_forward;
+	int					moving_backward;
+	int					moving_left;
+	int					moving_right;
+	int					turning_left;
+	int					turning_right;
+	int					action_key;
 	int					mouse_x;
 	int					mouse_y;
 	float				mouse_sensitivity;

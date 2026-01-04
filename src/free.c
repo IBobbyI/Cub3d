@@ -91,6 +91,8 @@ int	free_structs(t_context *ctxt)
 	if (ctxt && ctxt->game)
 	{
 		free_map_grid(ctxt->game->map, ctxt->game->height);
+		if (ctxt->game->door_open_state)
+			free_map_grid(ctxt->game->door_open_state, ctxt->game->height);
 		free_map_info(&ctxt->game->map_info);
 		free(ctxt->game);
 		ctxt->game = NULL;
@@ -99,5 +101,5 @@ int	free_structs(t_context *ctxt)
 		free(ctxt->player);
 	free(ctxt);
 	ctxt = NULL;
-	exit (SUCCESS);
+	return (SUCCESS);
 }

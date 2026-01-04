@@ -6,11 +6,12 @@
 /*   By: rlarbi <rlarbi@student.42nice.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/07 17:30:00 by rlarbi            #+#    #+#             */
-/*   Updated: 2025/12/07 18:40:20 by rlarbi           ###   ########.fr       */
+/*   Updated: 2026/01/04 16:38:12 by rlarbi           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include <stdio.h>
+#include <stdlib.h>
 #include "cube.h"
 #include "constants.h"
 
@@ -23,10 +24,10 @@ static int	handle_menu_keys(t_context *ctxt, int key)
 /* Handle system-wide keys: ESC to quit, M to toggle menu */
 static int	handle_system_keys(int key, t_context *ctxt)
 {
-	if (key == ESC)
+	if (key == ESC || key == 65513)
 	{
 		free_structs(ctxt);
-		return (SUCCESS);
+		exit(0);
 	}
 	if (key == KEY_M)
 	{
@@ -51,6 +52,8 @@ static int	handle_movement_keys(int key, t_player *player)
 		player->turning_left = 1;
 	else if (key == ARR_RIGHT)
 		player->turning_right = 1;
+	else if (key == KEY_E)
+		player->action_key = 1;
 	else
 		return (-1);
 	return (SUCCESS);
@@ -92,5 +95,7 @@ int	key_release_handler(int key, t_context *ctxt)
 		ctxt->player->turning_left = 0;
 	else if (key == ARR_RIGHT)
 		ctxt->player->turning_right = 0;
+	else if (key == KEY_E)
+		ctxt->player->action_key = 0;
 	return (SUCCESS);
 }

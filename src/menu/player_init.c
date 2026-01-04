@@ -6,7 +6,7 @@
 /*   By: rlarbi <rlarbi@student.42nice.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/07 17:30:00 by rlarbi            #+#    #+#             */
-/*   Updated: 2025/12/07 18:40:23 by rlarbi           ###   ########.fr       */
+/*   Updated: 2026/01/04 17:20:23 by rlarbi           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -61,6 +61,21 @@ static int	load_game_textures(t_context *ctxt)
 		}
 		i++;
 	}
+	if (ctxt->game->map_info.door_texture.path)
+	{
+		if (load_xpm_into_texture(ctxt->mlx,
+				ctxt->game->map_info.door_texture.path,
+				&ctxt->game->map_info.door_texture) == ERROR)
+		{
+			basic_error("Failed to load door texture");
+			return (ERROR);
+		}
+	}
+	else
+	{
+		ctxt->game->map_info.door_texture.addr = NULL;
+		ctxt->game->map_info.door_texture.img = NULL;
+	}
 	return (SUCCESS);
 }
 
@@ -99,7 +114,9 @@ int	attempt_start_game(t_context *ctxt)
 		return (ERROR);
 	}
 	init_player_params(ctxt);
-	mlx_mouse_hide(ctxt->mlx->mlx, ctxt->mlx->mlx_win);
+	init_doors(ctxt->game);
+	if (ctxt->mlx && ctxt->mlx->mlx && ctxt->mlx->mlx_win)
+		mlx_mouse_hide(ctxt->mlx->mlx, ctxt->mlx->mlx_win);
 	close_menu(ctxt);
 	return (SUCCESS);
 }

@@ -6,7 +6,7 @@
 /*   By: rlarbi <rlarbi@student.42nice.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/07 17:30:00 by rlarbi            #+#    #+#             */
-/*   Updated: 2025/12/07 18:40:13 by rlarbi           ###   ########.fr       */
+/*   Updated: 2026/01/04 16:38:12 by rlarbi           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -71,6 +71,8 @@ int	perform_dda(t_ray *ray, t_context *ctxt)
 			|| ray->map_x >= ctxt->game->width)
 			return (1);
 		if (ctxt->game->map[ray->map_y][ray->map_x] == '1')
+			hit = 1;
+		if (should_door_block(ctxt, ray->map_x, ray->map_y))
 			hit = 1;
 	}
 	return (hit);

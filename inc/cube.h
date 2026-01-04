@@ -6,7 +6,7 @@
 /*   By: rlarbi <rlarbi@student.42nice.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/31 17:57:21 by boschwie          #+#    #+#             */
-/*   Updated: 2025/11/04 17:57:14 by rlarbi           ###   ########.fr       */
+/*   Updated: 2026/01/04 17:20:23 by rlarbi           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -82,6 +82,7 @@ int			process_config_line(char *line, struct s_map_info *map_info,
 /* Parsing - validation */
 int			validate_config(struct s_map_info *map_info, int found_textures,
 				int found_colors, char *filename);
+int			validate_map_closed(struct s_game *game);
 
 /* Rendering */
 int			render_game(t_context *ctxt);
@@ -113,5 +114,11 @@ void		move_left_right(t_context *ctxt, t_player *pl);
 /* Player rotation */
 void		rotate_player(t_player *pl, double angle);
 void		apply_rotation(t_player *pl);
+
+/* Door system */
+void		init_doors(t_game *game);
+void		toggle_door(t_context *ctxt);
+int			is_door_open(t_game *game, int x, int y);
+int			should_door_block(t_context *ctxt, int x, int y);
 
 #endif /* CUBE_H */

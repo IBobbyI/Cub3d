@@ -32,7 +32,7 @@ int	is_map_line(const char *s)
 	{
 		c = s[i];
 		if (c == '0' || c == '1' || c == 'N' || c == 'S'
-			|| c == 'E' || c == 'W')
+			|| c == 'E' || c == 'W' || c == 'D')
 			has_map = 1;
 		else if (is_whitespace(c))
 			;

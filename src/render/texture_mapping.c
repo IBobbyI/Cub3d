@@ -6,17 +6,23 @@
 /*   By: rlarbi <rlarbi@student.42nice.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/13 17:14:05 by rlarbi            #+#    #+#             */
-/*   Updated: 2025/12/07 18:40:19 by rlarbi           ###   ########.fr       */
+/*   Updated: 2026/01/04 16:38:12 by rlarbi           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "cube.h"
 #include "raycast.h"
+#include <math.h>
 
 /* Select wall texture based on ray side and direction (NO/SO/WE/EA) */
-static t_texture	*select_texture(t_context *ctxt, int side, double ray_dir_x,
-		double ray_dir_y)
+static t_texture	*select_texture(t_context *ctxt, t_ray *ray, int side,
+		double ray_dir_x, double ray_dir_y)
 {
+	if (ray->map_y >= 0 && ray->map_y < ctxt->game->height
+		&& ray->map_x >= 0 && ray->map_x < ctxt->game->width
+		&& ctxt->game->map[ray->map_y][ray->map_x] == 'D'
+		&& ctxt->game->map_info.door_texture.addr)
+		return (&ctxt->game->map_info.door_texture);
 	if (side == 0)
 	{
 		if (ray_dir_x > 0)
@@ -37,19 +43,19 @@ static t_texture	*select_texture(t_context *ctxt, int side, double ray_dir_x,
 static double	calc_wall_x(t_ray *ray, t_player *pl)
 {
 	double	wall_x;
-	double	perp_dist;
+	double	perp_wall_dist;
 
 	if (ray->side == 0)
 	{
-		perp_dist = ray->side_dist_x - ray->delta_dist_x;
-		wall_x = pl->pos.y + perp_dist * ray->ray_dir_y;
+		perp_wall_dist = ray->side_dist_x - ray->delta_dist_x;
+		wall_x = pl->pos.y + perp_wall_dist * ray->ray_dir_y;
 	}
 	else
 	{
-		perp_dist = ray->side_dist_y - ray->delta_dist_y;
-		wall_x = pl->pos.x + perp_dist * ray->ray_dir_x;
+		perp_wall_dist = ray->side_dist_y - ray->delta_dist_y;
+		wall_x = pl->pos.x + perp_wall_dist * ray->ray_dir_x;
 	}
-	wall_x -= (int)wall_x;
+	wall_x = wall_x - floor(wall_x);
 	return (wall_x);
 }
 
@@ -79,25 +85,26 @@ void	draw_textured_column(t_context *ctxt, t_ray *ray, int x,
 	double		tex_pos;
 	int			line_height;
 
-	tex = select_texture(ctxt, ray->side, ray->ray_dir_x, ray->ray_dir_y);
+	tex = select_texture(ctxt, ray, ray->side, ray->ray_dir_x, ray->ray_dir_y);
 	wall_x = calc_wall_x(ray, ctxt->player);
-	tex_x = (int)(wall_x * (double)tex->width);
 	if ((ray->side == 0 && ray->ray_dir_x > 0)
 		|| (ray->side == 1 && ray->ray_dir_y < 0))
-		tex_x = tex->width - tex_x - 1;
-	line_height = draw_limits[1] - draw_limits[0];
-	step = 1.0 * tex->height / line_height;
+		wall_x = 1.0 - wall_x;
+	tex_x = (int)(wall_x * tex->width) % tex->width;
+	line_height = draw_limits[1] - draw_limits[0] + 1;
+	step = (double)tex->height / (double)line_height;
 	tex_pos = 0;
-	if (draw_limits[0] < 0)
-		tex_pos = -draw_limits[0] * step;
 	y = draw_limits[0];
 	if (y < 0)
+	{
+		tex_pos = (0 - draw_limits[0]) * step;
 		y = 0;
+	}
 	while (y <= draw_limits[1])
 	{
-		tex_y = (int)tex_pos;
-		if (tex_y >= tex->height)
-			tex_y = tex->height - 1;
+		tex_y = (int)tex_pos % tex->height;
+		if (tex_y < 0)
+			tex_y += tex->height;
 		tex_pos += step;
 		my_mlx_pixel_put(ctxt->mlx, x, y, get_texture_pixel(tex, tex_x, tex_y));
 		++y;

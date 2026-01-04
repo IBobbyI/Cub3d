@@ -6,7 +6,7 @@
 /*   By: rlarbi <rlarbi@student.42nice.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/07 17:30:00 by rlarbi            #+#    #+#             */
-/*   Updated: 2025/12/07 18:40:15 by rlarbi           ###   ########.fr       */
+/*   Updated: 2026/01/04 17:21:05 by rlarbi           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -70,6 +70,17 @@ int	set_texture(struct s_map_info *map_info, char **parts, int *found)
 			free(map_info->textures[idx].path);
 		map_info->textures[idx].path = str_dup(parts[1]);
 		(*found)++;
+	}
+	else if (str_cmp(parts[0], "DO") == 0)
+	{
+		if (!parts[1] || str_len(parts[1]) == 0)
+		{
+			basic_error("Missing door texture path");
+			return (ERROR);
+		}
+		if (map_info->door_texture.path)
+			free(map_info->door_texture.path);
+		map_info->door_texture.path = str_dup(parts[1]);
 	}
 	return (SUCCESS);
 }
