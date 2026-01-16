@@ -1,0 +1,61 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   raycast.h                                          :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: rlarbi <rlarbi@student.42nice.fr>          +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/01/13 00:00:00 by rlarbi            #+#    #+#             */
+/*   Updated: 2026/01/04 15:40:39 by rlarbi           ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#ifndef RAYCAST_H
+# define RAYCAST_H
+
+typedef struct s_line_params
+{
+	int	dx;
+	int	dy;
+	int	step_x;
+	int	step_y;
+	int	err;
+}	t_line_params;
+
+typedef struct s_ray
+{
+	double	camera_x;
+	double	ray_dir_x;
+	double	ray_dir_y;
+	int		map_x;
+	int		map_y;
+	double	side_dist_x;
+	double	side_dist_y;
+	double	delta_dist_x;
+	double	delta_dist_y;
+	int		step_x;
+	int		step_y;
+	int		side;
+}	t_ray;
+
+void	my_mlx_pixel_put(t_mlx *mlx, int x, int y, int color);
+void	draw_textured_column(t_context *ctxt, t_ray *ray, int x,
+			int *draw_limits);
+void	draw_vertical_line(t_context *ctxt, t_ray *ray, int x,
+			int draw_start, int draw_end);
+void	init_ray(t_ray *ray, t_player *pl, int x, int screen_w);
+int		perform_dda(t_ray *ray, t_context *ctxt);
+void	calc_wall_params(t_ray *ray, int *line_h,
+			int *draw_limits, int screen_h);
+void	cast_one_ray(t_context *ctxt, int x);
+void	draw_minimap(t_context *ctxt);
+
+/* Minimap draw helpers */
+void	draw_cell_at(t_context *ctxt, int screen_x, int screen_y,
+			int cell_s, int color);
+void	draw_player_center(t_context *ctxt, int center_x, int center_y);
+void	draw_player_fov(t_context *ctxt, int center_x, int center_y,
+			int cell_s, int minimap_size);
+int		get_tile_color(t_context *ctxt, int tile_x, int tile_y);
+
+#endif

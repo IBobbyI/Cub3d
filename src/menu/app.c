@@ -3,56 +3,39 @@
 /*                                                        :::      ::::::::   */
 /*   app.c                                              :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: boschwie <boschwie@student.42nice.fr>      +#+  +:+       +#+        */
+/*   By: rlarbi <rlarbi@student.42nice.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/10/07 15:29:10 by boschwie          #+#    #+#             */
-/*   Updated: 2025/10/07 15:29:10 by boschwie         ###   ########.fr       */
+/*   Created: 2025/12/07 17:30:00 by rlarbi            #+#    #+#             */
+/*   Updated: 2025/12/07 17:45:06 by rlarbi           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
-
-#include <stdio.h>
 
 #include "cube.h"
 #include "constants.h"
 
-static int	handle_menu_keys(t_context *ctxt, int key)
+/* Apply player movement and rotation based on current input state */
+static void	apply_movement(t_context *ctxt)
 {
-	return (menu_handle_key(ctxt, key));
+	t_player	*pl;
+
+	if (!ctxt->player || !ctxt->game || !ctxt->game->map)
+		return ;
+	pl = ctxt->player;
+	move_forward_backward(ctxt, pl);
+	move_left_right(ctxt, pl);
+	apply_rotation(pl);
 }
 
-int	key_handler(int key, t_context *ctxt)
-{
-	if (key == ESC)
-	{
-		free_structs(ctxt);
-		return (SUCCESS);
-	}
-	if (key == KEY_M)
-	{
-		toggle_menu(ctxt);
-		return (SUCCESS);
-	}
-	if (ctxt->state == APP_MENU
-		|| (ctxt->state == APP_PAUSED && ctxt->menu.open))
-		return (handle_menu_keys(ctxt, key));
-	if (key == UP || key == ARR_UP)
-		printf("Pressed [UP]\n");
-	else if (key == DOWN || key == ARR_DOWN)
-		printf("Pressed [DOWN]\n");
-	else if (key == LEFT || key == ARR_LEFT)
-		printf("Pressed [LEFT]\n");
-	else if (key == RIGHT || key == ARR_RIGHT)
-		printf("Pressed [RIGHT]\n");
-	else
-		printf("Pressed [%d]\n", key);
-	return (SUCCESS);
-}
-
+/* Main application loop - render menu or game based on state */
 int	app_loop(t_context *ctxt)
 {
-	if (ctxt->state == APP_MENU)
+	static int	frame_count = 0;
+
+	if (++frame_count % 2 != 0)
+		return (SUCCESS);
+	if (ctxt->state == APP_MENU || (ctxt->state == APP_PAUSED
+			&& ctxt->menu.open))
 		return (render_menu(ctxt));
-	if (ctxt->state == APP_PAUSED && ctxt->menu.open)
-		return (render_menu(ctxt));
+	apply_movement(ctxt);
 	return (render_game(ctxt));
 }

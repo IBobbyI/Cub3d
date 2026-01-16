@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   free.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: boschwie <boschwie@student.42nice.fr>      +#+  +:+       +#+        */
+/*   By: rlarbi <rlarbi@student.42nice.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/01 16:08:44 by boschwie          #+#    #+#             */
-/*   Updated: 2025/10/07 18:32:39 by boschwie         ###   ########.fr       */
+/*   Updated: 2025/12/07 18:40:16 by rlarbi           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,9 +16,10 @@
 #include "types.h"
 #include "constants.h"
 
+/* Free 2D map array by freeing each row then the array itself */
 void	free_map_grid(char **map, int height)
 {
-	int r;
+	int	r;
 
 	if (!map)
 		return ;
@@ -31,6 +32,7 @@ void	free_map_grid(char **map, int height)
 	free(map);
 }
 
+/* Free MLX resources: image, window, display and MLX pointer */
 void	free_mlx(t_context *ctxt)
 {
 	if (ctxt->mlx->img)
@@ -59,10 +61,10 @@ void	free_map_info(t_map_info *mi)
 	i = 0;
 	while (i < 4)
 	{
-		if (mi->texures[i].path)
+		if (mi->textures[i].path)
 		{
-			free(mi->texures[i].path);
-			mi->texures[i].path = NULL;
+			free(mi->textures[i].path);
+			mi->textures[i].path = NULL;
 		}
 		i++;
 	}
@@ -89,11 +91,15 @@ int	free_structs(t_context *ctxt)
 	if (ctxt && ctxt->game)
 	{
 		free_map_grid(ctxt->game->map, ctxt->game->height);
+		if (ctxt->game->door_open_state)
+			free_map_grid(ctxt->game->door_open_state, ctxt->game->height);
 		free_map_info(&ctxt->game->map_info);
 		free(ctxt->game);
 		ctxt->game = NULL;
 	}
+	if (ctxt && ctxt->player)
+		free(ctxt->player);
 	free(ctxt);
 	ctxt = NULL;
-	exit (SUCCESS);
+	return (SUCCESS);
 }

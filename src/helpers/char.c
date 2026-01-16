@@ -3,14 +3,14 @@
 /*                                                        :::      ::::::::   */
 /*   char.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: boschwie <boschwie@student.42nice.fr>      +#+  +:+       +#+        */
+/*   By: rlarbi <rlarbi@student.42nice.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/24 11:57:50 by boschwie          #+#    #+#             */
-/*   Updated: 2025/09/24 11:59:03 by boschwie         ###   ########.fr       */
+/*   Updated: 2025/12/07 18:40:17 by rlarbi           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-/* Takes a character as argument and checks if it is a whitespace or not */
+/* Check if character is a whitespace (space, tab, newline, CR) */
 int	is_whitespace(char c)
 {
 	return (c == ' ' || c == '\t' || c == '\n' || c == '\r');

@@ -3,10 +3,10 @@
 #                                                         :::      ::::::::    #
 #    Makefile                                           :+:      :+:    :+:    #
 #                                                     +:+ +:+         +:+      #
-#    By: boschwie <boschwie@student.42nice.fr>      +#+  +:+       +#+         #
+#    By: rlarbi <rlarbi@student.42nice.fr>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/08/30 17:30:27 by boschwie          #+#    #+#              #
-#    Updated: 2025/10/13 10:46:40 by boschwie         ###   ########.fr        #
+#    Updated: 2026/01/04 16:38:12 by rlarbi           ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -22,38 +22,57 @@ YELL		:= \033[1;33m
 
 DONE		:= ✅
 
-ARGS		?= maps/subject.cub
+ARGS		?= maps/test_large.cub
 
 NAME		:= cub3d
 
 SRC_DIR		:= src
 
-SRC			:= main.c					\
-			   error.c					\
-			   free.c					\
-			   init.c					\
+SRC			:= main.c								\
+			   error.c								\
+			   free.c								\
+			   init.c								\
 			\
-			   menu/menu.c				\
-			   menu/app.c				\
+			   menu/menu.c							\
+			   menu/menu_init.c						\
+			   menu/menu_state.c					\
+			   menu/menu_render.c					\
+			   menu/menu_navigation.c				\
+			   menu/menu_selection.c				\
+			   menu/player_init.c					\
+			   menu/app.c							\
+			   menu/input_handlers.c				\
+			   menu/player_movement.c				\
+			   menu/player_rotation.c				\
+			   menu/door_system.c					\
 			\
-			   parsing/map.c			\
-			   parsing/parse_map.c		\
-			   parsing/arguments.c		\
-			   parsing/line_utils.c		\
-			   parsing/map_reader.c		\
-			   parsing/map_builder.c	\
-			   parsing/map_utils.c		\
+		   parsing/map.c						\
+		   parsing/parse_rgb.c					\
+		   parsing/parse_texture_config.c		\
+		   parsing/parse_config_validation.c	\
+		   parsing/parse_map.c					\
+		   parsing/map_validation.c				\
+		   parsing/arguments.c					\
+		   parsing/line_utils.c					\
+		   parsing/map_reader.c					\
+		   parsing/map_builder.c				\
+		   parsing/map_utils.c					\
 			\
-			   render/render.c			\
-			   render/texture.c			\
+		   render/render.c						\
+		   render/raycast.c						\
+		   render/raycast_utils.c				\
+		   render/raycast_init.c				\
+		   render/raycast_core.c				\
+		   render/minimap_render.c				\
+		   render/minimap_draw.c				\
+		   render/texture.c						\
+		   render/texture_mapping.c				\
 			\
-			   helpers/string.c			\
-			   helpers/split.c			\
-			   helpers/char.c			\
-			   helpers/string_array.c	\
-			   helpers/memory.c			\
+			   helpers/string.c						\
+			   helpers/char.c						\
+			   helpers/string_array.c				\
 			\
-			   debug/debug.c			\
+			   debug/debug.c						\
 			\
 
 SRC			:= $(SRC:%=$(SRC_DIR)/%)
@@ -65,38 +84,47 @@ MLX_DIR		:= mlx_linux
 MLX_TARGET	:= $(MLX_DIR)/libmlx_Linux.a
 MLX_FLAGS	:= -L $(MLX_DIR) -lmlx_Linux -lX11 -lXext
 
-LIBS		:= $(MLX_TARGET)
-LIB_DIRS	:= $(MLX_DIR)
+LIBFT_DIR	:= libft
+LIBFT_TARGET:= $(LIBFT_DIR)/libft.a
+LIBFT_FLAGS	:= -L $(LIBFT_DIR) -lft
+
+LIBS		:= $(MLX_TARGET) $(LIBFT_TARGET)
+LIB_DIRS	:= $(MLX_DIR) $(LIBFT_DIR)
 
 BUILD_DIR	:= build
 OBJ			:= $(SRC:$(SRC_DIR)/%.c=$(BUILD_DIR)/%.o)
 
 CC			:= cc
 CFLAGS		:= -Wall -Wextra -Werror -g3
-CPPFLAGS	:= $(INC:%=-I%)
+INC_FLAGS	:= $(INC:%=-I%)
 
-LDFLAGS		:= -L $(LIB_DIRS)
-LDLIBS		:= $(MLX_FLAGS)
+LDFLAGS		:= -L $(MLX_DIR) -L $(LIBFT_DIR)
+LDLIBS		:= $(MLX_FLAGS) $(LIBFT_FLAGS) -lm
 
 MAKEFLAGS	+= --silent --no-print-directory
 
 all		: $(NAME)
 
 $(MLX_TARGET):
-	printf "%-50b" "Compiling $(BOLD)MiniLibX... $(DEFAULT)"
+	printf "%-60b" "Compiling $(BOLD)MiniLibX... $(DEFAULT)"
 	git clone $(MLX_REPO) $(MLX_DIR) 2> /dev/null
 	$(MAKE) -C $(MLX_DIR) > /dev/null 2>&1
 	echo "$(GREEN)$(DONE)$(DEFAULT)"
 
+$(LIBFT_TARGET):
+	printf "%-60b" "Compiling $(BOLD)libft... $(DEFAULT)"
+	$(MAKE) -C $(LIBFT_DIR) > /dev/null 2>&1
+	echo "$(GREEN)$(DONE)$(DEFAULT)"
+
 $(BUILD_DIR)/%.o: $(SRC_DIR)/%.c
-	printf "%-50b" \
+	printf "%-60b" \
 		"Compiling $(BOLD)$(patsubst $(SRC_DIR)/%,%,$<)... $(DEFAULT)"
 	mkdir -p $(@D)
-	$(CC) $(CFLAGS) $(CPPFLAGS) -o $@ -c $<
+	$(CC) $(CFLAGS) $(INC_FLAGS) -o $@ -c $<
 	echo "$(GREEN)$(DONE)$(DEFAULT)"
 
 $(NAME): $(LIBS) $(OBJ)
-	printf "%-50b" \
+	printf "%-60b" \
 		"Compiling $(BOLD)$@... $(DEFAULT)"
 	$(CC) $(LDFLAGS) $(OBJ) $(LDLIBS) -o $(NAME)
 	echo "$(GREEN)$(DONE)$(DEFAULT)"
@@ -107,14 +135,18 @@ clean	:
 	printf "%-55b" "$(RED)Deleting $(BOLD)objects... $(DEFAULT)"
 	rm -rf $(BUILD_DIR)
 	@if [ -d "$(LIB_DIRS)" ]; then \
-		$(MAKE) clean -C $(LIB_DIRS) > /dev/null; \
+		$(MAKE) clean -C $(MLX_DIR) > /dev/null; \
+		$(MAKE) clean -C $(LIBFT_DIR) > /dev/null; \
 	fi
 	echo "$(GREEN)$(DONE)$(DEFAULT)"
 
 fclean	: clean
 	printf "%-55b" "$(RED)Deleting $(BOLD)executables... $(DEFAULT)"
-	@if [ -d "$(LIB_DIRS)" ]; then \
-		rm -rf $(LIB_DIRS); \
+	@if [ -d "$(MLX_DIR)" ]; then \
+		rm -rf $(MLX_DIR); \
+	fi
+	@if [ -d "$(LIBFT_DIR)" ]; then \
+		$(MAKE) fclean -C $(LIBFT_DIR) > /dev/null; \
 	fi
 	rm -f $(NAME)
 	echo "$(GREEN)$(DONE)$(DEFAULT)"

@@ -16,6 +16,7 @@
 #include "helpers.h"
 #include "constants.h"
 
+/* Pads a single line with spaces to reach maximum width */
 static char	*pad_single_line(const char *line, size_t maxw)
 {
 	size_t	k;
@@ -39,6 +40,7 @@ static char	*pad_single_line(const char *line, size_t maxw)
 	return (padded);
 }
 
+/* Converts array of lines to rectangular map by padding each line */
 char	**pad_lines_to_map(char **lines, size_t count, size_t maxw)
 {
 	size_t	r;
@@ -67,6 +69,7 @@ char	**pad_lines_to_map(char **lines, size_t count, size_t maxw)
 	return (map);
 }
 
+/* Processes a map row to find player start position and direction */
 static int	process_row(struct s_game *game, size_t r, int *player_count)
 {
 	size_t	c;
@@ -89,6 +92,7 @@ static int	process_row(struct s_game *game, size_t r, int *player_count)
 	return (SUCCESS);
 }
 
+/* Finds player start position in map and validates exactly one exists */
 int	find_and_set_player(struct s_game *game)
 {
 	size_t	r;

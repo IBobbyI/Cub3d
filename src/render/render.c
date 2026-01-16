@@ -13,12 +13,10 @@
 #include "cube.h"
 #include "constants.h"
 
+/* Main game render function: clear window and draw raycast view */
 int	render_game(t_context *ctxt)
 {
 	mlx_clear_window(ctxt->mlx->mlx, ctxt->mlx->mlx_win);
-	mlx_string_put(ctxt->mlx->mlx, ctxt->mlx->mlx_win, 40, 40,
-		0x00CCFFCC, "Rendering started (placeholder)");
-	mlx_string_put(ctxt->mlx->mlx, ctxt->mlx->mlx_win, 40, 64,
-		0x0099CCFF, "Press M to open the menu");
+	render_raycast(ctxt);
 	return (SUCCESS);
 }

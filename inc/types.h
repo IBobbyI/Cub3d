@@ -6,7 +6,7 @@
 /*   By: boschwie <boschwie@student.42nice.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/31 18:01:00 by boschwie          #+#    #+#             */
-/*   Updated: 2025/10/07 18:26:37 by boschwie         ###   ########.fr       */
+/*   Updated: 2026/01/16 10:00:31 by boschwie         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -51,6 +51,8 @@ typedef struct s_mlx
 	int					bits_per_pixel;
 	int					line_length;
 	int					endian;
+	int					screen_width;
+	int					screen_height;
 }						t_mlx;
 
 /* Used to collect map info */
@@ -70,7 +72,8 @@ struct s_collect_state
 typedef struct s_map_info
 {
 	char				*filename;
-	struct s_texture	texures[4];
+	struct s_texture	textures[4];
+	struct s_texture	door_texture;
 	int					floor_color;
 	int					ceiling_color;
 }						t_map_info;
@@ -85,6 +88,7 @@ typedef struct s_game
 	struct s_pos		starting_position;
 	char				starting_direction;
 	struct s_map_info	map_info;
+	char				**door_open_state;
 }						t_game;
 
 /* Contains playr information */
@@ -95,6 +99,16 @@ typedef struct s_player
 	struct s_vec		plane;
 	float				move_speed;
 	float				rot_speed;
+	int					moving_forward;
+	int					moving_backward;
+	int					moving_left;
+	int					moving_right;
+	int					turning_left;
+	int					turning_right;
+	int					action_key;
+	int					mouse_x;
+	int					mouse_y;
+	float				mouse_sensitivity;
 }						t_player;
 
 typedef enum e_app_state
@@ -112,7 +126,7 @@ typedef enum e_menu_page
 	MENU_SETTINGS
 }						t_menu_page;
 
-typedef	struct s_menu
+typedef struct s_menu
 {
 	int					open;
 	int					selected;

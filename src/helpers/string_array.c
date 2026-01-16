@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   string_array.c                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: boschwie <boschwie@student.42nice.fr>      +#+  +:+       +#+        */
+/*   By: rlarbi <rlarbi@student.42nice.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/24 11:58:10 by boschwie          #+#    #+#             */
-/*   Updated: 2025/10/07 14:58:55 by boschwie         ###   ########.fr       */
+/*   Updated: 2025/12/07 18:40:17 by rlarbi           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,8 +24,7 @@ size_t	strarray_size(char **array)
 	return (i);
 }
 
-/* Free function that frees a string array fully and frees
- * the initial pointer as well*/
+/* Free all strings in array and the array pointer itself */
 void	strarray_delete_all(char **array)
 {
 	size_t	i;

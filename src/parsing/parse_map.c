@@ -13,13 +13,14 @@
 #include <fcntl.h>
 #include <unistd.h>
 #include <stdlib.h>
-#include <stdio.h>
 
 #include "constants.h"
 #include "helpers.h"
 #include "cube.h"
 
-/* Public: orchestrate map loading using the small helpers above */
+#include "debug.h"
+
+/* Loads map from file, pads lines, and finds player start position */
 int	get_map(char *filename, struct s_game *game)
 {
 	char	**lines;
@@ -53,6 +54,18 @@ int	get_map(char *filename, struct s_game *game)
 	game->width = (int)maxw;
 	strarray_delete_all(lines);
 	if (find_and_set_player(game) == ERROR)
+	{
+		r = 0;
+		while (r < (size_t)game->height)
+		{
+			free(game->map[r]);
+			r++;
+		}
+		free(game->map);
+		game->map = NULL;
+		return (ERROR);
+	}
+	if (validate_map_closed(game) == ERROR)
 	{
 		r = 0;
 		while (r < (size_t)game->height)

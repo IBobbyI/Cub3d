@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   arguments.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: boschwie <boschwie@student.42nice.fr>      +#+  +:+       +#+        */
+/*   By: rlarbi <rlarbi@student.42nice.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/01 16:24:28 by boschwie          #+#    #+#             */
-/*   Updated: 2025/10/07 09:49:49 by boschwie         ###   ########.fr       */
+/*   Updated: 2025/12/07 18:40:17 by rlarbi           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,6 +16,7 @@
 #include "helpers.h"
 #include "constants.h"
 
+/* Validates .cub file extension and checks if file is readable */
 int	check_extension(char *filename)
 {
 	size_t	len;
@@ -57,6 +58,7 @@ int	check_extension(char *filename)
 	return (SUCCESS);
 }
 
+/* Validates arguments and loads textures and map from file */
 int	validate_arguments(t_context *ctxt, char *filename)
 {
 	if (!filename)
