@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   types.h                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: rlarbi <rlarbi@student.42nice.fr>          +#+  +:+       +#+        */
+/*   By: boschwie <boschwie@student.42nice.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/31 18:01:00 by boschwie          #+#    #+#             */
-/*   Updated: 2026/01/04 17:20:23 by rlarbi           ###   ########.fr       */
+/*   Updated: 2026/01/16 10:00:31 by boschwie         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -126,7 +126,7 @@ typedef enum e_menu_page
 	MENU_SETTINGS
 }						t_menu_page;
 
-typedef	struct s_menu
+typedef struct s_menu
 {
 	int					open;
 	int					selected;

@@ -22,6 +22,9 @@ static void	draw_settings_page(t_context *ctxt, int x, int y)
 }
 
 /* Draw main menu using XPM images with selector on current choice */
+/**
+ * Divide this function in two separate modules to fit the norm
+ */
 static void	draw_main_selector_images(t_context *ctxt, int sel,
 	int x_hint, int y_start)
 {

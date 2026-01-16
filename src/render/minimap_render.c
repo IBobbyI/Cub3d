@@ -6,7 +6,7 @@
 /*   By: boschwie <boschwie@student.42nice.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/07 17:30:00 by rlarbi            #+#    #+#             */
-/*   Updated: 2025/12/11 18:29:16 by boschwie         ###   ########.fr       */
+/*   Updated: 2026/01/16 10:11:41 by boschwie         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -42,6 +42,9 @@ static void	render_minimap_viewport(t_context *ctxt, int mm_size, int cell_s)
 }
 
 /* Draw white border around minimap with specified thickness */
+/**
+ * Divide this function in two separate modules to fit the norm
+ */
 static void	draw_minimap_border(t_context *ctxt, int mm_size)
 {
 	int	x;
@@ -95,10 +98,13 @@ static void	init_line_params(t_line_params *p, int x0, int y0, int x1, int y1)
 	p->err = p->dx + p->dy;
 }
 
+/**
+ * Handle too many args issue
+ */
 static void	draw_line(t_context *ctxt, int x0, int y0, int x1, int y1, int color)
 {
 	t_line_params	lp;
-	int	e2;
+	int				e2;
 
 	init_line_params(&lp, x0, y0, x1, y1);
 	while (1)

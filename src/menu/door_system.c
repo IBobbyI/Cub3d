@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   door_system.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: rlarbi <rlarbi@student.42nice.fr>          +#+  +:+       +#+        */
+/*   By: boschwie <boschwie@student.42nice.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/04 00:00:00 by rlarbi            #+#    #+#             */
-/*   Updated: 2026/01/04 16:38:12 by rlarbi           ###   ########.fr       */
+/*   Updated: 2026/01/16 10:28:27 by boschwie         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -53,6 +53,9 @@ void	init_doors(t_game *game)
 	game->door_open_state[i] = NULL;
 }
 
+/**
+ * Useless on Linux i think, works only when ran on Mac
+ */
 /* Play door open sound in background */
 static void	play_door_sound(void)
 {
@@ -73,19 +76,19 @@ static int	is_player_near_door(t_context *ctxt, int door_x, int door_y)
 }
 
 /* Check if door should be open (player nearby) */
-int	is_door_open(t_game *game, int x, int y)
-{
-	(void)game;
-	(void)x;
-	(void)y;
-	return (0);
-}
+// int	is_door_open(t_game *game, int x, int y)
+// {
+// 	(void)game;
+// 	(void)x;
+// 	(void)y;
+// 	return (0);
+// }
 
 /* Toggle door - not used in simple system */
-void	toggle_door(t_context *ctxt)
-{
-	(void)ctxt;
-}
+// void	toggle_door(t_context *ctxt)
+// {
+// 	(void)ctxt;
+// }
 
 /* Check if door at position should block raycasting */
 int	should_door_block(t_context *ctxt, int x, int y)

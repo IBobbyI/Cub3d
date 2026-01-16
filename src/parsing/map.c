@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   map.c                                              :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: rlarbi <rlarbi@student.42nice.fr>          +#+  +:+       +#+        */
+/*   By: boschwie <boschwie@student.42nice.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/24 12:22:32 by rlarbi            #+#    #+#             */
-/*   Updated: 2025/12/07 18:40:15 by rlarbi           ###   ########.fr       */
+/*   Updated: 2026/01/16 10:22:55 by boschwie         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -37,7 +37,8 @@ static int	process_file(int fd, struct s_map_info *map_info,
 
 	*found_textures = 0;
 	*found_colors = 0;
-	while ((line = get_next_line(fd)) != NULL)
+	line = get_next_line(fd);
+	while (line != NULL)
 	{
 		rc = process_config_line(line, map_info,
 				found_textures, found_colors);
@@ -46,6 +47,7 @@ static int	process_file(int fd, struct s_map_info *map_info,
 			return (ERROR);
 		if (*found_textures >= 4 && *found_colors >= 2)
 			return (SUCCESS);
+		line = get_next_line(fd);
 	}
 	return (SUCCESS);
 }

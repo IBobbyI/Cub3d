@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   cube.h                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: rlarbi <rlarbi@student.42nice.fr>          +#+  +:+       +#+        */
+/*   By: boschwie <boschwie@student.42nice.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/31 17:57:21 by boschwie          #+#    #+#             */
-/*   Updated: 2026/01/04 17:20:23 by rlarbi           ###   ########.fr       */
+/*   Updated: 2026/01/16 10:05:13 by boschwie         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -87,7 +87,7 @@ int			validate_map_closed(struct s_game *game);
 /* Rendering */
 int			render_game(t_context *ctxt);
 int			render_raycast(t_context *ctxt);
-void			draw_minimap(t_context *ctxt);
+void		draw_minimap(t_context *ctxt);
 
 /* Textures (XPM) */
 int			load_xpm_into_texture(t_mlx *mlx, const char *path, t_texture *out);
