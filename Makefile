@@ -6,7 +6,7 @@
 #    By: boschwie <boschwie@student.42nice.fr>      +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/08/30 17:30:27 by boschwie          #+#    #+#              #
-#    Updated: 2026/01/26 09:32:39 by boschwie         ###   ########.fr        #
+#    Updated: 2026/01/26 10:03:48 by boschwie         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -33,40 +33,34 @@ SRC			:= main.c								\
 			   free.c								\
 			   init.c								\
 			\
-			   menu/menu.c							\
-			   menu/menu_init.c						\
-			   menu/menu_state.c					\
-			   menu/menu_render.c					\
-			   menu/menu_navigation.c				\
-			   menu/menu_selection.c				\
-			   menu/player_init.c					\
-			   menu/app.c							\
-			   menu/input_handlers.c				\
-			   menu/player_movement.c				\
-			   menu/player_rotation.c				\
-			   menu/door_system.c					\
+			   game/player_init.c					\
+			   game/app.c							\
+			   game/input_handlers.c				\
+			   game/player_movement.c				\
+			   game/player_rotation.c				\
+			   game/door_system.c					\
 			\
-		   parsing/map.c						\
-		   parsing/parse_rgb.c					\
-		   parsing/parse_texture_config.c		\
-		   parsing/parse_config_validation.c	\
-		   parsing/parse_map.c					\
-		   parsing/map_validation.c				\
-		   parsing/arguments.c					\
-		   parsing/line_utils.c					\
-		   parsing/map_reader.c					\
-		   parsing/map_builder.c				\
-		   parsing/map_utils.c					\
+			   parsing/map.c						\
+			   parsing/parse_rgb.c					\
+			   parsing/parse_texture_config.c		\
+			   parsing/parse_config_validation.c	\
+			   parsing/parse_map.c					\
+			   parsing/map_validation.c				\
+			   parsing/arguments.c					\
+			   parsing/line_utils.c					\
+			   parsing/map_reader.c					\
+			   parsing/map_builder.c				\
+			   parsing/map_utils.c					\
 			\
-		   render/render.c						\
-		   render/raycast.c						\
-		   render/raycast_utils.c				\
-		   render/raycast_init.c				\
-		   render/raycast_core.c				\
-		   render/minimap_render.c				\
-		   render/minimap_draw.c				\
-		   render/texture.c						\
-		   render/texture_mapping.c				\
+			   render/render.c						\
+			   render/raycast.c						\
+			   render/raycast_utils.c				\
+			   render/raycast_init.c				\
+			   render/raycast_core.c				\
+			   render/minimap_render.c				\
+			   render/minimap_draw.c				\
+			   render/texture.c						\
+			   render/texture_mapping.c				\
 			\
 			   helpers/string.c						\
 			   helpers/char.c						\
