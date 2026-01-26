@@ -6,7 +6,7 @@
 /*   By: boschwie <boschwie@student.42nice.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/13 17:14:05 by rlarbi            #+#    #+#             */
-/*   Updated: 2026/01/26 10:18:32 by boschwie         ###   ########.fr       */
+/*   Updated: 2026/01/26 12:22:02 by boschwie         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,24 +16,23 @@
 #include <math.h>
 
 /* Select wall texture based on ray side and direction (NO/SO/WE/EA) */
-static t_texture	*select_texture(t_context *ctxt, t_ray *ray, int side,
-		double ray_dir_x, double ray_dir_y)
+static t_texture	*select_texture(t_context *ctxt, t_ray *ray)
 {
 	if (ray->map_y >= 0 && ray->map_y < ctxt->game->height
 		&& ray->map_x >= 0 && ray->map_x < ctxt->game->width
 		&& ctxt->game->map[ray->map_y][ray->map_x] == 'D'
 		&& ctxt->game->map_info.door_texture.addr)
 		return (&ctxt->game->map_info.door_texture);
-	if (side == 0)
+	if (ray->side == 0)
 	{
-		if (ray_dir_x > 0)
+		if (ray->ray_dir_x > 0)
 			return (&ctxt->game->map_info.textures[2]);
 		else
 			return (&ctxt->game->map_info.textures[3]);
 	}
 	else
 	{
-		if (ray_dir_y > 0)
+		if (ray->ray_dir_y > 0)
 			return (&ctxt->game->map_info.textures[1]);
 		else
 			return (&ctxt->game->map_info.textures[0]);
@@ -86,7 +85,7 @@ void	draw_textured_column(t_context *ctxt, t_ray *ray, int x,
 	double		tex_pos;
 	int			line_height;
 
-	tex = select_texture(ctxt, ray, ray->side, ray->ray_dir_x, ray->ray_dir_y);
+	tex = select_texture(ctxt, ray);
 	wall_x = calc_wall_x(ray, ctxt->player);
 	if ((ray->side == 0 && ray->ray_dir_x > 0)
 		|| (ray->side == 1 && ray->ray_dir_y < 0))
@@ -108,6 +107,6 @@ void	draw_textured_column(t_context *ctxt, t_ray *ray, int x,
 			tex_y += tex->height;
 		tex_pos += step;
 		my_mlx_pixel_put(ctxt->mlx, x, y, get_texture_pixel(tex, tex_x, tex_y));
-		++y;
+		y++;
 	}
 }

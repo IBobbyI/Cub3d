@@ -20,19 +20,54 @@
 
 #include "debug.h"
 
-/* Loads map from file, pads lines, and finds player start position */
+static void	cleanup_map_on_error(t_game *game, size_t current_row)
+{
+	size_t	r;
+
+	r = 0;
+	while (r < current_row)
+	{
+		free(game->map[r]);
+		r++;
+	}
+	free(game->map);
+	game->map = NULL;
+}
+
+static int	build_game_map(struct s_game *game, char **lines,
+	size_t count, size_t maxw)
+{
+	char	**map;
+
+	map = pad_lines_to_map(lines, count, maxw);
+	if (!map)
+	{
+		basic_error("Memory allocation failed");
+		return (ERROR);
+	}
+	game->map = map;
+	game->height = (int)count;
+	game->width = (int)maxw;
+	return (SUCCESS);
+}
+
+static int	validate_game_map(struct s_game *game, size_t count)
+{
+	if (find_and_set_player(game) == ERROR
+		|| validate_map_closed(game) == ERROR)
+	{
+		cleanup_map_on_error(game, count);
+		return (ERROR);
+	}
+	return (SUCCESS);
+}
+
 int	get_map(char *filename, struct s_game *game)
 {
 	char	**lines;
 	size_t	count;
 	size_t	maxw;
-	char	**map;
-	size_t	r;
 
-	lines = NULL;
-	count = 0;
-	maxw = 0;
-	map = NULL;
 	if (!filename || !game)
 		return (ERROR);
 	lines = collect_map_lines(filename, &count, &maxw);
@@ -42,40 +77,11 @@ int	get_map(char *filename, struct s_game *game)
 		strarray_delete_all(lines);
 		return (ERROR);
 	}
-	map = pad_lines_to_map(lines, count, maxw);
-	if (!map)
+	if (build_game_map(game, lines, count, maxw) == ERROR)
 	{
 		strarray_delete_all(lines);
-		basic_error("Memory allocation failed");
 		return (ERROR);
 	}
-	game->map = map;
-	game->height = (int)count;
-	game->width = (int)maxw;
 	strarray_delete_all(lines);
-	if (find_and_set_player(game) == ERROR)
-	{
-		r = 0;
-		while (r < (size_t)game->height)
-		{
-			free(game->map[r]);
-			r++;
-		}
-		free(game->map);
-		game->map = NULL;
-		return (ERROR);
-	}
-	if (validate_map_closed(game) == ERROR)
-	{
-		r = 0;
-		while (r < (size_t)game->height)
-		{
-			free(game->map[r]);
-			r++;
-		}
-		free(game->map);
-		game->map = NULL;
-		return (ERROR);
-	}
-	return (SUCCESS);
+	return (validate_game_map(game, count));
 }

@@ -6,7 +6,7 @@
 /*   By: boschwie <boschwie@student.42nice.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/07 17:30:00 by rlarbi            #+#    #+#             */
-/*   Updated: 2026/01/26 10:34:12 by boschwie         ###   ########.fr       */
+/*   Updated: 2026/01/26 10:45:21 by boschwie         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,7 +15,7 @@
 #include "helpers.h"
 
 /* Load all game textures from map info */
-static int load_game_textures(t_context *ctxt)
+static int	load_game_textures(t_context *ctxt)
 {
 	int	i;
 
@@ -50,7 +50,7 @@ static int load_game_textures(t_context *ctxt)
 }
 
 /* Set player initial direction vector based on map starting char */
-static void init_player_direction(t_context *ctxt)
+static void	init_player_direction(t_context *ctxt)
 {
 	if (ctxt->game->starting_direction == 'N')
 	{
@@ -75,7 +75,7 @@ static void init_player_direction(t_context *ctxt)
 }
 
 /* Initialize player position, direction, plane, speeds and mouse */
-static void init_player_params(t_context *ctxt)
+static void	init_player_params(t_context *ctxt)
 {
 	ctxt->player->pos.x = ctxt->game->starting_position.x;
 	ctxt->player->pos.y = ctxt->game->starting_position.y;
@@ -90,7 +90,7 @@ static void init_player_params(t_context *ctxt)
 }
 
 /* Initialize player and load all textures */
-int init_player_and_textures(t_context *ctxt)
+int	init_player_and_textures(t_context *ctxt)
 {
 	if (load_game_textures(ctxt) == ERROR)
 		return (ERROR);

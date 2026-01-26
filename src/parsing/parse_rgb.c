@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   parse_rgb.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: rlarbi <rlarbi@student.42nice.fr>          +#+  +:+       +#+        */
+/*   By: boschwie <boschwie@student.42nice.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/07 17:30:00 by rlarbi            #+#    #+#             */
-/*   Updated: 2025/12/07 18:40:15 by rlarbi           ###   ########.fr       */
+/*   Updated: 2026/01/26 11:56:04 by boschwie         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -48,35 +48,59 @@ static int	validate_rgb_parts(char **parts)
 	return (SUCCESS);
 }
 
-/* Parses RGB string (R,G,B) and converts to packed integer color */
+static int	parse_single_component(const char *str, int *value)
+{
+	int	val;
+	int	i;
+
+	val = 0;
+	i = 0;
+	while (str[i] && is_digit(str[i]))
+	{
+		val = val * 10 + (str[i] - '0');
+		i++;
+	}
+	if (val < 0 || val > 255)
+		return (ERROR);
+	*value = val;
+	return (SUCCESS);
+}
+
+static int	extract_rgb_values(char **parts, int *r, int *g, int *b)
+{
+	if (parse_single_component(parts[0], r) == ERROR)
+		return (ERROR);
+	if (parse_single_component(parts[1], g) == ERROR)
+		return (ERROR);
+	if (parse_single_component(parts[2], b) == ERROR)
+		return (ERROR);
+	return (SUCCESS);
+}
+
 int	parse_rgb_triplet(const char *s, int *out_color)
 {
 	char	**parts;
 	int		rgb[3];
+	int		result;
 
 	if (!s || !out_color)
 		return (ERROR);
 	parts = split(s, ',');
-	if (!parts)
-		return (ERROR);
-	if (strarray_size(parts) != 3)
+	if (!parts || strarray_size(parts) != 3)
 	{
 		strarray_delete_all(parts);
-		basic_error("RGB: Wrong component count");
+		basic_error("RGB must have exactly 3 components");
 		return (ERROR);
 	}
 	if (validate_rgb_parts(parts) == ERROR)
-		return (ERROR);
-	rgb[0] = a_to_i(parts[0]);
-	rgb[1] = a_to_i(parts[1]);
-	rgb[2] = a_to_i(parts[2]);
-	strarray_delete_all(parts);
-	if (rgb[0] < 0 || rgb[0] > 255 || rgb[1] < 0
-		|| rgb[1] > 255 || rgb[2] < 0 || rgb[2] > 255)
 	{
-		basic_error("RGB: Component out of range (0-255)");
+		strarray_delete_all(parts);
 		return (ERROR);
 	}
+	result = extract_rgb_values(parts, &rgb[0], &rgb[1], &rgb[2]);
+	strarray_delete_all(parts);
+	if (result == ERROR)
+		return (ERROR);
 	*out_color = (rgb[0] << 16) | (rgb[1] << 8) | rgb[2];
 	return (SUCCESS);
 }

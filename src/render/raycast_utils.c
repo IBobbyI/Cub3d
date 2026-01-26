@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   raycast_utils.c                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: rlarbi <rlarbi@student.42nice.fr>          +#+  +:+       +#+        */
+/*   By: boschwie <boschwie@student.42nice.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/07 17:30:00 by rlarbi            #+#    #+#             */
-/*   Updated: 2025/12/07 18:40:23 by rlarbi           ###   ########.fr       */
+/*   Updated: 2026/01/26 11:31:15 by boschwie         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,8 +29,7 @@ void	my_mlx_pixel_put(t_mlx *mlx, int x, int y, int color)
 }
 
 /* Draw vertical line: ceiling, textured wall column, floor */
-void	draw_vertical_line(t_context *ctxt, t_ray *ray, int x,
-		int draw_start, int draw_end)
+void	draw_vertical_line(t_context *ctxt, t_ray *ray, t_draw_params *p)
 {
 	int	y;
 	int	ceiling_color;
@@ -40,18 +39,18 @@ void	draw_vertical_line(t_context *ctxt, t_ray *ray, int x,
 	ceiling_color = ctxt->game->map_info.ceiling_color;
 	floor_color = ctxt->game->map_info.floor_color;
 	y = 0;
-	while (y < draw_start)
+	while (y < p->draw_start)
 	{
-		my_mlx_pixel_put(ctxt->mlx, x, y, ceiling_color);
-		++y;
+		my_mlx_pixel_put(ctxt->mlx, p->x, y, ceiling_color);
+		y++;
 	}
-	draw_limits[0] = draw_start;
-	draw_limits[1] = draw_end;
-	draw_textured_column(ctxt, ray, x, draw_limits);
-	y = draw_end + 1;
+	draw_limits[0] = p->draw_start;
+	draw_limits[1] = p->draw_end;
+	draw_textured_column(ctxt, ray, p->x, draw_limits);
+	y = p->draw_end + 1;
 	while (y < ctxt->mlx->screen_height)
 	{
-		my_mlx_pixel_put(ctxt->mlx, x, y, floor_color);
-		++y;
+		my_mlx_pixel_put(ctxt->mlx, p->x, y, floor_color);
+		y++;
 	}
 }

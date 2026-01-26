@@ -3,15 +3,32 @@
 /*                                                        :::      ::::::::   */
 /*   raycast.h                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: rlarbi <rlarbi@student.42nice.fr>          +#+  +:+       +#+        */
+/*   By: boschwie <boschwie@student.42nice.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/13 00:00:00 by rlarbi            #+#    #+#             */
-/*   Updated: 2026/01/04 15:40:39 by rlarbi           ###   ########.fr       */
+/*   Updated: 2026/01/26 12:54:13 by boschwie         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef RAYCAST_H
 # define RAYCAST_H
+
+typedef struct s_fov_params
+{
+	int		center_x;
+	int		center_y;
+	int		cell_s;
+	double	max_range;
+}	t_fov_params;
+
+typedef struct s_draw_line_params
+{
+	int	x0;
+	int	y0;
+	int	x1;
+	int	y1;
+	int	color;
+}	t_draw_line_params;
 
 typedef struct s_line_params
 {
@@ -21,6 +38,13 @@ typedef struct s_line_params
 	int	step_y;
 	int	err;
 }	t_line_params;
+
+typedef struct s_draw_params
+{
+	int	x;
+	int	draw_start;
+	int	draw_end;
+}	t_draw_params;
 
 typedef struct s_ray
 {
@@ -41,8 +65,7 @@ typedef struct s_ray
 void	my_mlx_pixel_put(t_mlx *mlx, int x, int y, int color);
 void	draw_textured_column(t_context *ctxt, t_ray *ray, int x,
 			int *draw_limits);
-void	draw_vertical_line(t_context *ctxt, t_ray *ray, int x,
-			int draw_start, int draw_end);
+void	draw_vertical_line(t_context *ctxt, t_ray *ray, t_draw_params *p);
 void	init_ray(t_ray *ray, t_player *pl, int x, int screen_w);
 int		perform_dda(t_ray *ray, t_context *ctxt);
 void	calc_wall_params(t_ray *ray, int *line_h,
@@ -52,10 +75,9 @@ void	draw_minimap(t_context *ctxt);
 
 /* Minimap draw helpers */
 void	draw_cell_at(t_context *ctxt, int screen_x, int screen_y,
-			int cell_s, int color);
+			int cell_s);
 void	draw_player_center(t_context *ctxt, int center_x, int center_y);
-void	draw_player_fov(t_context *ctxt, int center_x, int center_y,
-			int cell_s, int minimap_size);
+void	draw_player_fov(t_context *ctxt, t_fov_params *params);
 int		get_tile_color(t_context *ctxt, int tile_x, int tile_y);
 
 #endif

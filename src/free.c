@@ -6,7 +6,7 @@
 /*   By: boschwie <boschwie@student.42nice.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/01 16:08:44 by boschwie          #+#    #+#             */
-/*   Updated: 2026/01/26 09:50:56 by boschwie         ###   ########.fr       */
+/*   Updated: 2026/01/26 10:56:19 by boschwie         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -46,6 +46,33 @@ void	free_mlx(t_context *ctxt)
 	}
 }
 
+/* Frees textures from game structure */
+static void	free_game_textures(t_context *ctxt)
+{
+	int	i;
+
+	if (!ctxt->game)
+		return ;
+	i = 0;
+	while (i < 4)
+	{
+		destroy_texture(ctxt->mlx, &ctxt->game->map_info.textures[i]);
+		i++;
+	}
+	destroy_texture(ctxt->mlx, &ctxt->game->map_info.door_texture);
+}
+
+/* Frees maps from game structure */
+static void	free_game_maps(t_context *ctxt)
+{
+	if (!ctxt->game)
+		return ;
+	free_map_grid(ctxt->game->map, ctxt->game->height);
+	if (ctxt->game->door_open_state)
+		free_map_grid(ctxt->game->door_open_state, ctxt->game->height);
+	free_map_info(&ctxt->game->map_info);
+}
+
 /* Free any strings in a s_map_info */
 void	free_map_info(t_map_info *mi)
 {
@@ -63,15 +90,14 @@ void	free_map_info(t_map_info *mi)
 		free(mi->door_texture.path);
 		mi->door_texture.path = NULL;
 	}
-	i = 0;
-	while (i < 4)
+	i = -1;
+	while (++i < 4)
 	{
 		if (mi->textures[i].path)
 		{
 			free(mi->textures[i].path);
 			mi->textures[i].path = NULL;
 		}
-		i++;
 	}
 	mi->floor_color = 0;
 	mi->ceiling_color = 0;
@@ -80,36 +106,23 @@ void	free_map_info(t_map_info *mi)
 /* Free any data in mlx_structure */
 int	free_structs(t_context *ctxt)
 {
-	int	i;
-
 	if (ctxt && ctxt->mlx)
 	{
-		if (ctxt->game)
-		{
-			i = 0;
-			while (i < 4)
-			{
-				destroy_texture(ctxt->mlx, &ctxt->game->map_info.textures[i]);
-				i++;
-			}
-			destroy_texture(ctxt->mlx, &ctxt->game->map_info.door_texture);
-		}
+		free_game_textures(ctxt);
 		free_mlx(ctxt);
 		free(ctxt->mlx);
 		ctxt->mlx = NULL;
 	}
 	if (ctxt && ctxt->game)
 	{
-		free_map_grid(ctxt->game->map, ctxt->game->height);
-		if (ctxt->game->door_open_state)
-			free_map_grid(ctxt->game->door_open_state, ctxt->game->height);
-		free_map_info(&ctxt->game->map_info);
+		free_game_maps(ctxt);
 		free(ctxt->game);
 		ctxt->game = NULL;
 	}
-	if (ctxt && ctxt->player)
+	if (ctxt->player)
+	{
 		free(ctxt->player);
-	free(ctxt);
-	ctxt = NULL;
+		ctxt->player = NULL;
+	}
 	return (SUCCESS);
 }

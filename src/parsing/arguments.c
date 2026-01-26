@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   arguments.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: rlarbi <rlarbi@student.42nice.fr>          +#+  +:+       +#+        */
+/*   By: boschwie <boschwie@student.42nice.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/01 16:24:28 by boschwie          #+#    #+#             */
-/*   Updated: 2025/12/07 18:40:17 by rlarbi           ###   ########.fr       */
+/*   Updated: 2026/01/26 11:02:35 by boschwie         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,13 +16,32 @@
 #include "helpers.h"
 #include "constants.h"
 
-/* Validates .cub file extension and checks if file is readable */
-int	check_extension(char *filename)
+static int	validate_file_accessible(char *filename)
 {
-	size_t	len;
 	int		fd;
 	char	buf;
 	int		n;
+
+	fd = open(filename, O_RDONLY);
+	if (fd == -1)
+	{
+		basic_error("Open failed");
+		return (ERROR);
+	}
+	n = read(fd, &buf, 1);
+	if (n == -1 || n == 0)
+	{
+		basic_error("Read failed");
+		close(fd);
+		return (ERROR);
+	}
+	close(fd);
+	return (SUCCESS);
+}
+
+int	check_extension(char *filename)
+{
+	size_t	len;
 
 	if (!filename)
 	{
@@ -41,21 +60,7 @@ int	check_extension(char *filename)
 		basic_error("Wrong file extension");
 		return (ERROR);
 	}
-	fd = open(filename, O_RDONLY);
-	if (fd == -1)
-	{
-		basic_error("Open failed");
-		return (ERROR);
-	}
-	n = read(fd, &buf, 1);
-	if (n == -1 || n == 0)
-	{
-		basic_error("Read failed");
-		close(fd);
-		return (ERROR);
-	}
-	close(fd);
-	return (SUCCESS);
+	return (validate_file_accessible(filename));
 }
 
 /* Validates arguments and loads textures and map from file */

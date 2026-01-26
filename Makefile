@@ -6,7 +6,7 @@
 #    By: boschwie <boschwie@student.42nice.fr>      +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/08/30 17:30:27 by boschwie          #+#    #+#              #
-#    Updated: 2026/01/26 10:03:48 by boschwie         ###   ########.fr        #
+#    Updated: 2026/01/26 11:15:06 by boschwie         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -59,6 +59,7 @@ SRC			:= main.c								\
 			   render/raycast_core.c				\
 			   render/minimap_render.c				\
 			   render/minimap_draw.c				\
+			   render/fov.c							\
 			   render/texture.c						\
 			   render/texture_mapping.c				\
 			\

@@ -6,12 +6,14 @@
 /*   By: boschwie <boschwie@student.42nice.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/31 18:01:00 by boschwie          #+#    #+#             */
-/*   Updated: 2026/01/26 10:14:11 by boschwie         ###   ########.fr       */
+/*   Updated: 2026/01/26 12:38:54 by boschwie         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef TYPES_H
 # define TYPES_H
+
+# include "helpers.h"
 
 /* Basic 3d position structure */
 typedef struct s_pos
@@ -55,7 +57,7 @@ typedef struct s_mlx
 }						t_mlx;
 
 /* Used to collect map info */
-struct s_collect_state
+typedef struct s_collect_state
 {
 	char	*line;
 	size_t	len;
@@ -65,7 +67,16 @@ struct s_collect_state
 	size_t	caparr;
 	int		in_map;
 	size_t	maxw;
-};
+}	t_collect_state;
+
+typedef struct s_map_collect
+{
+	int		fd;
+	char	*line;
+	t_list	*head;
+	size_t	maxw;
+	int		in_map;
+}	t_map_collect;
 
 /* Contains map info retrieved from input file */
 typedef struct s_map_info

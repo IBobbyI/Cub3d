@@ -6,7 +6,7 @@
 /*   By: boschwie <boschwie@student.42nice.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/07 17:30:00 by rlarbi            #+#    #+#             */
-/*   Updated: 2026/01/26 10:37:46 by boschwie         ###   ########.fr       */
+/*   Updated: 2026/01/26 11:26:07 by boschwie         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,11 +16,13 @@
 
 /* Draw a square cell on minimap at given screen position with color */
 void	draw_cell_at(t_context *ctxt, int screen_x, int screen_y,
-		int cell_s, int color)
+		int cell_s)
 {
 	int	px;
 	int	py;
+	int	color;
 
+	color = get_tile_color(ctxt, screen_x / cell_s, screen_y / cell_s);
 	py = 0;
 	while (py < cell_s)
 	{
@@ -28,9 +30,9 @@ void	draw_cell_at(t_context *ctxt, int screen_x, int screen_y,
 		while (px < cell_s)
 		{
 			my_mlx_pixel_put(ctxt->mlx, screen_x + px, screen_y + py, color);
-			++px;
+			px++;
 		}
-		++py;
+		py++;
 	}
 }
 
