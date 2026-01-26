@@ -53,42 +53,42 @@ int	append_char(char **buf, size_t *len, size_t *cap, char c)
 	return (rc);
 }
 
-/* Reads a line from file descriptor into dynamically allocated buffer */
-int	read_line(int fd, char **line, size_t *len, size_t *cap)
-{
-	ssize_t	nr;
-	char	c;
-	int		rc;
+// /* Reads a line from file descriptor into dynamically allocated buffer */
+// int	read_line(int fd, char **line, size_t *len, size_t *cap)
+// {
+// 	ssize_t	nr;
+// 	char	c;
+// 	int		rc;
 
-	while (1)
-	{
-		nr = read(fd, &c, 1);
-		if (nr < 0)
-			return (-1);
-		if (nr == 0)
-		{
-			if (*len > 0)
-			{
-				rc = append_char(line, len, cap, '\0');
-				if (rc == ERROR)
-					return (-1);
-				return (1);
-			}
-			else
-				return (0);
-		}
-		if (c == '\n')
-		{
-			rc = append_char(line, len, cap, '\0');
-			if (rc == ERROR)
-				return (-1);
-			return (1);
-		}
-		else
-		{
-			rc = append_char(line, len, cap, c);
-			if (rc == ERROR)
-				return (-1);
-		}
-	}
-}
+// 	while (1)
+// 	{
+// 		nr = read(fd, &c, 1);
+// 		if (nr < 0)
+// 			return (-1);
+// 		if (nr == 0)
+// 		{
+// 			if (*len > 0)
+// 			{
+// 				rc = append_char(line, len, cap, '\0');
+// 				if (rc == ERROR)
+// 					return (-1);
+// 				return (1);
+// 			}
+// 			else
+// 				return (0);
+// 		}
+// 		if (c == '\n')
+// 		{
+// 			rc = append_char(line, len, cap, '\0');
+// 			if (rc == ERROR)
+// 				return (-1);
+// 			return (1);
+// 		}
+// 		else
+// 		{
+// 			rc = append_char(line, len, cap, c);
+// 			if (rc == ERROR)
+// 				return (-1);
+// 		}
+// 	}
+// }

@@ -3,15 +3,16 @@
 /*                                                        :::      ::::::::   */
 /*   minimap_draw.c                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: rlarbi <rlarbi@student.42nice.fr>          +#+  +:+       +#+        */
+/*   By: boschwie <boschwie@student.42nice.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/07 17:30:00 by rlarbi            #+#    #+#             */
-/*   Updated: 2025/12/07 18:40:16 by rlarbi           ###   ########.fr       */
+/*   Updated: 2026/01/26 10:37:46 by boschwie         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "cube.h"
 #include "raycast.h"
+#include "constants.h"
 
 /* Draw a square cell on minimap at given screen position with color */
 void	draw_cell_at(t_context *ctxt, int screen_x, int screen_y,
@@ -38,7 +39,9 @@ void	draw_player_center(t_context *ctxt, int center_x, int center_y)
 {
 	int	px;
 	int	py;
+	int	size;
 
+	size = PLAYER_SIZE;
 	py = -3;
 	while (py <= 3)
 	{
@@ -46,7 +49,7 @@ void	draw_player_center(t_context *ctxt, int center_x, int center_y)
 		while (px <= 3)
 		{
 			my_mlx_pixel_put(ctxt->mlx, center_x + px, center_y + py,
-				0x00FF0000);
+				PLAYER_COLOR);
 			++px;
 		}
 		++py;
@@ -60,9 +63,9 @@ int	get_tile_color(t_context *ctxt, int tile_x, int tile_y)
 		&& tile_y >= 0 && tile_y < ctxt->game->height)
 	{
 		if (ctxt->game->map[tile_y][tile_x] == '1')
-			return (0x00000000);
+			return (BLACK);
 		else
-			return (0x00C0C0C0);
+			return (SILVER);
 	}
-	return (0x00404040);
+	return (CYPRUS);
 }

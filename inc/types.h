@@ -6,7 +6,7 @@
 /*   By: boschwie <boschwie@student.42nice.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/31 18:01:00 by boschwie          #+#    #+#             */
-/*   Updated: 2026/01/26 09:41:35 by boschwie         ###   ########.fr       */
+/*   Updated: 2026/01/26 10:14:11 by boschwie         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,7 +18,6 @@ typedef struct s_pos
 {
 	float				x;
 	float				y;
-	float				z;
 }						t_pos;
 
 /* Basic vector structure */

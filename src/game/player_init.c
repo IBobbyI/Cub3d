@@ -6,7 +6,7 @@
 /*   By: boschwie <boschwie@student.42nice.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/07 17:30:00 by rlarbi            #+#    #+#             */
-/*   Updated: 2026/01/26 09:50:07 by boschwie         ###   ########.fr       */
+/*   Updated: 2026/01/26 10:34:12 by boschwie         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -79,7 +79,6 @@ static void init_player_params(t_context *ctxt)
 {
 	ctxt->player->pos.x = ctxt->game->starting_position.x;
 	ctxt->player->pos.y = ctxt->game->starting_position.y;
-	ctxt->player->pos.z = 0.0f;
 	init_player_direction(ctxt);
 	ctxt->player->plane.x = -ctxt->player->dir.y * 0.66f;
 	ctxt->player->plane.y = ctxt->player->dir.x * 0.66f;

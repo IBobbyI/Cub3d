@@ -3,15 +3,16 @@
 /*                                                        :::      ::::::::   */
 /*   texture_mapping.c                                  :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: rlarbi <rlarbi@student.42nice.fr>          +#+  +:+       +#+        */
+/*   By: boschwie <boschwie@student.42nice.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/13 17:14:05 by rlarbi            #+#    #+#             */
-/*   Updated: 2026/01/04 16:38:12 by rlarbi           ###   ########.fr       */
+/*   Updated: 2026/01/26 10:18:32 by boschwie         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "cube.h"
 #include "raycast.h"
+#include "constants.h"
 #include <math.h>
 
 /* Select wall texture based on ray side and direction (NO/SO/WE/EA) */
@@ -66,7 +67,7 @@ static int	get_texture_pixel(t_texture *tex, int tex_x, int tex_y)
 
 	if (!tex || !tex->addr || tex_x < 0 || tex_x >= tex->width
 		|| tex_y < 0 || tex_y >= tex->height)
-		return (0x00FF00FF);
+		return (MAGENTA);
 	pixel = tex->addr + (tex_y * tex->line_length
 			+ tex_x * (tex->bits_per_pixel / 8));
 	return (*(int *)pixel);

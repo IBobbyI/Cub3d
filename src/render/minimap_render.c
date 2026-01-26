@@ -6,7 +6,7 @@
 /*   By: boschwie <boschwie@student.42nice.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/07 17:30:00 by rlarbi            #+#    #+#             */
-/*   Updated: 2026/01/16 10:11:41 by boschwie         ###   ########.fr       */
+/*   Updated: 2026/01/26 10:41:36 by boschwie         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,6 +15,7 @@
 
 #include "cube.h"
 #include "raycast.h"
+#include "constants.h"
 
 /* Render minimap tiles in viewport centered on player */
 static void	render_minimap_viewport(t_context *ctxt, int mm_size, int cell_s)
@@ -30,8 +31,8 @@ static void	render_minimap_viewport(t_context *ctxt, int mm_size, int cell_s)
 		params[4] = 0;
 		while (params[4] < params[0])
 		{
-			params[5] = 20 + params[4] * cell_s;
-			params[6] = 20 + params[3] * cell_s;
+			params[5] = OFFSET_X + params[4] * cell_s;
+			params[6] = OFFSET_Y + params[3] * cell_s;
 			draw_cell_at(ctxt, params[5], params[6], cell_s,
 				get_tile_color(ctxt, params[1] + params[4],
 					params[2] + params[3]));
@@ -51,16 +52,16 @@ static void	draw_minimap_border(t_context *ctxt, int mm_size)
 	int	y;
 	int	thickness;
 
-	thickness = 2;
+	thickness = BORDER_THICKNESS;
 	x = -thickness;
 	while (x < mm_size + thickness)
 	{
 		y = -thickness;
 		while (y < thickness)
 		{
-			my_mlx_pixel_put(ctxt->mlx, 20 + x, 20 + y, 0x00FFFFFF);
-			my_mlx_pixel_put(ctxt->mlx, 20 + x, 20 + mm_size - 1 - y,
-				0x00FFFFFF);
+			my_mlx_pixel_put(ctxt->mlx, OFFSET_X + x, OFFSET_Y + y, BORDER_COLOR);
+			my_mlx_pixel_put(ctxt->mlx, OFFSET_X + x, OFFSET_Y + mm_size - 1 - y,
+				BORDER_COLOR);
 			++y;
 		}
 		++x;
@@ -71,9 +72,9 @@ static void	draw_minimap_border(t_context *ctxt, int mm_size)
 		x = -thickness;
 		while (x < thickness)
 		{
-			my_mlx_pixel_put(ctxt->mlx, 20 + x, 20 + y, 0x00FFFFFF);
-			my_mlx_pixel_put(ctxt->mlx, 20 + mm_size - 1 - x, 20 + y,
-				0x00FFFFFF);
+			my_mlx_pixel_put(ctxt->mlx, OFFSET_X + x, OFFSET_Y + y, BORDER_COLOR);
+			my_mlx_pixel_put(ctxt->mlx, OFFSET_X + mm_size - 1 - x, OFFSET_Y + y,
+				BORDER_COLOR);
 			++x;
 		}
 		++y;
@@ -129,7 +130,7 @@ static void	draw_line(t_context *ctxt, int x0, int y0, int x1, int y1, int color
 static double	trace_minimap_ray(t_context *ctxt, double vx, double vy,
 		double max_world_range)
 {
-	const double	step = 0.05;
+	const double	step = RAY_STEP;
 	double			dist;
 	double			sample_x;
 	double			sample_y;
@@ -196,9 +197,9 @@ void	draw_player_fov(t_context *ctxt, int center_x, int center_y,
 	left_edge[1] = pl->dir.y + pl->plane.y;
 	right_edge[0] = pl->dir.x - pl->plane.x;
 	right_edge[1] = pl->dir.y - pl->plane.y;
-	draw_fov_edge(ctxt, left_edge, center_x, center_y, cell_s, 0x00FF8800,
+	draw_fov_edge(ctxt, left_edge, center_x, center_y, cell_s, FOV_COLOR,
 		max_world_range);
-	draw_fov_edge(ctxt, right_edge, center_x, center_y, cell_s, 0x00FF8800,
+	draw_fov_edge(ctxt, right_edge, center_x, center_y, cell_s, FOV_COLOR,
 		max_world_range);
 }
 
@@ -207,14 +208,17 @@ void	draw_minimap(t_context *ctxt)
 {
 	int	minimap_size;
 	int	cell_size;
+	int	center_x;
+	int	center_y;
 
 	if (!ctxt || !ctxt->game || !ctxt->game->map || !ctxt->player)
 		return ;
-	minimap_size = 160;
-	cell_size = 8;
+	minimap_size = MINIMAP_SIZE;
+	cell_size = CELL_SIZE;
+	center_x = OFFSET_X + minimap_size / 2;
+	center_y = OFFSET_Y + minimap_size / 2;
 	render_minimap_viewport(ctxt, minimap_size, cell_size);
 	draw_minimap_border(ctxt, minimap_size);
-	draw_player_fov(ctxt, 20 + minimap_size / 2, 20 + minimap_size / 2,
-		cell_size, minimap_size);
-	draw_player_center(ctxt, 20 + minimap_size / 2, 20 + minimap_size / 2);
+	draw_player_fov(ctxt, center_x, center_y, cell_size, minimap_size);
+	draw_player_center(ctxt, center_x, center_y);
 }
