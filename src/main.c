@@ -6,7 +6,7 @@
 /*   By: boschwie <boschwie@student.42nice.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/30 17:34:27 by boschwie          #+#    #+#             */
-/*   Updated: 2026/01/26 11:38:59 by boschwie         ###   ########.fr       */
+/*   Updated: 2026/01/26 12:58:00 by boschwie         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -59,7 +59,6 @@ static void	setup_hooks(t_context *ctxt)
 	mlx_hook(ctxt->mlx->mlx_win, 6, 1L << 6, mouse_motion_handler, ctxt);
 	mlx_hook(ctxt->mlx->mlx_win, 17, 0, free_structs, ctxt);
 	mlx_loop_hook(ctxt->mlx->mlx, game_loop, ctxt);
-	mlx_loop(ctxt->mlx->mlx);
 }
 
 int	main(int ac, char **av)
