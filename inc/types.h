@@ -6,7 +6,7 @@
 /*   By: boschwie <boschwie@student.42nice.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/31 18:01:00 by boschwie          #+#    #+#             */
-/*   Updated: 2026/01/16 10:00:31 by boschwie         ###   ########.fr       */
+/*   Updated: 2026/01/26 09:41:35 by boschwie         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -113,32 +113,8 @@ typedef struct s_player
 
 typedef enum e_app_state
 {
-	APP_MENU,
 	APP_PLAYING,
-	APP_PAUSED
 }						t_app_state;
-
-typedef enum e_menu_page
-{
-	MENU_MAIN,
-	MENU_START,
-	MENU_HELP,
-	MENU_SETTINGS
-}						t_menu_page;
-
-typedef struct s_menu
-{
-	int					open;
-	int					selected;
-	t_menu_page			page;
-	t_texture			img_bg;
-	t_texture			img_title;
-	t_texture			img_item_start;
-	t_texture			img_item_help;
-	t_texture			img_item_settings;
-	t_texture			img_item_quit;
-	t_texture			img_selector;
-}						t_menu;
 
 /* Main structure containing needed data for program to run */
 typedef struct s_context
@@ -147,9 +123,6 @@ typedef struct s_context
 	struct s_game		*game;
 	struct s_player		*player;
 	t_app_state			state;
-	struct s_menu		menu;
-	int					texture_pack;
-	char				*pending_map_path;
 }						t_context;
 
 #endif /* TYPES_H */

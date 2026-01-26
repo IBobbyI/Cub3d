@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   constants.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: rlarbi <rlarbi@student.42nice.fr>          +#+  +:+       +#+        */
+/*   By: boschwie <boschwie@student.42nice.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/31 18:02:04 by boschwie          #+#    #+#             */
-/*   Updated: 2026/01/04 16:38:12 by rlarbi           ###   ########.fr       */
+/*   Updated: 2026/01/26 10:00:24 by boschwie         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,8 +28,6 @@
  * Key constants
  */
 # define ESC		65307
-# define ENTER		65293
-# define KEY_M		109
 
 /* W A S D */
 # define UP			119

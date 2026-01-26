@@ -2,21 +2,24 @@
 /*                                                                            */
 /*                                                        :::      ::::::::   */
 /*   app.c                                              :+:      :+:    :+:   */
-/*                                                    +:+ +:+         +:+     */
-/*   By: rlarbi <rlarbi@student.42nice.fr>          +#+  +:+       +#+        */
-/*                                                +#+#+#+#+#+   +#+           */
+/*                                                    +:+ +:+
+	+:+     */
+/*   By: rlarbi <rlarbi@student.42nice.fr>          +#+  +:+
+	+#+        */
+/*                                                +#+#+#+#+#+
+	+#+           */
 /*   Created: 2025/12/07 17:30:00 by rlarbi            #+#    #+#             */
 /*   Updated: 2025/12/07 17:45:06 by rlarbi           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "cube.h"
 #include "constants.h"
+#include "cube.h"
 
 /* Apply player movement and rotation based on current input state */
 static void	apply_movement(t_context *ctxt)
 {
-	t_player	*pl;
+	t_player *pl;
 
 	if (!ctxt->player || !ctxt->game || !ctxt->game->map)
 		return ;
@@ -27,15 +30,14 @@ static void	apply_movement(t_context *ctxt)
 }
 
 /* Main application loop - render menu or game based on state */
-int	app_loop(t_context *ctxt)
+int	game_loop(t_context *ctxt)
 {
-	static int	frame_count = 0;
+	static int frame_count = 0;
 
 	if (++frame_count % 2 != 0)
 		return (SUCCESS);
-	if (ctxt->state == APP_MENU || (ctxt->state == APP_PAUSED
-			&& ctxt->menu.open))
-		return (render_menu(ctxt));
 	apply_movement(ctxt);
+	if (ctxt->player->action_key)
+		toggle_door(ctxt);
 	return (render_game(ctxt));
 }

@@ -6,7 +6,7 @@
 /*   By: boschwie <boschwie@student.42nice.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/01 16:08:44 by boschwie          #+#    #+#             */
-/*   Updated: 2026/01/26 09:29:22 by boschwie         ###   ########.fr       */
+/*   Updated: 2026/01/26 09:50:56 by boschwie         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -80,18 +80,13 @@ void	free_map_info(t_map_info *mi)
 /* Free any data in mlx_structure */
 int	free_structs(t_context *ctxt)
 {
+	int	i;
+
 	if (ctxt && ctxt->mlx)
 	{
-		destroy_texture(ctxt->mlx, &ctxt->menu.img_bg);
-		destroy_texture(ctxt->mlx, &ctxt->menu.img_title);
-		destroy_texture(ctxt->mlx, &ctxt->menu.img_item_start);
-		destroy_texture(ctxt->mlx, &ctxt->menu.img_item_help);
-		destroy_texture(ctxt->mlx, &ctxt->menu.img_item_settings);
-		destroy_texture(ctxt->mlx, &ctxt->menu.img_item_quit);
-		destroy_texture(ctxt->mlx, &ctxt->menu.img_selector);
 		if (ctxt->game)
 		{
-			int i = 0;
+			i = 0;
 			while (i < 4)
 			{
 				destroy_texture(ctxt->mlx, &ctxt->game->map_info.textures[i]);
@@ -103,7 +98,6 @@ int	free_structs(t_context *ctxt)
 		free(ctxt->mlx);
 		ctxt->mlx = NULL;
 	}
-
 	if (ctxt && ctxt->game)
 	{
 		free_map_grid(ctxt->game->map, ctxt->game->height);

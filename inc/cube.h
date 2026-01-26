@@ -6,7 +6,7 @@
 /*   By: boschwie <boschwie@student.42nice.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/31 17:57:21 by boschwie          #+#    #+#             */
-/*   Updated: 2026/01/16 10:05:13 by boschwie         ###   ########.fr       */
+/*   Updated: 2026/01/26 09:54:34 by boschwie         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,33 +26,10 @@ void		initialize_ctxt(t_context *ctxt, t_game *game, t_player *player);
 int			initialize_mlx(char *filename, t_context *ctxt);
 
 /* App/menu loop and control */
-int			app_loop(t_context *ctxt);
-int			init_menu(t_context *ctxt);
-void		open_menu(t_context *ctxt);
-void		close_menu(t_context *ctxt);
-void		toggle_menu(t_context *ctxt);
+int			game_loop(t_context *ctxt);
+int			init_player_and_textures(t_context *ctxt);
 void		reset_mouse_state(t_context *ctxt);
-int			render_menu(t_context *ctxt);
-int			menu_handle_key(t_context *ctxt, int key);
 int			attempt_start_game(t_context *ctxt);
-
-/* Menu rendering */
-void		draw_menu_line(t_context *ctxt, int x, int y, int color, char *txt);
-int			items_images_ready(t_context *ctxt);
-void		draw_main_selector(t_context *ctxt, int sel, int x, int y);
-void		draw_start_selector(t_context *ctxt, int sel, int x, int y);
-void		draw_help_page(t_context *ctxt, int x, int y);
-
-/* Menu navigation */
-void		move_selection_up(t_context *ctxt);
-void		move_selection_down(t_context *ctxt);
-void		set_menu_page(t_context *ctxt, t_menu_page page);
-int			select_help_or_settings(t_context *ctxt);
-
-/* Menu selection */
-int			select_main(t_context *ctxt);
-int			select_start(t_context *ctxt);
-int			select_current(t_context *ctxt);
 
 /* Argument validation and Parsing */
 int			validate_arguments(t_context *ctxt, char *filename);

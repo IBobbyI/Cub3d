@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   player_init.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: rlarbi <rlarbi@student.42nice.fr>          +#+  +:+       +#+        */
+/*   By: boschwie <boschwie@student.42nice.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/07 17:30:00 by rlarbi            #+#    #+#             */
-/*   Updated: 2026/01/04 17:20:23 by rlarbi           ###   ########.fr       */
+/*   Updated: 2026/01/26 09:50:07 by boschwie         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,38 +14,8 @@
 #include "constants.h"
 #include "helpers.h"
 
-/* Set player initial direction vector based on map starting char */
-static void	init_player_direction(t_context *ctxt)
-{
-	if (ctxt->game->starting_direction == 'N')
-	{
-		ctxt->player->dir.x = 0.0f;
-		ctxt->player->dir.y = -1.0f;
-	}
-	else if (ctxt->game->starting_direction == 'S')
-	{
-		ctxt->player->dir.x = 0.0f;
-		ctxt->player->dir.y = 1.0f;
-	}
-	else if (ctxt->game->starting_direction == 'E')
-	{
-		ctxt->player->dir.x = 1.0f;
-		ctxt->player->dir.y = 0.0f;
-	}
-	else if (ctxt->game->starting_direction == 'W')
-	{
-		ctxt->player->dir.x = -1.0f;
-		ctxt->player->dir.y = 0.0f;
-	}
-	else
-	{
-		ctxt->player->dir.x = 1.0f;
-		ctxt->player->dir.y = 0.0f;
-	}
-}
-
-/* Load all 4 wall textures (NO, SO, WE, EA) from XPM files */
-static int	load_game_textures(t_context *ctxt)
+/* Load all game textures from map info */
+static int load_game_textures(t_context *ctxt)
 {
 	int	i;
 
@@ -79,8 +49,33 @@ static int	load_game_textures(t_context *ctxt)
 	return (SUCCESS);
 }
 
+/* Set player initial direction vector based on map starting char */
+static void init_player_direction(t_context *ctxt)
+{
+	if (ctxt->game->starting_direction == 'N')
+	{
+		ctxt->player->dir.x = 0.0f;
+		ctxt->player->dir.y = -1.0f;
+	}
+	else if (ctxt->game->starting_direction == 'S')
+	{
+		ctxt->player->dir.x = 0.0f;
+		ctxt->player->dir.y = 1.0f;
+	}
+	else if (ctxt->game->starting_direction == 'W')
+	{
+		ctxt->player->dir.x = -1.0f;
+		ctxt->player->dir.y = 0.0f;
+	}
+	else if (ctxt->game->starting_direction == 'E')
+	{
+		ctxt->player->dir.x = 1.0f;
+		ctxt->player->dir.y = 0.0f;
+	}
+}
+
 /* Initialize player position, direction, plane, speeds and mouse */
-static void	init_player_params(t_context *ctxt)
+static void init_player_params(t_context *ctxt)
 {
 	ctxt->player->pos.x = ctxt->game->starting_position.x;
 	ctxt->player->pos.y = ctxt->game->starting_position.y;
@@ -95,16 +90,9 @@ static void	init_player_params(t_context *ctxt)
 	ctxt->player->mouse_sensitivity = 0.001f;
 }
 
-/* Validate map, load textures, init player and start game */
-int	attempt_start_game(t_context *ctxt)
+/* Initialize player and load all textures */
+int init_player_and_textures(t_context *ctxt)
 {
-	if (!ctxt->pending_map_path)
-	{
-		basic_error("No map file provided");
-		return (ERROR);
-	}
-	if (validate_arguments(ctxt, ctxt->pending_map_path))
-		return (ERROR);
 	if (load_game_textures(ctxt) == ERROR)
 		return (ERROR);
 	ctxt->player = c_alloc(1, sizeof(*(ctxt->player)));
@@ -117,6 +105,5 @@ int	attempt_start_game(t_context *ctxt)
 	init_doors(ctxt->game);
 	if (ctxt->mlx && ctxt->mlx->mlx && ctxt->mlx->mlx_win)
 		mlx_mouse_hide(ctxt->mlx->mlx, ctxt->mlx->mlx_win);
-	close_menu(ctxt);
 	return (SUCCESS);
 }

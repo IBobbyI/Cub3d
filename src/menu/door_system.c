@@ -6,7 +6,7 @@
 /*   By: boschwie <boschwie@student.42nice.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/04 00:00:00 by rlarbi            #+#    #+#             */
-/*   Updated: 2026/01/16 10:28:27 by boschwie         ###   ########.fr       */
+/*   Updated: 2026/01/26 09:58:54 by boschwie         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -84,11 +84,12 @@ static int	is_player_near_door(t_context *ctxt, int door_x, int door_y)
 // 	return (0);
 // }
 
+/*CAREFUL : FUNCTION USELESS, WILL HAVE TO ADAPT LATER */
 /* Toggle door - not used in simple system */
-// void	toggle_door(t_context *ctxt)
-// {
-// 	(void)ctxt;
-// }
+void	toggle_door(t_context *ctxt)
+{
+	(void)ctxt;
+}
 
 /* Check if door at position should block raycasting */
 int	should_door_block(t_context *ctxt, int x, int y)
