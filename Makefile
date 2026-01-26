@@ -3,10 +3,10 @@
 #                                                         :::      ::::::::    #
 #    Makefile                                           :+:      :+:    :+:    #
 #                                                     +:+ +:+         +:+      #
-#    By: rlarbi <rlarbi@student.42nice.fr>          +#+  +:+       +#+         #
+#    By: boschwie <boschwie@student.42nice.fr>      +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/08/30 17:30:27 by boschwie          #+#    #+#              #
-#    Updated: 2026/01/04 16:38:12 by rlarbi           ###   ########.fr        #
+#    Updated: 2026/01/26 09:32:39 by boschwie         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -159,7 +159,7 @@ run		: all
 runv	: all
 	valgrind \
 		--leak-check=full --show-leak-kinds=all --track-fds=all	\
-		--track-origins=yes	\
+		--track-origins=yes --suppressions=valgrind.supp	\
 		./$(NAME) $(ARGS)
 
 norm	:

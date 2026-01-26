@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   free.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: rlarbi <rlarbi@student.42nice.fr>          +#+  +:+       +#+        */
+/*   By: boschwie <boschwie@student.42nice.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/01 16:08:44 by boschwie          #+#    #+#             */
-/*   Updated: 2025/12/07 18:40:16 by rlarbi           ###   ########.fr       */
+/*   Updated: 2026/01/26 09:29:22 by boschwie         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -58,6 +58,11 @@ void	free_map_info(t_map_info *mi)
 		free(mi->filename);
 		mi->filename = NULL;
 	}
+	if (mi->door_texture.path)
+	{
+		free(mi->door_texture.path);
+		mi->door_texture.path = NULL;
+	}
 	i = 0;
 	while (i < 4)
 	{
@@ -84,10 +89,21 @@ int	free_structs(t_context *ctxt)
 		destroy_texture(ctxt->mlx, &ctxt->menu.img_item_settings);
 		destroy_texture(ctxt->mlx, &ctxt->menu.img_item_quit);
 		destroy_texture(ctxt->mlx, &ctxt->menu.img_selector);
+		if (ctxt->game)
+		{
+			int i = 0;
+			while (i < 4)
+			{
+				destroy_texture(ctxt->mlx, &ctxt->game->map_info.textures[i]);
+				i++;
+			}
+			destroy_texture(ctxt->mlx, &ctxt->game->map_info.door_texture);
+		}
 		free_mlx(ctxt);
 		free(ctxt->mlx);
 		ctxt->mlx = NULL;
 	}
+
 	if (ctxt && ctxt->game)
 	{
 		free_map_grid(ctxt->game->map, ctxt->game->height);
