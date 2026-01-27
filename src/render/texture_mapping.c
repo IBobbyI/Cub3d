@@ -6,7 +6,7 @@
 /*   By: boschwie <boschwie@student.42nice.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/13 17:14:05 by rlarbi            #+#    #+#             */
-/*   Updated: 2026/01/27 13:03:44 by boschwie         ###   ########.fr       */
+/*   Updated: 2026/01/27 15:11:35 by boschwie         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,15 +34,13 @@ static t_texture	*select_texture(t_context *ctxt, t_ray *ray)
 	{
 		if (ray->ray_dir_x > 0)
 			return (&ctxt->game->map_info.textures[2]);
-		else
-			return (&ctxt->game->map_info.textures[3]);
+		return (&ctxt->game->map_info.textures[3]);
 	}
 	else
 	{
 		if (ray->ray_dir_y > 0)
 			return (&ctxt->game->map_info.textures[1]);
-		else
-			return (&ctxt->game->map_info.textures[0]);
+		return (&ctxt->game->map_info.textures[0]);
 	}
 }
 

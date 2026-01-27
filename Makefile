@@ -6,7 +6,7 @@
 #    By: boschwie <boschwie@student.42nice.fr>      +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/08/30 17:30:27 by boschwie          #+#    #+#              #
-#    Updated: 2026/01/26 11:15:06 by boschwie         ###   ########.fr        #
+#    Updated: 2026/01/27 15:00:30 by boschwie         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -22,7 +22,7 @@ YELL		:= \033[1;33m
 
 DONE		:= ✅
 
-ARGS		?= maps/test_large.cub
+ARGS		?= maps/nether.cub
 
 NAME		:= cub3d
 
