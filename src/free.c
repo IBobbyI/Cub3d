@@ -6,7 +6,7 @@
 /*   By: boschwie <boschwie@student.42nice.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/01 16:08:44 by boschwie          #+#    #+#             */
-/*   Updated: 2026/01/27 12:58:04 by boschwie         ###   ########.fr       */
+/*   Updated: 2026/01/27 14:09:03 by boschwie         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -56,6 +56,12 @@ static void	free_game_textures(t_context *ctxt)
 	while (i < 4)
 	{
 		destroy_texture(ctxt->mlx, &ctxt->game->map_info.textures[i]);
+		i++;
+	}
+	i = 0;
+	while (i < 8)
+	{
+		destroy_texture(ctxt->mlx, &ctxt->game->map_info.anim_frames[i]);
 		i++;
 	}
 	destroy_texture(ctxt->mlx, &ctxt->game->map_info.door_texture);
