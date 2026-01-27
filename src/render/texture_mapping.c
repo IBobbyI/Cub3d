@@ -6,23 +6,30 @@
 /*   By: boschwie <boschwie@student.42nice.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/13 17:14:05 by rlarbi            #+#    #+#             */
-/*   Updated: 2026/01/27 09:31:21 by boschwie         ###   ########.fr       */
+/*   Updated: 2026/01/27 13:03:44 by boschwie         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
+#include "constants.h"
 #include "cube.h"
 #include "raycast.h"
-#include "constants.h"
 #include <math.h>
 
 /* Select wall texture based on ray side and direction (NO/SO/WE/EA) */
 static t_texture	*select_texture(t_context *ctxt, t_ray *ray)
 {
-	if (ray->map_y >= 0 && ray->map_y < ctxt->game->height
-		&& ray->map_x >= 0 && ray->map_x < ctxt->game->width
+	if (ray->map_y >= 0 && ray->map_y < ctxt->game->height && ray->map_x >= 0
+		&& ray->map_x < ctxt->game->width
 		&& ctxt->game->map[ray->map_y][ray->map_x] == 'D'
 		&& ctxt->game->map_info.door_texture.addr)
 		return (&ctxt->game->map_info.door_texture);
+	if (ray->map_y >= 0 && ray->map_y < ctxt->game->height && ray->map_x >= 0
+		&& ray->map_x < ctxt->game->width
+		&& ctxt->game->map[ray->map_y][ray->map_x] == 'A'
+		&& ctxt->game->map_info.anim_frames
+		&& ctxt->game->map_info.anim_curr_frame < ctxt->game->map_info.anim_frame_count
+		&& ctxt->game->map_info.anim_frames[ctxt->game->map_info.anim_curr_frame].addr)
+		return (&ctxt->game->map_info.anim_frames[ctxt->game->map_info.anim_curr_frame]);
 	if (ray->side == 0)
 	{
 		if (ray->ray_dir_x > 0)
@@ -64,11 +71,11 @@ static int	get_texture_pixel(t_texture *tex, int tex_x, int tex_y)
 {
 	char	*pixel;
 
-	if (!tex || !tex->addr || tex_x < 0 || tex_x >= tex->width
-		|| tex_y < 0 || tex_y >= tex->height)
+	if (!tex || !tex->addr || tex_x < 0 || tex_x >= tex->width || tex_y < 0
+		|| tex_y >= tex->height)
 		return (MAGENTA);
-	pixel = tex->addr + (tex_y * tex->line_length
-			+ tex_x * (tex->bits_per_pixel / 8));
+	pixel = tex->addr + (tex_y * tex->line_length + tex_x * (tex->bits_per_pixel
+				/ 8));
 	return (*(int *)pixel);
 }
 
@@ -77,8 +84,8 @@ static int	calc_texture_x(t_ray *ray, double wall_x, int tex_width)
 {
 	int	tex_x;
 
-	if ((ray->side == 0 && ray->ray_dir_x > 0)
-		|| (ray->side == 1 && ray->ray_dir_y < 0))
+	if ((ray->side == 0 && ray->ray_dir_x > 0) || (ray->side == 1
+			&& ray->ray_dir_y < 0))
 		wall_x = 1.0 - wall_x;
 	tex_x = (int)(wall_x * tex_width) % tex_width;
 	return (tex_x);
@@ -104,8 +111,8 @@ static int	clamp_tex_y(int tex_y, int tex_height)
 }
 
 /* Render one column of texture pixels */
-static void	render_texture_column(t_context *ctxt, t_texture *tex,
-		int x, int tex_x, t_draw_params *params)
+static void	render_texture_column(t_context *ctxt, t_texture *tex, int x,
+		int tex_x, t_draw_params *params)
 {
 	double	step;
 	double	tex_pos;
@@ -116,8 +123,7 @@ static void	render_texture_column(t_context *ctxt, t_texture *tex,
 	y = params->draw_start;
 	while (y <= params->draw_end)
 	{
-		my_mlx_pixel_put(ctxt->mlx, x, y,
-			get_texture_pixel(tex, tex_x,
+		my_mlx_pixel_put(ctxt->mlx, x, y, get_texture_pixel(tex, tex_x,
 				clamp_tex_y((int)tex_pos, tex->height)));
 		tex_pos += step;
 		y++;

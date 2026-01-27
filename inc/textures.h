@@ -13,12 +13,14 @@
 #ifndef TEXTURES_H
 # define TEXTURES_H
 
-# define MENU_BG			"./assets/menu/bg.xpm"
-# define MENU_TITLE			"./assets/menu/title.xpm"
-# define MENU_ITEM_START	"./assets/menu/item_start.xpm"
-# define MENU_ITEM_HELP		"./assets/menu/item_help.xpm"
-# define MENU_ITEM_SET		"./assets/menu/item_settings.xpm"
-# define MENU_ITEM_QUIT		"./assets/menu/item_quit.xpm"
-# define MENU_SELECTOR		"./assets/menu/selector.xpm"
+# define FIRE_0				"./assets/animations/fire_0.xpm"
+# define FIRE_1				"./assets/animations/fire_1.xpm"
+# define FIRE_2				"./assets/animations/fire_2.xpm"
+# define FIRE_3				"./assets/animations/fire_3.xpm"
+# define FIRE_4				"./assets/animations/fire_4.xpm"
+# define FIRE_5				"./assets/animations/fire_5.xpm"
+# define FIRE_6				"./assets/animations/fire_6.xpm"
+# define FIRE_7				"./assets/animations/fire_7.xpm"
+
 
 #endif /* TEXTURES_H */

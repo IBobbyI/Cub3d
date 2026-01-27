@@ -3,15 +3,45 @@
 /*                                                        :::      ::::::::   */
 /*   init.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: rlarbi <rlarbi@student.42nice.fr>          +#+  +:+       +#+        */
+/*   By: boschwie <boschwie@student.42nice.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/24 12:19:50 by boschwie          #+#    #+#             */
-/*   Updated: 2025/12/07 18:40:17 by rlarbi           ###   ########.fr       */
+/*   Updated: 2026/01/27 13:03:11 by boschwie         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "cube.h"
 #include "constants.h"
+#include "cube.h"
+#include "textures.h"
+
+static int	load_anim_frames(t_context *ctxt)
+{
+	int		i;
+	char	*paths[] = {FIRE_0, FIRE_1, FIRE_2, FIRE_3, FIRE_4, FIRE_5, FIRE_6,
+			FIRE_7};
+
+	ctxt->game->map_info.anim_frame_count = 8;
+	ctxt->game->map_info.anim_frames = malloc(sizeof(t_texture) * 8);
+	if (!ctxt->game->map_info.anim_frames)
+		return (ERROR);
+	i = 0;
+	while (i < 8)
+	{
+		if (load_xpm_into_texture(ctxt->mlx, paths[i],
+				&ctxt->game->map_info.anim_frames[i]) == ERROR)
+		{
+			basic_error("Failed to load animation frame");
+			return (ERROR);
+		}
+		if (!ctxt->game->map_info.anim_frames[i].addr)
+		{
+			basic_error("Animation frame addr is NULL");
+			return (ERROR);
+		}
+		i++;
+	}
+	return (SUCCESS);
+}
 
 /* Initialize MLX: connection, window, image and get screen dimensions */
 int	initialize_mlx(char *filename, t_context *ctxt)
@@ -37,5 +67,9 @@ int	initialize_mlx(char *filename, t_context *ctxt)
 		return (ERROR);
 	ctxt->mlx->screen_width = screen_w;
 	ctxt->mlx->screen_height = screen_h;
+	ctxt->game->map_info.anim_frame_count = 0;
+	ctxt->game->map_info.anim_curr_frame = 0;
+	if (load_anim_frames(ctxt) == ERROR)
+		return (ERROR);
 	return (SUCCESS);
 }

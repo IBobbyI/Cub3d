@@ -19,7 +19,7 @@
 /* Apply player movement and rotation based on current input state */
 static void	apply_movement(t_context *ctxt)
 {
-	t_player	*pl;
+	t_player *pl;
 
 	if (!ctxt->player || !ctxt->game || !ctxt->game->map)
 		return ;
@@ -32,12 +32,18 @@ static void	apply_movement(t_context *ctxt)
 /* Main application loop - render menu or game based on state */
 int	game_loop(t_context *ctxt)
 {
-	static int	frame_count = 0;
+	static int frame_count = 0;
+	const int frames_per_step = 6;
 
 	if (++frame_count % 2 != 0)
 		return (SUCCESS);
 	apply_movement(ctxt);
 	if (ctxt->player->action_key)
 		toggle_door(ctxt);
+	if (ctxt->game && ctxt->game->map_info.anim_frame_count > 0)
+	{
+		ctxt->game->map_info.anim_curr_frame = (frame_count / frames_per_step)
+			% ctxt->game->map_info.anim_frame_count;
+	}
 	return (render_game(ctxt));
 }

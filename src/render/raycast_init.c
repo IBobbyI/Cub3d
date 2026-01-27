@@ -6,7 +6,7 @@
 /*   By: boschwie <boschwie@student.42nice.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/07 17:30:00 by rlarbi            #+#    #+#             */
-/*   Updated: 2026/01/26 12:03:13 by boschwie         ###   ########.fr       */
+/*   Updated: 2026/01/27 13:04:30 by boschwie         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -73,6 +73,8 @@ static int	check_hit_condition(t_context *ctxt, t_ray *ray)
 		|| ray->map_x >= ctxt->game->width)
 		return (1);
 	if (ctxt->game->map[ray->map_y][ray->map_x] == '1')
+		return (1);
+	if (ctxt->game->map[ray->map_y][ray->map_x] == 'A')
 		return (1);
 	if (should_door_block(ctxt, ray->map_x, ray->map_y))
 		return (1);

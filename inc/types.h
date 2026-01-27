@@ -6,7 +6,7 @@
 /*   By: boschwie <boschwie@student.42nice.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/31 18:01:00 by boschwie          #+#    #+#             */
-/*   Updated: 2026/01/26 12:38:54 by boschwie         ###   ########.fr       */
+/*   Updated: 2026/01/27 12:58:04 by boschwie         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,19 +28,6 @@ typedef struct s_vec
 	float				x;
 	float				y;
 }						t_vec;
-
-/* Contains info on retrieved texture data from input file */
-typedef struct s_texture
-{
-	char				*path;
-	void				*img;
-	char				*addr;
-	int					width;
-	int					height;
-	int					bits_per_pixel;
-	int					line_length;
-	int					endian;
-}						t_texture;
 
 /* Contains all mlx data */
 typedef struct s_mlx
@@ -78,12 +65,28 @@ typedef struct s_map_collect
 	int		in_map;
 }	t_map_collect;
 
+/* Contains info on retrieved texture data from input file */
+typedef struct s_texture
+{
+	char				*path;
+	void				*img;
+	char				*addr;
+	int					width;
+	int					height;
+	int					bits_per_pixel;
+	int					line_length;
+	int					endian;
+}						t_texture;
+
 /* Contains map info retrieved from input file */
 typedef struct s_map_info
 {
 	char				*filename;
 	struct s_texture	textures[4];
 	struct s_texture	door_texture;
+	struct s_texture	*anim_frames;
+	int					anim_frame_count;
+	int					anim_curr_frame;
 	int					floor_color;
 	int					ceiling_color;
 }						t_map_info;

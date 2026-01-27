@@ -6,15 +6,14 @@
 /*   By: boschwie <boschwie@student.42nice.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/01 16:08:44 by boschwie          #+#    #+#             */
-/*   Updated: 2026/01/26 13:02:47 by boschwie         ###   ########.fr       */
+/*   Updated: 2026/01/27 12:58:04 by boschwie         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include <stdlib.h>
-
+#include "constants.h"
 #include "cube.h"
 #include "types.h"
-#include "constants.h"
+#include <stdlib.h>
 
 /* Free 2D map array by freeing each row then the array itself */
 void	free_map_grid(char **map, int height)
@@ -89,6 +88,18 @@ void	free_map_info(t_map_info *mi)
 	{
 		free(mi->door_texture.path);
 		mi->door_texture.path = NULL;
+	}
+	if (mi->anim_frames)
+	{
+		i = 0;
+		while (i < mi->anim_frame_count)
+		{
+			if (mi->anim_frames[i].path)
+				free(mi->anim_frames[i].path);
+			i++;
+		}
+		free(mi->anim_frames);
+		mi->anim_frames = NULL;
 	}
 	i = -1;
 	while (++i < 4)

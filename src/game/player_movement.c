@@ -6,7 +6,7 @@
 /*   By: boschwie <boschwie@student.42nice.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/07 17:30:00 by rlarbi            #+#    #+#             */
-/*   Updated: 2026/01/27 09:39:44 by boschwie         ###   ########.fr       */
+/*   Updated: 2026/01/27 12:47:53 by boschwie         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -33,7 +33,8 @@ static int	is_position_safe(t_context *ctxt, double x, double y)
 			if (check_x < 0 || check_y < 0
 				|| check_y >= ctxt->game->height
 				|| check_x >= ctxt->game->width
-				|| ctxt->game->map[check_y][check_x] == '1')
+				|| ctxt->game->map[check_y][check_x] == '1'
+				|| ctxt->game->map[check_y][check_x] == 'A')
 				return (0);
 			if (should_door_block(ctxt, check_x, check_y))
 				return (0);
