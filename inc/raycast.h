@@ -6,7 +6,7 @@
 /*   By: boschwie <boschwie@student.42nice.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/13 00:00:00 by rlarbi            #+#    #+#             */
-/*   Updated: 2026/01/26 12:54:13 by boschwie         ###   ########.fr       */
+/*   Updated: 2026/01/27 08:51:00 by boschwie         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -74,8 +74,7 @@ void	cast_one_ray(t_context *ctxt, int x);
 void	draw_minimap(t_context *ctxt);
 
 /* Minimap draw helpers */
-void	draw_cell_at(t_context *ctxt, int screen_x, int screen_y,
-			int cell_s);
+void	draw_cell_at(t_context *ctxt, int screen_x, int screen_y);
 void	draw_player_center(t_context *ctxt, int center_x, int center_y);
 void	draw_player_fov(t_context *ctxt, t_fov_params *params);
 int		get_tile_color(t_context *ctxt, int tile_x, int tile_y);

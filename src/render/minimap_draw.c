@@ -6,7 +6,7 @@
 /*   By: boschwie <boschwie@student.42nice.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/07 17:30:00 by rlarbi            #+#    #+#             */
-/*   Updated: 2026/01/26 11:26:07 by boschwie         ###   ########.fr       */
+/*   Updated: 2026/01/27 08:50:04 by boschwie         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,26 +14,50 @@
 #include "raycast.h"
 #include "constants.h"
 
-/* Draw a square cell on minimap at given screen position with color */
-void	draw_cell_at(t_context *ctxt, int screen_x, int screen_y,
-		int cell_s)
+/* Calculate which map tile corresponds to screen position */
+static void	calculate_tile_position(t_context *ctxt, int screen_x,
+		int screen_y, int *tile_coords)
+{
+	int	viewport_size;
+	int	cell_size;
+
+	cell_size = MINIMAP_SIZE / (MINIMAP_SIZE / CELL_SIZE);
+	viewport_size = MINIMAP_SIZE / cell_size;
+	tile_coords[0] = (int)ctxt->player->pos.x - viewport_size / 2;
+	tile_coords[1] = (int)ctxt->player->pos.y - viewport_size / 2;
+	tile_coords[0] += (screen_x - OFFSET_X) / cell_size;
+	tile_coords[1] += (screen_y - OFFSET_Y) / cell_size;
+}
+
+/* Fill a cell area with given color */
+static void	fill_cell_area(t_context *ctxt, int screen_x, int screen_y,
+		int color)
 {
 	int	px;
 	int	py;
-	int	color;
 
-	color = get_tile_color(ctxt, screen_x / cell_s, screen_y / cell_s);
 	py = 0;
-	while (py < cell_s)
+	while (py < CELL_SIZE)
 	{
 		px = 0;
-		while (px < cell_s)
+		while (px < CELL_SIZE)
 		{
 			my_mlx_pixel_put(ctxt->mlx, screen_x + px, screen_y + py, color);
 			px++;
 		}
 		py++;
 	}
+}
+
+/* Draw a square cell on minimap at given screen position with color */
+void	draw_cell_at(t_context *ctxt, int screen_x, int screen_y)
+{
+	int	tile_coords[2];
+	int	color;
+
+	calculate_tile_position(ctxt, screen_x, screen_y, tile_coords);
+	color = get_tile_color(ctxt, tile_coords[0], tile_coords[1]);
+	fill_cell_area(ctxt, screen_x, screen_y, color);
 }
 
 /* Draw red dot at player position on minimap */
