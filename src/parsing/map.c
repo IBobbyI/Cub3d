@@ -6,7 +6,7 @@
 /*   By: boschwie <boschwie@student.42nice.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/24 12:22:32 by rlarbi            #+#    #+#             */
-/*   Updated: 2026/01/16 10:22:55 by boschwie         ###   ########.fr       */
+/*   Updated: 2026/01/27 22:48:15 by boschwie         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -68,10 +68,12 @@ int	get_textures(char *filename, struct s_map_info *map_info)
 	}
 	if (process_file(fd, map_info, &found_textures, &found_colors) == ERROR)
 	{
+		get_next_line(-1);
 		close(fd);
 		free_map_info(map_info);
 		return (ERROR);
 	}
+	get_next_line(-1);
 	close(fd);
 	return (validate_config(map_info, found_textures, found_colors, filename));
 }

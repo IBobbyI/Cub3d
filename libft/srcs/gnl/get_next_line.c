@@ -83,7 +83,18 @@ char	*get_next_line(int fd)
 	static char	*stash[1025] = {NULL};
 	char		*line;
 
-	if (fd < 0 || fd > 1024 || BUFFER_SIZE <= 0)
+	int i = 0;
+	if (fd < 0)
+	{
+		while (i < 1025)
+		{
+			if (stash[i])
+				free_ptr(&stash[i]);
+			i++;
+		}
+		return (NULL);
+	}
+	if (fd > 1024 || BUFFER_SIZE <= 0)
 	{
 		free_ptr(&stash[fd]);
 		return (NULL);
