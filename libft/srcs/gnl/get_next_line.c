@@ -82,8 +82,9 @@ char	*get_next_line(int fd)
 {
 	static char	*stash[1025] = {NULL};
 	char		*line;
+	int			i;
 
-	int i = 0;
+	i = 0;
 	if (fd < 0)
 	{
 		while (i < 1025)
