@@ -6,7 +6,7 @@
 /*   By: boschwie <boschwie@student.42nice.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/07 17:30:00 by rlarbi            #+#    #+#             */
-/*   Updated: 2026/01/27 08:50:04 by boschwie         ###   ########.fr       */
+/*   Updated: 2026/01/27 10:19:43 by boschwie         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -85,11 +85,22 @@ void	draw_player_center(t_context *ctxt, int center_x, int center_y)
 /* Get color for minimap tile: black for walls, gray for floor */
 int	get_tile_color(t_context *ctxt, int tile_x, int tile_y)
 {
+	char	tile;
+
 	if (tile_x >= 0 && tile_x < ctxt->game->width
 		&& tile_y >= 0 && tile_y < ctxt->game->height)
 	{
-		if (ctxt->game->map[tile_y][tile_x] == '1')
+		tile = ctxt->game->map[tile_y][tile_x];
+		if (tile == '1')
 			return (BLACK);
+		if (tile == 'D')
+		{
+			if (ctxt->game->door_open_state
+				&& ctxt->game->door_open_state[tile_y]
+				&& ctxt->game->door_open_state[tile_y][tile_x] == '1')
+				return (OPEN_DOOR_COLOR);
+			return (DOOR_COLOR);
+		}
 		else
 			return (SILVER);
 	}

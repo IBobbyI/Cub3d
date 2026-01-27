@@ -6,7 +6,7 @@
 /*   By: boschwie <boschwie@student.42nice.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/31 18:02:04 by boschwie          #+#    #+#             */
-/*   Updated: 2026/01/26 10:39:51 by boschwie         ###   ########.fr       */
+/*   Updated: 2026/01/27 10:15:47 by boschwie         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -39,6 +39,10 @@
 # define FOV_COLOR		ORANGE
 # define PLAYER_COLOR	RED
 # define PLAYER_SIZE	3
+
+/* Door colors (closed / open) */
+# define DOOR_COLOR			ORANGE
+# define OPEN_DOOR_COLOR	SILVER
 
 /*
  * Minimap raycasting
