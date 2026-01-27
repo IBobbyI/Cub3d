@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   parse_texture_config.c                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: rlarbi <rlarbi@student.42nice.fr>          +#+  +:+       +#+        */
+/*   By: boschwie <boschwie@student.42nice.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/07 17:30:00 by rlarbi            #+#    #+#             */
-/*   Updated: 2026/01/04 17:21:05 by rlarbi           ###   ########.fr       */
+/*   Updated: 2026/01/27 10:10:45 by boschwie         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -53,35 +53,43 @@ int	texture_index(char *key)
 	return (-1);
 }
 
-/* Sets texture path for given direction (NO,SO,WE,EA) */
+static int	assign_texture(struct s_map_info *map_info, int idx, char *path,
+				int *found)
+{
+	if (!path || str_len(path) == 0)
+	{
+		basic_error("Missing texture path");
+		return (ERROR);
+	}
+	if (map_info->textures[idx].path)
+		free(map_info->textures[idx].path);
+	map_info->textures[idx].path = str_dup(path);
+	(*found)++;
+	return (SUCCESS);
+}
+
+static int	assign_door_texture(struct s_map_info *map_info, char *path)
+{
+	if (!path || str_len(path) == 0)
+	{
+		basic_error("Missing door texture path");
+		return (ERROR);
+	}
+	if (map_info->door_texture.path)
+		free(map_info->door_texture.path);
+	map_info->door_texture.path = str_dup(path);
+	return (SUCCESS);
+}
+
 int	set_texture(struct s_map_info *map_info, char **parts, int *found)
 {
 	int	idx;
 
 	idx = texture_index(parts[0]);
 	if (idx >= 0)
-	{
-		if (!parts[1] || str_len(parts[1]) == 0)
-		{
-			basic_error("Missing texture path");
-			return (ERROR);
-		}
-		if (map_info->textures[idx].path)
-			free(map_info->textures[idx].path);
-		map_info->textures[idx].path = str_dup(parts[1]);
-		(*found)++;
-	}
-	else if (str_cmp(parts[0], "DO") == 0)
-	{
-		if (!parts[1] || str_len(parts[1]) == 0)
-		{
-			basic_error("Missing door texture path");
-			return (ERROR);
-		}
-		if (map_info->door_texture.path)
-			free(map_info->door_texture.path);
-		map_info->door_texture.path = str_dup(parts[1]);
-	}
+		return (assign_texture(map_info, idx, parts[1], found));
+	if (str_cmp(parts[0], "DO") == 0)
+		return (assign_door_texture(map_info, parts[1]));
 	return (SUCCESS);
 }
 

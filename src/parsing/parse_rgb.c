@@ -6,7 +6,7 @@
 /*   By: boschwie <boschwie@student.42nice.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/07 17:30:00 by rlarbi            #+#    #+#             */
-/*   Updated: 2026/01/26 11:56:04 by boschwie         ###   ########.fr       */
+/*   Updated: 2026/01/27 10:03:13 by boschwie         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,6 +14,17 @@
 #include "constants.h"
 #include "cube.h"
 #include "helpers.h"
+
+/* Validates that RGB components are non-empty and contain only digits */
+static int	is_component_empty(char *p)
+{
+	if (!p || p[0] == '\0')
+	{
+		basic_error("RGB: Empty component");
+		return (ERROR);
+	}
+	return (SUCCESS);
+}
 
 /* Validates that RGB components are non-empty and contain only digits */
 static int	validate_rgb_parts(char **parts)
@@ -27,12 +38,8 @@ static int	validate_rgb_parts(char **parts)
 	{
 		p = parts[i];
 		k = 0;
-		if (!p || p[0] == '\0')
-		{
-			strarray_delete_all(parts);
-			basic_error("RGB: Empty component");
+		if (is_component_empty(parts[i]) == ERROR)
 			return (ERROR);
-		}
 		while (p[k])
 		{
 			if (!is_digit((int)p[k]))
