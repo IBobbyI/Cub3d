@@ -6,7 +6,7 @@
 /*   By: boschwie <boschwie@student.42nice.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/07 17:30:00 by rlarbi            #+#    #+#             */
-/*   Updated: 2026/01/26 11:39:55 by boschwie         ###   ########.fr       */
+/*   Updated: 2026/01/27 09:21:06 by boschwie         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,6 +18,8 @@ void	calc_wall_params(t_ray *ray, int *line_h,
 		int *draw_limits, int screen_h)
 {
 	double	perp_dist;
+	int		unclipped_start;
+	int		unclipped_end;
 
 	if (ray->side == 0)
 		perp_dist = ray->side_dist_x - ray->delta_dist_x;
@@ -26,8 +28,11 @@ void	calc_wall_params(t_ray *ray, int *line_h,
 	if (perp_dist < 0.001)
 		perp_dist = 0.001;
 	*line_h = (int)(screen_h / perp_dist);
-	draw_limits[0] = -(*line_h) / 2 + screen_h / 2;
-	draw_limits[1] = (*line_h) / 2 + screen_h / 2;
+	unclipped_start = -(*line_h) / 2 + screen_h / 2;
+	unclipped_end = (*line_h) / 2 + screen_h / 2;
+	draw_limits[0] = unclipped_start;
+	draw_limits[1] = unclipped_end;
+	draw_limits[2] = unclipped_start;
 	if (draw_limits[0] < 0)
 		draw_limits[0] = 0;
 	if (draw_limits[1] >= screen_h)
@@ -35,11 +40,13 @@ void	calc_wall_params(t_ray *ray, int *line_h,
 }
 
 static void	init_draw_params(t_draw_params *p, int x,
-	int draw_start, int draw_end)
+	int *draw_limits, int line_height)
 {
 	p->x = x;
-	p->draw_start = draw_start;
-	p->draw_end = draw_end;
+	p->draw_start = draw_limits[0];
+	p->draw_end = draw_limits[1];
+	p->line_height = line_height;
+	p->unclipped_start = draw_limits[2];
 }
 
 /* Cast single ray for column x: init, DDA, calc params, draw */
@@ -48,12 +55,12 @@ void	cast_one_ray(t_context *ctxt, int x)
 	t_ray			ray;
 	t_draw_params	p;
 	int				line_height;
-	int				draw_limits[2];
+	int				draw_limits[3];
 
 	init_ray(&ray, ctxt->player, x, ctxt->mlx->screen_width);
 	perform_dda(&ray, ctxt);
 	calc_wall_params(&ray, &line_height, draw_limits,
 		ctxt->mlx->screen_height);
-	init_draw_params(&p, x, draw_limits[0], draw_limits[1]);
+	init_draw_params(&p, x, draw_limits, line_height);
 	draw_vertical_line(ctxt, &ray, &p);
 }

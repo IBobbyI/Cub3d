@@ -6,7 +6,7 @@
 /*   By: boschwie <boschwie@student.42nice.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/13 00:00:00 by rlarbi            #+#    #+#             */
-/*   Updated: 2026/01/27 08:51:00 by boschwie         ###   ########.fr       */
+/*   Updated: 2026/01/27 09:11:19 by boschwie         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -44,6 +44,8 @@ typedef struct s_draw_params
 	int	x;
 	int	draw_start;
 	int	draw_end;
+	int	line_height;
+	int	unclipped_start;
 }	t_draw_params;
 
 typedef struct s_ray
@@ -64,7 +66,7 @@ typedef struct s_ray
 
 void	my_mlx_pixel_put(t_mlx *mlx, int x, int y, int color);
 void	draw_textured_column(t_context *ctxt, t_ray *ray, int x,
-			int *draw_limits);
+			t_draw_params *params);
 void	draw_vertical_line(t_context *ctxt, t_ray *ray, t_draw_params *p);
 void	init_ray(t_ray *ray, t_player *pl, int x, int screen_w);
 int		perform_dda(t_ray *ray, t_context *ctxt);

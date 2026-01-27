@@ -6,7 +6,7 @@
 /*   By: boschwie <boschwie@student.42nice.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/13 17:14:05 by rlarbi            #+#    #+#             */
-/*   Updated: 2026/01/26 12:22:02 by boschwie         ###   ########.fr       */
+/*   Updated: 2026/01/27 09:22:55 by boschwie         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -74,7 +74,7 @@ static int	get_texture_pixel(t_texture *tex, int tex_x, int tex_y)
 
 /* Draw textured vertical wall column with correct texture mapping */
 void	draw_textured_column(t_context *ctxt, t_ray *ray, int x,
-		int *draw_limits)
+		t_draw_params *params)
 {
 	t_texture	*tex;
 	double		wall_x;
@@ -83,7 +83,7 @@ void	draw_textured_column(t_context *ctxt, t_ray *ray, int x,
 	int			tex_y;
 	double		step;
 	double		tex_pos;
-	int			line_height;
+	int			pixels_skipped;
 
 	tex = select_texture(ctxt, ray);
 	wall_x = calc_wall_x(ray, ctxt->player);
@@ -91,22 +91,19 @@ void	draw_textured_column(t_context *ctxt, t_ray *ray, int x,
 		|| (ray->side == 1 && ray->ray_dir_y < 0))
 		wall_x = 1.0 - wall_x;
 	tex_x = (int)(wall_x * tex->width) % tex->width;
-	line_height = draw_limits[1] - draw_limits[0] + 1;
-	step = (double)tex->height / (double)line_height;
-	tex_pos = 0;
-	y = draw_limits[0];
-	if (y < 0)
+	step = (double)tex->height / (double)params->line_height;
+	pixels_skipped = params->draw_start - params->unclipped_start;
+	tex_pos = (double)pixels_skipped * step;
+	y = params->draw_start;
+	while (y <= params->draw_end)
 	{
-		tex_pos = (0 - draw_limits[0]) * step;
-		y = 0;
-	}
-	while (y <= draw_limits[1])
-	{
-		tex_y = (int)tex_pos % tex->height;
+		tex_y = (int)tex_pos;
+		if (tex_y >= tex->height)
+			tex_y = tex->height - 1;
 		if (tex_y < 0)
-			tex_y += tex->height;
-		tex_pos += step;
+			tex_y = 0;
 		my_mlx_pixel_put(ctxt->mlx, x, y, get_texture_pixel(tex, tex_x, tex_y));
-		y++;
+		tex_pos = tex_pos + step;
+		y = y + 1;
 	}
 }
