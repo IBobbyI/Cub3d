@@ -22,5 +22,4 @@
 # define FIRE_6				"./assets/animations/fire_6.xpm"
 # define FIRE_7				"./assets/animations/fire_7.xpm"
 
-
 #endif /* TEXTURES_H */

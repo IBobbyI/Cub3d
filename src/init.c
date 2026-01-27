@@ -6,7 +6,7 @@
 /*   By: boschwie <boschwie@student.42nice.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/24 12:19:50 by boschwie          #+#    #+#             */
-/*   Updated: 2026/01/27 14:14:49 by boschwie         ###   ########.fr       */
+/*   Updated: 2026/01/27 15:31:05 by boschwie         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,9 +16,9 @@
 
 static int	load_anim_frames(t_context *ctxt)
 {
-	int		i;
-	char	*paths[] = {FIRE_0, FIRE_1, FIRE_2, FIRE_3, FIRE_4, FIRE_5, FIRE_6,
-			FIRE_7};
+	int			i;
+	const char	*paths[] = {
+		FIRE_0, FIRE_1, FIRE_2, FIRE_3, FIRE_4, FIRE_5, FIRE_6, FIRE_7};
 
 	ctxt->game->map_info.anim_frame_count = 8;
 	ctxt->game->map_info.anim_frames = c_alloc(8, sizeof(t_texture));

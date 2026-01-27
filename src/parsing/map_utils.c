@@ -2,11 +2,11 @@
 /*                                                                            */
 /*                                                        :::      ::::::::   */
 /*   map_utils.c                                        :+:      :+:    :+:   */
-/*                                                    +:+ +:+        
+/*                                                    +:+ +:+
 	+:+     */
-/*   By: boschwie <boschwie@student.42nice.fr>      +#+  +:+      
+/*   By: boschwie <boschwie@student.42nice.fr>      +#+  +:+
 	+#+        */
-/*                                                +#+#+#+#+#+  
+/*                                                +#+#+#+#+#+
 	+#+           */
 /*   Created: 2025/10/05 15:53:28 by boschwie          #+#    #+#             */
 /*   Updated: 2025/10/05 15:53:28 by boschwie         ###   ########.fr       */
@@ -18,13 +18,12 @@
 #include "helpers.h"
 #include <stdlib.h>
 
-
 /* Checks if line contains valid map characters (0,1,N,S,E,W,spaces) */
 int	is_map_line(const char *s)
 {
-	size_t i;
-	char c;
-	int has_map;
+	size_t	i;
+	char	c;
+	int		has_map;
 
 	i = 0;
 	c = 0;
