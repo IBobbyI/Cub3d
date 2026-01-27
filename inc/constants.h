@@ -6,12 +6,17 @@
 /*   By: boschwie <boschwie@student.42nice.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/31 18:02:04 by boschwie          #+#    #+#             */
-/*   Updated: 2026/01/27 10:15:47 by boschwie         ###   ########.fr       */
+/*   Updated: 2026/01/27 14:18:52 by boschwie         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef CONSTANTS_H
 # define CONSTANTS_H
+
+/*
+ * Animations
+ */
+ # define FRAMES_PER_STEP	24
 
 /*
  * Colors

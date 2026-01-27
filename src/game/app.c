@@ -33,7 +33,7 @@ static void	apply_movement(t_context *ctxt)
 int	game_loop(t_context *ctxt)
 {
 	static int frame_count = 0;
-	const int frames_per_step = 6;
+	const int frames_per_step = FRAMES_PER_STEP;
 
 	if (++frame_count % 2 != 0)
 		return (SUCCESS);
