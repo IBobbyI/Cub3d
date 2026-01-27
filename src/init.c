@@ -6,7 +6,7 @@
 /*   By: boschwie <boschwie@student.42nice.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/24 12:19:50 by boschwie          #+#    #+#             */
-/*   Updated: 2026/01/27 15:31:05 by boschwie         ###   ########.fr       */
+/*   Updated: 2026/01/27 22:33:37 by boschwie         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,7 +14,7 @@
 #include "cube.h"
 #include "textures.h"
 
-static int	load_anim_frames(t_context *ctxt)
+int	load_anim_frames(t_context *ctxt)
 {
 	int			i;
 	const char	*paths[] = {
@@ -69,7 +69,5 @@ int	initialize_mlx(char *filename, t_context *ctxt)
 	ctxt->mlx->screen_height = screen_h;
 	ctxt->game->map_info.anim_frame_count = 0;
 	ctxt->game->map_info.anim_curr_frame = 0;
-	if (load_anim_frames(ctxt) == ERROR)
-		return (ERROR);
 	return (SUCCESS);
 }

@@ -6,7 +6,7 @@
 /*   By: boschwie <boschwie@student.42nice.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/01 16:08:44 by boschwie          #+#    #+#             */
-/*   Updated: 2026/01/27 21:42:40 by boschwie         ###   ########.fr       */
+/*   Updated: 2026/01/27 22:35:17 by boschwie         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -50,21 +50,25 @@ static void	free_game_textures(t_context *ctxt)
 {
 	int	i;
 
-	if (!ctxt->game)
+	if (!ctxt->game || !ctxt->mlx || !ctxt->mlx->mlx)
 		return ;
 	i = 0;
 	while (i < 4)
 	{
-		destroy_texture(ctxt->mlx, &ctxt->game->map_info.textures[i]);
+		if (ctxt->game->map_info.textures[i].img)
+			destroy_texture(ctxt->mlx, &ctxt->game->map_info.textures[i]);
 		i++;
 	}
 	i = 0;
-	while (i < 8)
+	while (i < ctxt->game->map_info.anim_frame_count && i < 8)
 	{
-		destroy_texture(ctxt->mlx, &ctxt->game->map_info.anim_frames[i]);
+		if (ctxt->game->map_info.anim_frames
+			&& ctxt->game->map_info.anim_frames[i].img)
+			destroy_texture(ctxt->mlx, &ctxt->game->map_info.anim_frames[i]);
 		i++;
 	}
-	destroy_texture(ctxt->mlx, &ctxt->game->map_info.door_texture);
+	if (ctxt->game->map_info.door_texture.img)
+		destroy_texture(ctxt->mlx, &ctxt->game->map_info.door_texture);
 }
 
 /* Frees maps from game structure */
@@ -101,7 +105,10 @@ void	free_map_info(t_map_info *mi)
 		while (i < mi->anim_frame_count)
 		{
 			if (mi->anim_frames[i].path)
+			{
 				free(mi->anim_frames[i].path);
+				mi->anim_frames[i].path = NULL;
+			}
 			i++;
 		}
 		free(mi->anim_frames);
@@ -120,17 +127,19 @@ void	free_map_info(t_map_info *mi)
 	mi->ceiling_color = 0;
 }
 
-/* Free any data in mlx_structure */
-int	free_structs(t_context *ctxt)
+void	cleanup_context(t_context *ctxt)
 {
-	if (ctxt && ctxt->mlx)
-	{
+	if (!ctxt)
+		return ;
+	if (ctxt->mlx && ctxt->game)
 		free_game_textures(ctxt);
+	if (ctxt->mlx)
+	{
 		free_mlx(ctxt);
 		free(ctxt->mlx);
 		ctxt->mlx = NULL;
 	}
-	if (ctxt && ctxt->game)
+	if (ctxt->game)
 	{
 		free_game_maps(ctxt);
 		free(ctxt->game);
@@ -142,5 +151,11 @@ int	free_structs(t_context *ctxt)
 		ctxt->player = NULL;
 	}
 	free(ctxt);
-	exit (SUCCESS);
+}
+
+/* Free any data in mlx_structure */
+int	free_structs(t_context *ctxt)
+{
+	cleanup_context(ctxt);
+	exit(SUCCESS);
 }

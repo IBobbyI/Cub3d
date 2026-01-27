@@ -6,7 +6,7 @@
 /*   By: boschwie <boschwie@student.42nice.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/07 17:30:00 by rlarbi            #+#    #+#             */
-/*   Updated: 2026/01/26 10:45:21 by boschwie         ###   ########.fr       */
+/*   Updated: 2026/01/27 22:31:28 by boschwie         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -93,6 +93,8 @@ static void	init_player_params(t_context *ctxt)
 int	init_player_and_textures(t_context *ctxt)
 {
 	if (load_game_textures(ctxt) == ERROR)
+		return (ERROR);
+	if (load_anim_frames(ctxt) == ERROR)
 		return (ERROR);
 	ctxt->player = c_alloc(1, sizeof(*(ctxt->player)));
 	if (!ctxt->player)

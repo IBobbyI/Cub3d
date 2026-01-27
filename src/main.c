@@ -6,7 +6,7 @@
 /*   By: boschwie <boschwie@student.42nice.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/30 17:34:27 by boschwie          #+#    #+#             */
-/*   Updated: 2026/01/27 18:40:14 by boschwie         ###   ########.fr       */
+/*   Updated: 2026/01/27 22:28:59 by boschwie         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -43,9 +43,9 @@ static int	allocate_context_structs(t_context **ctxt)
 
 static int	setup_game(t_context *ctxt, char *map_file)
 {
-	if (initialize_mlx("Cub3D", ctxt) == ERROR)
-		return (ERROR);
 	if (validate_arguments(ctxt, map_file) == ERROR)
+		return (ERROR);
+	if (initialize_mlx("Cub3d", ctxt) == ERROR)
 		return (ERROR);
 	if (init_player_and_textures(ctxt) == ERROR)
 		return (ERROR);
@@ -74,14 +74,11 @@ int	main(int ac, char **av)
 		return (ERROR);
 	if (setup_game(ctxt, av[1]) == ERROR)
 	{
-		free_structs(ctxt);
-		free(ctxt);
+		cleanup_context(ctxt);
 		return (ERROR);
 	}
 	ctxt->state = APP_PLAYING;
 	setup_hooks(ctxt);
 	mlx_loop(ctxt->mlx->mlx);
 	free_structs(ctxt);
-	free(ctxt);
-	return (SUCCESS);
 }

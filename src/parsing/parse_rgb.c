@@ -6,7 +6,7 @@
 /*   By: boschwie <boschwie@student.42nice.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/07 17:30:00 by rlarbi            #+#    #+#             */
-/*   Updated: 2026/01/27 10:03:13 by boschwie         ###   ########.fr       */
+/*   Updated: 2026/01/27 22:35:47 by boschwie         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -44,7 +44,6 @@ static int	validate_rgb_parts(char **parts)
 		{
 			if (!is_digit((int)p[k]))
 			{
-				strarray_delete_all(parts);
 				basic_error("RGB: Non digit");
 				return (ERROR);
 			}
@@ -101,13 +100,17 @@ int	parse_rgb_triplet(const char *s, int *out_color)
 	}
 	if (validate_rgb_parts(parts) == ERROR)
 	{
+		basic_error("RGB values are invalid");
 		strarray_delete_all(parts);
 		return (ERROR);
 	}
 	result = extract_rgb_values(parts, &rgb[0], &rgb[1], &rgb[2]);
 	strarray_delete_all(parts);
 	if (result == ERROR)
+	{
+		basic_error("RGB extraction failed");
 		return (ERROR);
+	}
 	*out_color = (rgb[0] << 16) | (rgb[1] << 8) | rgb[2];
 	return (SUCCESS);
 }

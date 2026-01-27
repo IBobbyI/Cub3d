@@ -34,9 +34,11 @@ int	load_xpm_into_texture(t_mlx *mlx, const char *path, t_texture *out)
 /* Destroy texture image and reset all fields to zero/NULL */
 void	destroy_texture(t_mlx *mlx, t_texture *tex)
 {
-	if (!mlx || !mlx->mlx || !tex)
+	if (!tex)
 		return ;
-	if (tex->img)
+	if (!mlx || !mlx->mlx)
+		return ;
+	if (tex->img && mlx && mlx->mlx)
 	{
 		mlx_destroy_image(mlx->mlx, tex->img);
 		tex->img = NULL;

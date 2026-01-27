@@ -6,7 +6,7 @@
 /*   By: boschwie <boschwie@student.42nice.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/31 17:57:21 by boschwie          #+#    #+#             */
-/*   Updated: 2026/01/26 09:54:34 by boschwie         ###   ########.fr       */
+/*   Updated: 2026/01/27 22:34:02 by boschwie         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -68,11 +68,13 @@ void		draw_minimap(t_context *ctxt);
 
 /* Textures (XPM) */
 int			load_xpm_into_texture(t_mlx *mlx, const char *path, t_texture *out);
+int			load_anim_frames(t_context *ctxt);
 void		destroy_texture(t_mlx *mlx, t_texture *tex);
 int			draw_texture(t_context *ctxt, t_texture *tex, int x, int y);
 
 /* Free structures */
 int			free_structs(t_context *ctxt);
+void		cleanup_context(t_context *ctxt);
 void		free_mlx(t_context *ctxt);
 void		free_map_info(t_map_info *mi);
 void		free_map_grid(char **map, int height);
