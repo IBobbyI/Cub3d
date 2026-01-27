@@ -6,7 +6,7 @@
 #    By: boschwie <boschwie@student.42nice.fr>      +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/08/30 17:30:27 by boschwie          #+#    #+#              #
-#    Updated: 2026/01/27 15:00:30 by boschwie         ###   ########.fr        #
+#    Updated: 2026/01/27 19:04:02 by boschwie         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -98,6 +98,9 @@ LDLIBS		:= $(MLX_FLAGS) $(LIBFT_FLAGS) -lm
 
 MAKEFLAGS	+= --silent --no-print-directory
 
+# Generates .d dependency files alongside .o files
+DEPFLAGS	:= -MMD -MP
+
 all		: $(NAME)
 
 $(MLX_TARGET):
@@ -115,7 +118,7 @@ $(BUILD_DIR)/%.o: $(SRC_DIR)/%.c
 	printf "%-60b" \
 		"Compiling $(BOLD)$(patsubst $(SRC_DIR)/%,%,$<)... $(DEFAULT)"
 	mkdir -p $(@D)
-	$(CC) $(CFLAGS) $(INC_FLAGS) -o $@ -c $<
+	$(CC) $(CFLAGS) $(DEPFLAGS) -MF $(@:.o=.d) $(INC_FLAGS) -o $@ -c $<
 	echo "$(GREEN)$(DONE)$(DEFAULT)"
 
 $(NAME): $(LIBS) $(OBJ)
@@ -171,3 +174,6 @@ norm	:
 	fi
 
 .PHONY: all bonus clean fclean re run runv norm
+
+# Include generated dependency files
+-include $(OBJ:.o=.d)
