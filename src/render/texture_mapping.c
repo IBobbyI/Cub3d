@@ -6,7 +6,7 @@
 /*   By: boschwie <boschwie@student.42nice.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/13 17:14:05 by rlarbi            #+#    #+#             */
-/*   Updated: 2026/01/27 09:22:55 by boschwie         ###   ########.fr       */
+/*   Updated: 2026/01/27 09:31:21 by boschwie         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -72,6 +72,58 @@ static int	get_texture_pixel(t_texture *tex, int tex_x, int tex_y)
 	return (*(int *)pixel);
 }
 
+/* Calculate horizontal texture coordinate (x-position on texture) */
+static int	calc_texture_x(t_ray *ray, double wall_x, int tex_width)
+{
+	int	tex_x;
+
+	if ((ray->side == 0 && ray->ray_dir_x > 0)
+		|| (ray->side == 1 && ray->ray_dir_y < 0))
+		wall_x = 1.0 - wall_x;
+	tex_x = (int)(wall_x * tex_width) % tex_width;
+	return (tex_x);
+}
+
+/* Calculate initial texture Y position based on clipping */
+static double	calc_initial_tex_pos(t_draw_params *params, double step)
+{
+	int	pixels_skipped;
+
+	pixels_skipped = params->draw_start - params->unclipped_start;
+	return ((double)pixels_skipped * step);
+}
+
+/* Clamp texture Y coordinate to valid range */
+static int	clamp_tex_y(int tex_y, int tex_height)
+{
+	if (tex_y >= tex_height)
+		return (tex_height - 1);
+	if (tex_y < 0)
+		return (0);
+	return (tex_y);
+}
+
+/* Render one column of texture pixels */
+static void	render_texture_column(t_context *ctxt, t_texture *tex,
+		int x, int tex_x, t_draw_params *params)
+{
+	double	step;
+	double	tex_pos;
+	int		y;
+
+	step = (double)tex->height / (double)params->line_height;
+	tex_pos = calc_initial_tex_pos(params, step);
+	y = params->draw_start;
+	while (y <= params->draw_end)
+	{
+		my_mlx_pixel_put(ctxt->mlx, x, y,
+			get_texture_pixel(tex, tex_x,
+				clamp_tex_y((int)tex_pos, tex->height)));
+		tex_pos += step;
+		y++;
+	}
+}
+
 /* Draw textured vertical wall column with correct texture mapping */
 void	draw_textured_column(t_context *ctxt, t_ray *ray, int x,
 		t_draw_params *params)
@@ -79,31 +131,9 @@ void	draw_textured_column(t_context *ctxt, t_ray *ray, int x,
 	t_texture	*tex;
 	double		wall_x;
 	int			tex_x;
-	int			y;
-	int			tex_y;
-	double		step;
-	double		tex_pos;
-	int			pixels_skipped;
 
 	tex = select_texture(ctxt, ray);
 	wall_x = calc_wall_x(ray, ctxt->player);
-	if ((ray->side == 0 && ray->ray_dir_x > 0)
-		|| (ray->side == 1 && ray->ray_dir_y < 0))
-		wall_x = 1.0 - wall_x;
-	tex_x = (int)(wall_x * tex->width) % tex->width;
-	step = (double)tex->height / (double)params->line_height;
-	pixels_skipped = params->draw_start - params->unclipped_start;
-	tex_pos = (double)pixels_skipped * step;
-	y = params->draw_start;
-	while (y <= params->draw_end)
-	{
-		tex_y = (int)tex_pos;
-		if (tex_y >= tex->height)
-			tex_y = tex->height - 1;
-		if (tex_y < 0)
-			tex_y = 0;
-		my_mlx_pixel_put(ctxt->mlx, x, y, get_texture_pixel(tex, tex_x, tex_y));
-		tex_pos = tex_pos + step;
-		y = y + 1;
-	}
+	tex_x = calc_texture_x(ray, wall_x, tex->width);
+	render_texture_column(ctxt, tex, x, tex_x, params);
 }

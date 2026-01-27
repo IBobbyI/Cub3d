@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   player_movement.c                                  :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: rlarbi <rlarbi@student.42nice.fr>          +#+  +:+       +#+        */
+/*   By: boschwie <boschwie@student.42nice.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/07 17:30:00 by rlarbi            #+#    #+#             */
-/*   Updated: 2026/01/04 16:38:12 by rlarbi           ###   ########.fr       */
+/*   Updated: 2026/01/27 09:39:44 by boschwie         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -44,6 +44,30 @@ static int	is_position_safe(t_context *ctxt, double x, double y)
 	return (1);
 }
 
+/* Try to move with sliding: check X and Y independently */
+static void	try_move_with_slide(t_context *ctxt, t_player *pl,
+		double new_x, double new_y)
+{
+	int	can_move_x;
+	int	can_move_y;
+
+	can_move_x = is_position_safe(ctxt, new_x, pl->pos.y);
+	can_move_y = is_position_safe(ctxt, pl->pos.x, new_y);
+	if (can_move_x && can_move_y)
+	{
+		pl->pos.x = new_x;
+		pl->pos.y = new_y;
+	}
+	else if (can_move_x)
+	{
+		pl->pos.x = new_x;
+	}
+	else if (can_move_y)
+	{
+		pl->pos.y = new_y;
+	}
+}
+
 /* Move player forward/backward if no wall collision */
 void	move_forward_backward(t_context *ctxt, t_player *pl)
 {
@@ -54,21 +78,13 @@ void	move_forward_backward(t_context *ctxt, t_player *pl)
 	{
 		new_x = pl->pos.x + pl->dir.x * pl->move_speed;
 		new_y = pl->pos.y + pl->dir.y * pl->move_speed;
-		if (is_position_safe(ctxt, new_x, new_y))
-		{
-			pl->pos.x = new_x;
-			pl->pos.y = new_y;
-		}
+		try_move_with_slide(ctxt, pl, new_x, new_y);
 	}
 	if (pl->moving_backward)
 	{
 		new_x = pl->pos.x - pl->dir.x * pl->move_speed;
 		new_y = pl->pos.y - pl->dir.y * pl->move_speed;
-		if (is_position_safe(ctxt, new_x, new_y))
-		{
-			pl->pos.x = new_x;
-			pl->pos.y = new_y;
-		}
+		try_move_with_slide(ctxt, pl, new_x, new_y);
 	}
 }
 
@@ -82,20 +98,12 @@ void	move_left_right(t_context *ctxt, t_player *pl)
 	{
 		new_x = pl->pos.x - pl->plane.x * pl->move_speed;
 		new_y = pl->pos.y - pl->plane.y * pl->move_speed;
-		if (is_position_safe(ctxt, new_x, new_y))
-		{
-			pl->pos.x = new_x;
-			pl->pos.y = new_y;
-		}
+		try_move_with_slide(ctxt, pl, new_x, new_y);
 	}
 	if (pl->moving_right)
 	{
 		new_x = pl->pos.x + pl->plane.x * pl->move_speed;
 		new_y = pl->pos.y + pl->plane.y * pl->move_speed;
-		if (is_position_safe(ctxt, new_x, new_y))
-		{
-			pl->pos.x = new_x;
-			pl->pos.y = new_y;
-		}
+		try_move_with_slide(ctxt, pl, new_x, new_y);
 	}
 }
