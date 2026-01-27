@@ -6,7 +6,7 @@
 /*   By: boschwie <boschwie@student.42nice.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/07 17:30:00 by rlarbi            #+#    #+#             */
-/*   Updated: 2026/01/27 10:19:43 by boschwie         ###   ########.fr       */
+/*   Updated: 2026/01/27 18:08:04 by boschwie         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -65,9 +65,9 @@ void	draw_player_center(t_context *ctxt, int center_x, int center_y)
 {
 	int	px;
 	int	py;
-	int	size;
+	// int	size;
 
-	size = PLAYER_SIZE;
+	// size = PLAYER_SIZE;
 	py = -3;
 	while (py <= 3)
 	{
