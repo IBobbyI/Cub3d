@@ -6,7 +6,7 @@
 /*   By: boschwie <boschwie@student.42nice.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/07 17:30:00 by rlarbi            #+#    #+#             */
-/*   Updated: 2026/01/26 12:52:44 by boschwie         ###   ########.fr       */
+/*   Updated: 2026/01/27 09:02:06 by boschwie         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -33,7 +33,7 @@ static void	render_minimap_viewport(t_context *ctxt, int mm_size, int cell_s)
 		{
 			params[5] = OFFSET_X + params[4] * cell_s;
 			params[6] = OFFSET_Y + params[3] * cell_s;
-			draw_cell_at(ctxt, params[5], params[6], cell_s);
+			draw_cell_at(ctxt, params[5], params[6]);
 			params[4]++;
 		}
 		params[3]++;
