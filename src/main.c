@@ -6,7 +6,7 @@
 /*   By: boschwie <boschwie@student.42nice.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/30 17:34:27 by boschwie          #+#    #+#             */
-/*   Updated: 2026/01/26 12:58:00 by boschwie         ###   ########.fr       */
+/*   Updated: 2026/01/27 18:40:14 by boschwie         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,7 +21,7 @@
 
 static int	allocate_context_structs(t_context **ctxt)
 {
-	*ctxt = malloc(sizeof(t_context));
+	*ctxt = c_alloc(1, sizeof(t_context));
 	if (!*ctxt)
 		return (ERROR);
 	(*ctxt)->mlx = c_alloc(1, sizeof(*((*ctxt)->mlx)));
