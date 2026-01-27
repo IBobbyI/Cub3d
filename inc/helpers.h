@@ -6,7 +6,7 @@
 /*   By: boschwie <boschwie@student.42nice.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/01 18:03:25 by boschwie          #+#    #+#             */
-/*   Updated: 2025/10/26 19:07:30 by boschwie         ###   ########.fr       */
+/*   Updated: 2026/01/27 21:51:14 by boschwie         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,6 +22,7 @@ void		basic_error(char *msg);
 
 /* Character related helpers */
 int			is_whitespace(char c);
+int			abs(int x);
 
 /* String related functions */
 int			str_cmp(char *s1, char *s2);

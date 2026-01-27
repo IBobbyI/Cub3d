@@ -6,7 +6,7 @@
 /*   By: boschwie <boschwie@student.42nice.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/01 16:08:44 by boschwie          #+#    #+#             */
-/*   Updated: 2026/01/27 18:43:03 by boschwie         ###   ########.fr       */
+/*   Updated: 2026/01/27 21:42:40 by boschwie         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -141,5 +141,6 @@ int	free_structs(t_context *ctxt)
 		free(ctxt->player);
 		ctxt->player = NULL;
 	}
-	return (SUCCESS);
+	free(ctxt);
+	exit (SUCCESS);
 }
