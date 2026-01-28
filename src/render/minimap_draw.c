@@ -6,7 +6,7 @@
 /*   By: boschwie <boschwie@student.42nice.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/07 17:30:00 by rlarbi            #+#    #+#             */
-/*   Updated: 2026/01/27 22:35:31 by boschwie         ###   ########.fr       */
+/*   Updated: 2026/01/28 12:40:07 by boschwie         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -89,7 +89,7 @@ int	get_tile_color(t_context *ctxt, int tile_x, int tile_y)
 		&& tile_y >= 0 && tile_y < ctxt->game->height)
 	{
 		tile = ctxt->game->map[tile_y][tile_x];
-		if (tile == '1')
+		if (tile == '1' || tile == 'A')
 			return (BLACK);
 		if (tile == 'D')
 		{
