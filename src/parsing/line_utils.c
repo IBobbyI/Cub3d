@@ -13,8 +13,8 @@
 #include <unistd.h>
 #include <stdlib.h>
 
-#include "constants.h"
-#include "cube.h"
+#include "config/constants.h"
+#include "core/cub3d.h"
 
 static int	reallocate_buffer(char **buf, size_t *cap)
 {

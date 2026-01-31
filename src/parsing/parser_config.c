@@ -1,19 +1,19 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   parse_texture_config.c                             :+:      :+:    :+:   */
+/*   parser_config.c                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: boschwie <boschwie@student.42nice.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/07 17:30:00 by rlarbi            #+#    #+#             */
-/*   Updated: 2026/01/27 10:10:45 by boschwie         ###   ########.fr       */
+/*   Updated: 2026/01/31 11:05:16 by boschwie         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include <stdlib.h>
-#include "constants.h"
-#include "cube.h"
-#include "helpers.h"
+#include "config/constants.h"
+#include "core/cub3d.h"
+#include "utils/utils.h"
 
 /* Sets floor (F) or ceiling (C) color from parsed config line */
 int	set_color(struct s_map_info *map_info, char **parts, int *found_colors)

@@ -6,14 +6,14 @@
 /*   By: boschwie <boschwie@student.42nice.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/07 17:30:00 by rlarbi            #+#    #+#             */
-/*   Updated: 2026/01/26 09:46:12 by boschwie         ###   ########.fr       */
+/*   Updated: 2026/01/31 11:05:16 by boschwie         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include <stdio.h>
 #include <stdlib.h>
-#include "cube.h"
-#include "constants.h"
+#include "core/cub3d.h"
+#include "config/constants.h"
 
 /* Set player movement flags based on pressed key */
 static int	handle_movement_keys(int key, t_player *player)

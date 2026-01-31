@@ -1,32 +1,28 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   string.c                                           :+:      :+:    :+:   */
+/*   error.c                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: boschwie <boschwie@student.42nice.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/08/31 18:18:26 by boschwie          #+#    #+#             */
-/*   Updated: 2025/10/20 12:34:14 by boschwie         ###   ########.fr       */
+/*   Created: 2025/08/31 18:17:02 by boschwie          #+#    #+#             */
+/*   Updated: 2026/01/31 10:57:25 by boschwie         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include <stdlib.h>
+#include "core/cub3d.h"
+#include "utils/utils.h"
 
-#include "cube.h"
-#include "constants.h"
-#include "helpers.h"
-
-/* Compares 2 strings, returning any difference if found,
- * or an error in case at least on of the strings doesn't exist
-*/
-int	str_cmp(char *s1, char *s2)
+/* Write error prefix in red color to stderr */
+static void	prefix(void)
 {
-	size_t	i;
+	write(2, "\033[1m\033[31mError : \033[0m", 21);
+}
 
-	if (!s1 || !s2)
-		return (-1);
-	i = 0;
-	while (s1[i] && s2[i] && s1[i] == s2[i])
-		i++;
-	return (s1[i] - s2[i]);
+/* Display error message with red prefix to stderr */
+void	basic_error(char *msg)
+{
+	prefix();
+	write (2, msg, str_len(msg));
+	write (2, "\n", 1);
 }

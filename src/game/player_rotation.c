@@ -3,16 +3,16 @@
 /*                                                        :::      ::::::::   */
 /*   player_rotation.c                                  :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: rlarbi <rlarbi@student.42nice.fr>          +#+  +:+       +#+        */
+/*   By: boschwie <boschwie@student.42nice.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/07 17:30:00 by rlarbi            #+#    #+#             */
-/*   Updated: 2025/12/07 18:40:20 by rlarbi           ###   ########.fr       */
+/*   Updated: 2026/01/31 11:05:16 by boschwie         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include <math.h>
-#include "cube.h"
-#include "constants.h"
+#include "core/cub3d.h"
+#include "config/constants.h"
 
 /* Rotate player direction and camera plane by given angle */
 void	rotate_player(t_player *pl, double angle)

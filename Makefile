@@ -6,7 +6,7 @@
 #    By: boschwie <boschwie@student.42nice.fr>      +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/08/30 17:30:27 by boschwie          #+#    #+#              #
-#    Updated: 2026/01/27 19:04:02 by boschwie         ###   ########.fr        #
+#    Updated: 2026/01/31 11:22:40 by boschwie         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -28,51 +28,52 @@ NAME		:= cub3d
 
 SRC_DIR		:= src
 
-SRC			:= main.c								\
-			   error.c								\
-			   free.c								\
-			   init.c								\
+SRC			:= core/main.c							\
+			   core/error.c							\
+			   core/cleanup.c						\
+			   core/init.c							\
 			\
-			   game/player_init.c					\
-			   game/app.c							\
+			   game/player.c						\
+			   game/game.c							\
 			   game/input_handlers.c				\
 			   game/player_movement.c				\
 			   game/player_rotation.c				\
 			   game/door_system.c					\
 			\
-			   parsing/map.c						\
-			   parsing/parse_rgb.c					\
-			   parsing/parse_texture_config.c		\
-			   parsing/parse_config_validation.c	\
-			   parsing/parse_map.c					\
-			   parsing/map_validation.c				\
+			   parsing/parser.c						\
+			   parsing/parser_rgb.c					\
+			   parsing/parser_config.c		\
+			   parsing/parser_config_validation.c	\
+			   parsing/parser_map.c					\
+			   parsing/map_validator.c				\
 			   parsing/arguments.c					\
 			   parsing/line_utils.c					\
 			   parsing/map_reader.c					\
 			   parsing/map_builder.c				\
 			   parsing/map_utils.c					\
 			\
-			   render/render.c						\
-			   render/raycast.c						\
-			   render/raycast_utils.c				\
-			   render/raycast_init.c				\
-			   render/raycast_core.c				\
-			   render/minimap_render.c				\
-			   render/minimap_draw.c				\
-			   render/fov.c							\
-			   render/texture.c						\
-			   render/texture_mapping.c				\
+			   rendering/renderer.c					\
+			   rendering/raycast.c					\
+			   rendering/raycast_utils.c			\
+			   rendering/raycast_init.c				\
+			   rendering/raycast_core.c				\
+			   rendering/minimap.c					\
+			   rendering/minimap_draw.c				\
+			   rendering/fov.c						\
+			   rendering/texture.c					\
+			   rendering/texture_mapping.c			\
 			\
-			   helpers/string.c						\
-			   helpers/char.c						\
-			   helpers/string_array.c				\
+			   utils/string_utils.c					\
+			   utils/char_utils.c					\
+			   utils/array_utils.c					\
 			\
 			   debug/debug.c						\
 			\
 
 SRC			:= $(SRC:%=$(SRC_DIR)/%)
 
-INC			:= inc
+INC			:= inc inc/core inc/game inc/parsing inc/rendering \
+			   inc/utils inc/config inc/debug
 
 MLX_REPO	:= https://github.com/42Paris/minilibx-linux.git
 MLX_DIR		:= mlx_linux

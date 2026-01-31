@@ -6,13 +6,13 @@
 /*   By: boschwie <boschwie@student.42nice.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/13 17:14:05 by rlarbi            #+#    #+#             */
-/*   Updated: 2026/01/27 15:33:18 by boschwie         ###   ########.fr       */
+/*   Updated: 2026/01/31 11:05:16 by boschwie         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "constants.h"
-#include "cube.h"
-#include "raycast.h"
+#include "config/constants.h"
+#include "core/cub3d.h"
+#include "rendering/raycast.h"
 #include <math.h>
 
 /* Select wall texture based on ray side and direction (NO/SO/WE/EA) */

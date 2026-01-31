@@ -14,9 +14,9 @@
 #include <unistd.h>
 #include <stdlib.h>
 
-#include "constants.h"
-#include "helpers.h"
-#include "cube.h"
+#include "config/constants.h"
+#include "utils/utils.h"
+#include "core/cub3d.h"
 
 /* Removes trailing newline and carriage return characters from string */
 static void	strip_eol(char *s)

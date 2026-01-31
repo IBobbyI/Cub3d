@@ -1,19 +1,19 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   parse_rgb.c                                        :+:      :+:    :+:   */
+/*   parser_rgb.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: boschwie <boschwie@student.42nice.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/07 17:30:00 by rlarbi            #+#    #+#             */
-/*   Updated: 2026/01/27 22:35:47 by boschwie         ###   ########.fr       */
+/*   Updated: 2026/01/31 11:05:16 by boschwie         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include <stdlib.h>
-#include "constants.h"
-#include "cube.h"
-#include "helpers.h"
+#include "config/constants.h"
+#include "core/cub3d.h"
+#include "utils/utils.h"
 
 /* Validates that RGB components are non-empty and contain only digits */
 static int	is_component_empty(char *p)

@@ -1,18 +1,18 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   player_init.c                                      :+:      :+:    :+:   */
+/*   player.c                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: boschwie <boschwie@student.42nice.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/07 17:30:00 by rlarbi            #+#    #+#             */
-/*   Updated: 2026/01/27 22:31:28 by boschwie         ###   ########.fr       */
+/*   Updated: 2026/01/31 11:15:55 by boschwie         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "cube.h"
-#include "constants.h"
-#include "helpers.h"
+#include "core/cub3d.h"
+#include "config/constants.h"
+#include "utils/utils.h"
 
 /* Load all game textures from map info */
 static int	load_game_textures(t_context *ctxt)

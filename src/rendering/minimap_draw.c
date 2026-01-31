@@ -6,13 +6,13 @@
 /*   By: boschwie <boschwie@student.42nice.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/07 17:30:00 by rlarbi            #+#    #+#             */
-/*   Updated: 2026/01/28 12:40:07 by boschwie         ###   ########.fr       */
+/*   Updated: 2026/01/31 11:05:16 by boschwie         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "cube.h"
-#include "raycast.h"
-#include "constants.h"
+#include "core/cub3d.h"
+#include "rendering/raycast.h"
+#include "config/constants.h"
 
 /* Calculate which map tile corresponds to screen position */
 static void	calculate_tile_position(t_context *ctxt, int screen_x,

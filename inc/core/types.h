@@ -6,14 +6,14 @@
 /*   By: boschwie <boschwie@student.42nice.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/31 18:01:00 by boschwie          #+#    #+#             */
-/*   Updated: 2026/01/27 12:58:04 by boschwie         ###   ########.fr       */
+/*   Updated: 2026/01/31 11:10:27 by boschwie         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef TYPES_H
 # define TYPES_H
 
-# include "helpers.h"
+typedef struct s_list	t_list;
 
 /* Basic 3d position structure */
 typedef struct s_pos

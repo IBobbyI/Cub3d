@@ -1,18 +1,18 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   map_validation.c                                   :+:      :+:    :+:   */
+/*   map_validator.c                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: boschwie <boschwie@student.42nice.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/04 00:00:00 by rlarbi            #+#    #+#             */
-/*   Updated: 2026/01/27 12:40:57 by boschwie         ###   ########.fr       */
+/*   Updated: 2026/01/31 11:20:07 by boschwie         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "cube.h"
-#include "helpers.h"
-#include "constants.h"
+#include "core/cub3d.h"
+#include "utils/utils.h"
+#include "config/constants.h"
 
 /* Check if character is a valid floor tile */
 static int	is_floor(char c)

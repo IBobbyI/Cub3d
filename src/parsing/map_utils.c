@@ -13,9 +13,9 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "constants.h"
-#include "cube.h"
-#include "helpers.h"
+#include "config/constants.h"
+#include "core/cub3d.h"
+#include "utils/utils.h"
 #include <stdlib.h>
 
 /* Checks if line contains valid map characters (0,1,N,S,E,W,spaces) */

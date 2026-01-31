@@ -6,11 +6,11 @@
 /*   By: boschwie <boschwie@student.42nice.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/07 17:30:00 by rlarbi            #+#    #+#             */
-/*   Updated: 2026/01/27 12:47:53 by boschwie         ###   ########.fr       */
+/*   Updated: 2026/01/31 10:57:12 by boschwie         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "cube.h"
+#include "core/cub3d.h"
 
 /* Check if position is safe with minimum wall distance */
 static int	is_position_safe(t_context *ctxt, double x, double y)

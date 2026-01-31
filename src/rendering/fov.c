@@ -6,16 +6,16 @@
 /*   By: boschwie <boschwie@student.42nice.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/26 11:14:22 by boschwie          #+#    #+#             */
-/*   Updated: 2026/01/27 21:50:41 by boschwie         ###   ########.fr       */
+/*   Updated: 2026/01/31 11:05:16 by boschwie         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include <math.h>
 
-#include "cube.h"
-#include "helpers.h"
-#include "raycast.h"
-#include "constants.h"
+#include "core/cub3d.h"
+#include "utils/utils.h"
+#include "rendering/raycast.h"
+#include "config/constants.h"
 
 static double	trace_minimap_ray(t_context *ctxt, double vx, double vy,
 		double max_world_range)

@@ -6,13 +6,14 @@
 /*   By: boschwie <boschwie@student.42nice.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/24 12:19:50 by boschwie          #+#    #+#             */
-/*   Updated: 2026/01/27 22:33:37 by boschwie         ###   ########.fr       */
+/*   Updated: 2026/01/31 11:14:40 by boschwie         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "constants.h"
-#include "cube.h"
-#include "textures.h"
+#include "config/constants.h"
+#include "core/cub3d.h"
+#include "rendering/texture.h"
+#include "utils/utils.h"
 
 int	load_anim_frames(t_context *ctxt)
 {

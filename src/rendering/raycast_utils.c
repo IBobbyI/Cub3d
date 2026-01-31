@@ -6,12 +6,12 @@
 /*   By: boschwie <boschwie@student.42nice.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/07 17:30:00 by rlarbi            #+#    #+#             */
-/*   Updated: 2026/01/27 09:21:48 by boschwie         ###   ########.fr       */
+/*   Updated: 2026/01/31 10:57:40 by boschwie         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "cube.h"
-#include "raycast.h"
+#include "core/cub3d.h"
+#include "rendering/raycast.h"
 
 /* Put pixel at (x,y) with color directly to image buffer */
 void	my_mlx_pixel_put(t_mlx *mlx, int x, int y, int color)

@@ -6,18 +6,20 @@
 /*   By: boschwie <boschwie@student.42nice.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/30 17:34:27 by boschwie          #+#    #+#             */
-/*   Updated: 2026/01/27 22:28:59 by boschwie         ###   ########.fr       */
+/*   Updated: 2026/01/31 11:09:51 by boschwie         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include <stdlib.h>
 #include <stdio.h>
 
-#include "cube.h"
+#include "core/cub3d.h"
 #include "types.h"
-#include "helpers.h"
-#include "constants.h"
-#include "debug.h"
+#include "utils/utils.h"
+#include "config/constants.h"
+#include "debug/debug.h"
+
+typedef struct s_list	t_list;
 
 static int	allocate_context_structs(t_context **ctxt)
 {

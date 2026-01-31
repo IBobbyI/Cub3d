@@ -14,11 +14,11 @@
 #include <unistd.h>
 #include <stdlib.h>
 
-#include "constants.h"
-#include "helpers.h"
-#include "cube.h"
+#include "config/constants.h"
+#include "utils/utils.h"
+#include "core/cub3d.h"
 
-#include "debug.h"
+#include "debug/debug.h"
 
 static void	cleanup_map_on_error(t_game *game, size_t current_row)
 {

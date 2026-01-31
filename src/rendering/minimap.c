@@ -6,16 +6,16 @@
 /*   By: boschwie <boschwie@student.42nice.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/07 17:30:00 by rlarbi            #+#    #+#             */
-/*   Updated: 2026/01/27 09:02:06 by boschwie         ###   ########.fr       */
+/*   Updated: 2026/01/31 11:05:16 by boschwie         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include <math.h>
 #include <stdlib.h>
 
-#include "cube.h"
-#include "raycast.h"
-#include "constants.h"
+#include "core/cub3d.h"
+#include "rendering/raycast.h"
+#include "config/constants.h"
 
 /* Render minimap tiles in viewport centered on player */
 static void	render_minimap_viewport(t_context *ctxt, int mm_size, int cell_s)

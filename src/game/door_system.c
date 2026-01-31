@@ -6,11 +6,11 @@
 /*   By: boschwie <boschwie@student.42nice.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/04 00:00:00 by rlarbi            #+#    #+#             */
-/*   Updated: 2026/01/26 09:58:54 by boschwie         ###   ########.fr       */
+/*   Updated: 2026/01/31 10:57:12 by boschwie         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "cube.h"
+#include "core/cub3d.h"
 #include <math.h>
 #include <stdlib.h>
 

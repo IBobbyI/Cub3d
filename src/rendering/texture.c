@@ -10,8 +10,8 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "cube.h"
-#include "constants.h"
+#include "core/cub3d.h"
+#include "config/constants.h"
 
 /* Load XPM file into texture structure with image data */
 int	load_xpm_into_texture(t_mlx *mlx, const char *path, t_texture *out)

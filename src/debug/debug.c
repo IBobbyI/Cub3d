@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   debug.c                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: rlarbi <rlarbi@student.42nice.fr>          +#+  +:+       +#+        */
+/*   By: boschwie <boschwie@student.42nice.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/24 15:36:09 by boschwie          #+#    #+#             */
-/*   Updated: 2025/12/07 18:40:17 by rlarbi           ###   ########.fr       */
+/*   Updated: 2026/01/31 11:05:28 by boschwie         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,7 +14,7 @@
 #include <dirent.h>
 
 #include "types.h"
-#include "debug.h"
+#include "debug/debug.h"
 
 /* Count and print number of open file descriptors for debugging */
 void	print_fd_count(const char *tag)

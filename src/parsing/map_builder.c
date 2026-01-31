@@ -12,9 +12,9 @@
 
 #include <stdlib.h>
 
-#include "cube.h"
-#include "helpers.h"
-#include "constants.h"
+#include "core/cub3d.h"
+#include "utils/utils.h"
+#include "config/constants.h"
 
 /* Pads a single line with spaces to reach maximum width */
 static char	*pad_single_line(const char *line, size_t maxw)

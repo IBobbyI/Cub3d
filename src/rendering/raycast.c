@@ -3,16 +3,16 @@
 /*                                                        :::      ::::::::   */
 /*   raycast.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: rlarbi <rlarbi@student.42nice.fr>          +#+  +:+       +#+        */
+/*   By: boschwie <boschwie@student.42nice.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/02 17:40:47 by rlarbi            #+#    #+#             */
-/*   Updated: 2026/01/04 17:20:23 by rlarbi           ###   ########.fr       */
+/*   Updated: 2026/01/31 11:05:16 by boschwie         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "cube.h"
-#include "constants.h"
-#include "raycast.h"
+#include "core/cub3d.h"
+#include "config/constants.h"
+#include "rendering/raycast.h"
 
 /* Render raycasted 3D view by casting rays for each screen column */
 int	render_raycast(t_context *ctxt)

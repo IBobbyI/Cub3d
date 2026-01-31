@@ -6,12 +6,12 @@
 /*   By: boschwie <boschwie@student.42nice.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/07 17:30:00 by rlarbi            #+#    #+#             */
-/*   Updated: 2026/01/27 13:04:30 by boschwie         ###   ########.fr       */
+/*   Updated: 2026/01/31 10:57:40 by boschwie         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "cube.h"
-#include "raycast.h"
+#include "core/cub3d.h"
+#include "rendering/raycast.h"
 #include <math.h>
 
 static void	calculate_delta_distances(t_ray *ray)
