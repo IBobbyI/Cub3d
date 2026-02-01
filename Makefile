@@ -31,9 +31,11 @@ SRC_DIR		:= src
 SRC			:= core/main.c							\
 			   core/error.c							\
 			   core/cleanup.c						\
+			   core/cleanup_utils.c					\
 			   core/init.c							\
 			\
 			   game/player.c						\
+			   game/player_utils.c					\
 			   game/game.c							\
 			   game/input_handlers.c				\
 			   game/player_movement.c				\
@@ -43,12 +45,14 @@ SRC			:= core/main.c							\
 			   parsing/parser.c						\
 			   parsing/parser_rgb.c					\
 			   parsing/parser_config.c		\
+			   parsing/parser_config_utils.c		\
 			   parsing/parser_config_validation.c	\
 			   parsing/parser_map.c					\
 			   parsing/map_validator.c				\
 			   parsing/arguments.c					\
 			   parsing/line_utils.c					\
 			   parsing/map_reader.c					\
+			   parsing/map_reader_utils.c			\
 			   parsing/map_builder.c				\
 			   parsing/map_utils.c					\
 			\
@@ -56,12 +60,15 @@ SRC			:= core/main.c							\
 			   rendering/raycast.c					\
 			   rendering/raycast_utils.c			\
 			   rendering/raycast_init.c				\
+			   rendering/raycast_init_utils.c		\
 			   rendering/raycast_core.c				\
 			   rendering/minimap.c					\
 			   rendering/minimap_draw.c				\
 			   rendering/fov.c						\
+			   rendering/fov_utils.c				\
 			   rendering/texture.c					\
 			   rendering/texture_mapping.c			\
+			   rendering/texture_mapping_utils.c	\
 			\
 			   utils/string_utils.c					\
 			   utils/char_utils.c					\

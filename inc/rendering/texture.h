@@ -22,4 +22,10 @@
 # define FIRE_6				"./assets/animations/fire_6.xpm"
 # define FIRE_7				"./assets/animations/fire_7.xpm"
 
+/* Texture mapping utilities */
+int		calc_texture_x(t_ray *ray, double wall_x, int tex_width);
+double	calc_initial_tex_pos(t_draw_params *params, double step);
+int		clamp_tex_y(int tex_y, int tex_height);
+int		get_texture_pixel(t_texture *tex, int tex_x, int tex_y);
+
 #endif /* TEXTURE_H */

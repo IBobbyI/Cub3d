@@ -38,9 +38,12 @@ int	game_loop(t_context *ctxt)
 
 	if (++frame_count % 2 != 0)
 		return (SUCCESS);
-	apply_movement(ctxt);
-	if (ctxt->player->action_key)
-		toggle_door(ctxt);
+	if (ctxt->state == APP_PLAYING)
+	{
+		apply_movement(ctxt);
+		if (ctxt->player->action_key)
+			toggle_door(ctxt);
+	}
 	if (ctxt->game && ctxt->game->map_info.anim_frame_count > 0)
 	{
 		ctxt->game->map_info.anim_curr_frame = (frame_count / frames_per_step)

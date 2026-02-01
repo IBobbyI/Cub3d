@@ -39,6 +39,12 @@ typedef struct s_line_params
 	int	err;
 }	t_line_params;
 
+typedef struct s_tex_render
+{
+	t_texture	*tex;
+	int			tex_x;
+}	t_tex_render;
+
 typedef struct s_draw_params
 {
 	int	x;
@@ -80,5 +86,16 @@ void	draw_cell_at(t_context *ctxt, int screen_x, int screen_y);
 void	draw_player_center(t_context *ctxt, int center_x, int center_y);
 void	draw_player_fov(t_context *ctxt, t_fov_params *params);
 int		get_tile_color(t_context *ctxt, int tile_x, int tile_y);
+
+/* FOV utilities */
+void	normalize_edge(double edge[2]);
+int		step_direction(int from, int to);
+void	init_line_params(t_line_params *p, t_draw_line_params *dlp);
+
+/* Raycast init utilities */
+void	calculate_delta_distances(t_ray *ray);
+void	setup_step_and_side_dist_x(t_ray *ray, t_player *pl);
+void	setup_step_and_side_dist_y(t_ray *ray, t_player *pl);
+void	perform_dda_step(t_ray *ray);
 
 #endif

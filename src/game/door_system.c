@@ -14,12 +14,33 @@
 #include <math.h>
 #include <stdlib.h>
 
+/* Allocate a door state row for the given map row */
+static char	*allocate_door_row(char *map_row)
+{
+	int		len;
+	int		j;
+	char	*row;
+
+	len = 0;
+	while (map_row && map_row[len])
+		len++;
+	row = malloc(sizeof(char) * (len + 1));
+	if (!row)
+		return (NULL);
+	j = 0;
+	while (j < len)
+	{
+		row[j] = '0';
+		j++;
+	}
+	row[j] = '\0';
+	return (row);
+}
+
 /* Initialize door open state tracking */
 void	init_doors(t_game *game)
 {
 	int	i;
-	int	j;
-	int	len;
 
 	if (!game || !game->map)
 		return ;
@@ -29,10 +50,7 @@ void	init_doors(t_game *game)
 	i = 0;
 	while (i < game->height)
 	{
-		len = 0;
-		while (game->map[i] && game->map[i][len])
-			len++;
-		game->door_open_state[i] = malloc(sizeof(char) * (len + 1));
+		game->door_open_state[i] = allocate_door_row(game->map[i]);
 		if (!game->door_open_state[i])
 		{
 			while (--i >= 0)
@@ -41,25 +59,9 @@ void	init_doors(t_game *game)
 			game->door_open_state = NULL;
 			return ;
 		}
-		j = 0;
-		while (j < len)
-		{
-			game->door_open_state[i][j] = '0';
-			j++;
-		}
-		game->door_open_state[i][j] = '\0';
 		i++;
 	}
 	game->door_open_state[i] = NULL;
-}
-
-/**
- * Useless on Linux i think, works only when ran on Mac
- */
-/* Play door open sound in background */
-static void	play_door_sound(void)
-{
-	system("paplay assets/sounds/open1.wav 2>/dev/null &");
 }
 
 /* Check if player is close to door position */
@@ -75,16 +77,6 @@ static int	is_player_near_door(t_context *ctxt, int door_x, int door_y)
 	return (distance < 1.5);
 }
 
-/* Check if door should be open (player nearby) */
-// int	is_door_open(t_game *game, int x, int y)
-// {
-// 	(void)game;
-// 	(void)x;
-// 	(void)y;
-// 	return (0);
-// }
-
-/*CAREFUL : FUNCTION USELESS, WILL HAVE TO ADAPT LATER */
 /* Toggle door - not used in simple system */
 void	toggle_door(t_context *ctxt)
 {
@@ -107,7 +99,7 @@ int	should_door_block(t_context *ctxt, int x, int y)
 		&& ctxt->game->door_open_state[y][x] == '0' && is_near)
 	{
 		ctxt->game->door_open_state[y][x] = '1';
-		play_door_sound();
+		system("paplay assets/sounds/open1.wav 2>/dev/null &");
 	}
 	else if (ctxt->game->door_open_state && ctxt->game->door_open_state[y]
 		&& ctxt->game->door_open_state[y][x] == '1' && !is_near)

@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   init.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: boschwie <boschwie@student.42nice.fr>      +#+  +:+       +#+        */
+/*   By: rlarbi <rlarbi@student.42nice.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/24 12:19:50 by boschwie          #+#    #+#             */
-/*   Updated: 2026/01/31 11:14:40 by boschwie         ###   ########.fr       */
+/*   Updated: 2026/02/01 17:40:35 by rlarbi           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,6 +14,7 @@
 #include "core/cub3d.h"
 #include "rendering/texture.h"
 #include "utils/utils.h"
+#include <unistd.h>
 
 int	load_anim_frames(t_context *ctxt)
 {
@@ -44,6 +45,21 @@ int	load_anim_frames(t_context *ctxt)
 	return (SUCCESS);
 }
 
+static void	start_background_music(t_context *ctxt)
+{
+	char	*cmd;
+
+	cmd = "while true; do paplay --volume=65536 assets/sounds/Hal3.wav "
+		"2>/dev/null; done";
+	ctxt->mlx->music_pid = fork();
+	if (ctxt->mlx->music_pid == 0)
+	{
+		setpgid(0, 0);
+		execl("/bin/sh", "sh", "-c", cmd, NULL);
+		exit(0);
+	}
+}
+
 /* Initialize MLX: connection, window, image and get screen dimensions */
 int	initialize_mlx(char *filename, t_context *ctxt)
 {
@@ -70,5 +86,6 @@ int	initialize_mlx(char *filename, t_context *ctxt)
 	ctxt->mlx->screen_height = screen_h;
 	ctxt->game->map_info.anim_frame_count = 0;
 	ctxt->game->map_info.anim_curr_frame = 0;
+	start_background_music(ctxt);
 	return (SUCCESS);
 }

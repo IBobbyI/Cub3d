@@ -28,6 +28,19 @@ void	rotate_player(t_player *pl, double angle)
 	pl->plane.y = old_plane_x * sin(angle) + pl->plane.y * cos(angle);
 }
 
+/* Initialize mouse position at first call */
+static int	init_mouse_position(t_context *ctxt, int center_x, int center_y)
+{
+	if (ctxt->player->mouse_x == -1)
+	{
+		ctxt->player->mouse_x = center_x;
+		ctxt->player->mouse_y = center_y;
+		mlx_mouse_move(ctxt->mlx->mlx, ctxt->mlx->mlx_win, center_x, center_y);
+		return (1);
+	}
+	return (0);
+}
+
 /* Handle mouse movement for camera rotation, recenter cursor */
 int	mouse_motion_handler(int x, int y, t_context *ctxt)
 {
@@ -37,19 +50,12 @@ int	mouse_motion_handler(int x, int y, t_context *ctxt)
 	int		center_y;
 
 	(void)y;
-	if (!ctxt || !ctxt->player)
-		return (SUCCESS);
-	if (ctxt->state != APP_PLAYING)
+	if (!ctxt || !ctxt->player || ctxt->state != APP_PLAYING)
 		return (SUCCESS);
 	center_x = ctxt->mlx->screen_width / 2;
 	center_y = ctxt->mlx->screen_height / 2;
-	if (ctxt->player->mouse_x == -1)
-	{
-		ctxt->player->mouse_x = center_x;
-		ctxt->player->mouse_y = center_y;
-		mlx_mouse_move(ctxt->mlx->mlx, ctxt->mlx->mlx_win, center_x, center_y);
+	if (init_mouse_position(ctxt, center_x, center_y))
 		return (SUCCESS);
-	}
 	delta_x = x - center_x;
 	if (delta_x != 0)
 	{

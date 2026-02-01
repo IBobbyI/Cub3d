@@ -13,6 +13,21 @@
 #include "core/cub3d.h"
 #include "game/game.h"
 
+/* Check if a single check position is safe */
+static int	is_check_pos_valid(t_context *ctxt, int check_x, int check_y)
+{
+	if (check_x < 0 || check_y < 0
+		|| check_y >= ctxt->game->height
+		|| check_x >= ctxt->game->width)
+		return (0);
+	if (ctxt->game->map[check_y][check_x] == '1'
+		|| ctxt->game->map[check_y][check_x] == 'A')
+		return (0);
+	if (should_door_block(ctxt, check_x, check_y))
+		return (0);
+	return (1);
+}
+
 /* Check if position is safe with minimum wall distance */
 static int	is_position_safe(t_context *ctxt, double x, double y)
 {
@@ -31,13 +46,7 @@ static int	is_position_safe(t_context *ctxt, double x, double y)
 		{
 			check_x = (int)(x + i * margin);
 			check_y = (int)(y + j * margin);
-			if (check_x < 0 || check_y < 0
-				|| check_y >= ctxt->game->height
-				|| check_x >= ctxt->game->width
-				|| ctxt->game->map[check_y][check_x] == '1'
-				|| ctxt->game->map[check_y][check_x] == 'A')
-				return (0);
-			if (should_door_block(ctxt, check_x, check_y))
+			if (!is_check_pos_valid(ctxt, check_x, check_y))
 				return (0);
 			j++;
 		}

@@ -20,6 +20,9 @@
 
 /* Player initialization and management */
 int			init_player_and_textures(t_context *ctxt);
+void		set_direction_from_table(t_player *pl, int index);
+void		init_player_direction(t_context *ctxt);
+void		init_player_params(t_context *ctxt);
 
 /* Game loop and updates */
 int			game_loop(t_context *ctxt);

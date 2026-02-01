@@ -61,4 +61,15 @@ char		*pad_single_line(const char *line, size_t maxw);
 char		**pad_lines_to_map(char **lines, size_t count, size_t maxw);
 int			build_map(t_list *lines, t_game *game);
 
+/* Map reader utilities */
+void		strip_eol(char *s);
+void		clear_nodes_keep_content(t_list **head);
+char		**list_to_array(t_list *head, size_t *out_count);
+void		cleanup_collect(t_map_collect *mc, char **arr);
+
+/* Parser config utilities */
+int			assign_texture(struct s_map_info *map_info, int idx, char *path,
+				int *found);
+int			assign_door_texture(struct s_map_info *map_info, char *path);
+
 #endif /* PARSER_H */

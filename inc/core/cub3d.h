@@ -45,5 +45,6 @@ void		cleanup_context(t_context *ctxt);
 void		free_mlx(t_context *ctxt);
 void		free_map_info(t_map_info *mi);
 void		free_map_grid(char **map, int height);
+void		free_game_maps(t_context *ctxt);
 
 #endif /* CUB3D_H */

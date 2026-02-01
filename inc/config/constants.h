@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   constants.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: boschwie <boschwie@student.42nice.fr>      +#+  +:+       +#+        */
+/*   By: rlarbi <rlarbi@student.42nice.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/31 18:02:04 by boschwie          #+#    #+#             */
-/*   Updated: 2026/01/28 12:41:23 by boschwie         ###   ########.fr       */
+/*   Updated: 2026/02/01 17:27:28 by rlarbi           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,7 +16,7 @@
 /*
  * Animations
  */
-# define FRAMES_PER_STEP	12
+# define FRAMES_PER_STEP	24
 
 /*
  * Colors
@@ -78,6 +78,7 @@
 # define DOWN		115
 # define RIGHT		100
 # define KEY_E		101
+# define KEY_P		112
 
 /*
  * Arrows

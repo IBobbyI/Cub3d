@@ -100,17 +100,14 @@ int	parse_rgb_triplet(const char *s, int *out_color)
 	}
 	if (validate_rgb_parts(parts) == ERROR)
 	{
-		basic_error("RGB values are invalid");
 		strarray_delete_all(parts);
+		basic_error("RGB values are invalid");
 		return (ERROR);
 	}
 	result = extract_rgb_values(parts, &rgb[0], &rgb[1], &rgb[2]);
 	strarray_delete_all(parts);
 	if (result == ERROR)
-	{
-		basic_error("RGB extraction failed");
-		return (ERROR);
-	}
+		return (basic_error("RGB extraction failed"), ERROR);
 	*out_color = (rgb[0] << 16) | (rgb[1] << 8) | rgb[2];
 	return (SUCCESS);
 }

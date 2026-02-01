@@ -15,23 +15,9 @@
 #include "utils/utils.h"
 #include "game/game.h"
 
-/* Load all game textures from map info */
-static int	load_game_textures(t_context *ctxt)
+/* Load door texture from map info */
+static int	load_door_texture(t_context *ctxt)
 {
-	int	i;
-
-	i = 0;
-	while (i < 4)
-	{
-		if (load_xpm_into_texture(ctxt->mlx,
-				ctxt->game->map_info.textures[i].path,
-				&ctxt->game->map_info.textures[i]) == ERROR)
-		{
-			basic_error("Failed to load texture");
-			return (ERROR);
-		}
-		i++;
-	}
 	if (ctxt->game->map_info.door_texture.path)
 	{
 		if (load_xpm_into_texture(ctxt->mlx,
@@ -50,44 +36,24 @@ static int	load_game_textures(t_context *ctxt)
 	return (SUCCESS);
 }
 
-/* Set player initial direction vector based on map starting char */
-static void	init_player_direction(t_context *ctxt)
+/* Load all game textures from map info */
+static int	load_game_textures(t_context *ctxt)
 {
-	if (ctxt->game->starting_direction == 'N')
-	{
-		ctxt->player->dir.x = 0.0f;
-		ctxt->player->dir.y = -1.0f;
-	}
-	else if (ctxt->game->starting_direction == 'S')
-	{
-		ctxt->player->dir.x = 0.0f;
-		ctxt->player->dir.y = 1.0f;
-	}
-	else if (ctxt->game->starting_direction == 'W')
-	{
-		ctxt->player->dir.x = -1.0f;
-		ctxt->player->dir.y = 0.0f;
-	}
-	else if (ctxt->game->starting_direction == 'E')
-	{
-		ctxt->player->dir.x = 1.0f;
-		ctxt->player->dir.y = 0.0f;
-	}
-}
+	int	i;
 
-/* Initialize player position, direction, plane, speeds and mouse */
-static void	init_player_params(t_context *ctxt)
-{
-	ctxt->player->pos.x = ctxt->game->starting_position.x;
-	ctxt->player->pos.y = ctxt->game->starting_position.y;
-	init_player_direction(ctxt);
-	ctxt->player->plane.x = -ctxt->player->dir.y * 0.66f;
-	ctxt->player->plane.y = ctxt->player->dir.x * 0.66f;
-	ctxt->player->move_speed = 0.05f;
-	ctxt->player->rot_speed = 0.03f;
-	ctxt->player->mouse_x = -1;
-	ctxt->player->mouse_y = -1;
-	ctxt->player->mouse_sensitivity = 0.001f;
+	i = 0;
+	while (i < 4)
+	{
+		if (load_xpm_into_texture(ctxt->mlx,
+				ctxt->game->map_info.textures[i].path,
+				&ctxt->game->map_info.textures[i]) == ERROR)
+		{
+			basic_error("Failed to load texture");
+			return (ERROR);
+		}
+		i++;
+	}
+	return (load_door_texture(ctxt));
 }
 
 /* Initialize player and load all textures */

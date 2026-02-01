@@ -45,7 +45,21 @@ int	key_handler(int key, t_context *ctxt)
 		free_structs(ctxt);
 		exit(0);
 	}
-	if (!ctxt->player)
+	if (key == KEY_P)
+	{
+		if (ctxt->state == APP_PLAYING)
+		{
+			ctxt->state = APP_PAUSED;
+			mlx_mouse_show(ctxt->mlx->mlx, ctxt->mlx->mlx_win);
+		}
+		else
+		{
+			ctxt->state = APP_PLAYING;
+			mlx_mouse_hide(ctxt->mlx->mlx, ctxt->mlx->mlx_win);
+		}
+		return (SUCCESS);
+	}
+	if (!ctxt->player || ctxt->state == APP_PAUSED)
 		return (SUCCESS);
 	handle_movement_keys(key, ctxt->player);
 	return (SUCCESS);

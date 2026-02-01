@@ -40,17 +40,13 @@ static void	render_minimap_viewport(t_context *ctxt, int mm_size, int cell_s)
 	}
 }
 
-/* Draw white border around minimap with specified thickness */
-/**
- * Divide this function in two separate modules to fit the norm
- */
-static void	draw_minimap_border(t_context *ctxt, int mm_size)
+/* Draw horizontal borders (top and bottom) */
+static void	draw_horizontal_borders(t_context *ctxt, int mm_size,
+	int thickness)
 {
 	int	x;
 	int	y;
-	int	thickness;
 
-	thickness = BORDER_THICKNESS;
 	x = -thickness;
 	while (x < mm_size + thickness)
 	{
@@ -60,12 +56,19 @@ static void	draw_minimap_border(t_context *ctxt, int mm_size)
 			my_mlx_pixel_put(ctxt->mlx, OFFSET_X + x,
 				OFFSET_Y + y, BORDER_COLOR);
 			my_mlx_pixel_put(ctxt->mlx, OFFSET_X + x,
-				OFFSET_Y + mm_size - 1 - y,
-				BORDER_COLOR);
+				OFFSET_Y + mm_size - 1 - y, BORDER_COLOR);
 			++y;
 		}
 		++x;
 	}
+}
+
+/* Draw vertical borders (left and right) */
+static void	draw_vertical_borders(t_context *ctxt, int mm_size, int thickness)
+{
+	int	x;
+	int	y;
+
 	y = -thickness;
 	while (y < mm_size + thickness)
 	{
@@ -80,6 +83,16 @@ static void	draw_minimap_border(t_context *ctxt, int mm_size)
 		}
 		++y;
 	}
+}
+
+/* Draw white border around minimap with specified thickness */
+static void	draw_minimap_border(t_context *ctxt, int mm_size)
+{
+	int	thickness;
+
+	thickness = BORDER_THICKNESS;
+	draw_horizontal_borders(ctxt, mm_size, thickness);
+	draw_vertical_borders(ctxt, mm_size, thickness);
 }
 
 /* Draw complete minimap with viewport, border and player marker */

@@ -41,6 +41,7 @@ typedef struct s_mlx
 	int					endian;
 	int					screen_width;
 	int					screen_height;
+	int					music_pid;
 }						t_mlx;
 
 /* Used to collect map info */
@@ -127,6 +128,7 @@ typedef struct s_player
 typedef enum e_app_state
 {
 	APP_PLAYING,
+	APP_PAUSED,
 }						t_app_state;
 
 /* Main structure containing needed data for program to run */

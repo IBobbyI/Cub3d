@@ -26,6 +26,7 @@ static int	allocate_context_structs(t_context **ctxt)
 	*ctxt = c_alloc(1, sizeof(t_context));
 	if (!*ctxt)
 		return (ERROR);
+	(*ctxt)->state = APP_PLAYING;
 	(*ctxt)->mlx = c_alloc(1, sizeof(*((*ctxt)->mlx)));
 	if (!(*ctxt)->mlx)
 	{
@@ -61,6 +62,7 @@ static void	setup_hooks(t_context *ctxt)
 	mlx_hook(ctxt->mlx->mlx_win, 6, 1L << 6, mouse_motion_handler, ctxt);
 	mlx_hook(ctxt->mlx->mlx_win, 17, 0, free_structs, ctxt);
 	mlx_loop_hook(ctxt->mlx->mlx, game_loop, ctxt);
+	mlx_mouse_hide(ctxt->mlx->mlx, ctxt->mlx->mlx_win);
 }
 
 int	main(int ac, char **av)
