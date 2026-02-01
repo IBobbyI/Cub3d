@@ -30,26 +30,6 @@ static void	apply_movement(t_context *ctxt)
 	apply_rotation(pl);
 }
 
-static void	check_portal_sound(t_context *ctxt)
-{
-	int				px;
-	int				py;
-	static int		was_on_portal = 0;
-
-	px = (int)ctxt->player->pos.x;
-	py = (int)ctxt->player->pos.y;
-	if (ctxt->game->map[py][px] == 'D')
-	{
-		if (!was_on_portal)
-		{
-			system("paplay assets/sounds/portal.wav 2>/dev/null &");
-			was_on_portal = 1;
-		}
-	}
-	else
-		was_on_portal = 0;
-}
-
 /* Main application loop - render menu or game based on state */
 int	game_loop(t_context *ctxt)
 {
@@ -62,6 +42,7 @@ int	game_loop(t_context *ctxt)
 	{
 		apply_movement(ctxt);
 		check_portal_sound(ctxt);
+		check_teleport(ctxt);
 		if (ctxt->player->action_key)
 			toggle_door(ctxt);
 	}

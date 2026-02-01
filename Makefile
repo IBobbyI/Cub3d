@@ -41,6 +41,7 @@ SRC			:= core/main.c							\
 			   game/player_movement.c				\
 			   game/player_rotation.c				\
 			   game/door_system.c					\
+			   game/teleport.c						\
 			\
 			   parsing/parser.c						\
 			   parsing/parser_rgb.c					\

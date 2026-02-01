@@ -49,4 +49,8 @@ void		toggle_door(t_context *ctxt);
 int			is_door_open(t_game *game, int x, int y);
 int			should_door_block(t_context *ctxt, int x, int y);
 
+/* Teleport system */
+void		check_portal_sound(t_context *ctxt);
+void		check_teleport(t_context *ctxt);
+
 #endif /* GAME_H */
