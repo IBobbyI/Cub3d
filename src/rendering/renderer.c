@@ -13,10 +13,13 @@
 #include "core/cub3d.h"
 #include "config/constants.h"
 
+void	render_hotbar(t_context *ctxt);
+
 /* Main game render function: clear window and draw raycast view */
 int	render_game(t_context *ctxt)
 {
 	mlx_clear_window(ctxt->mlx->mlx, ctxt->mlx->mlx_win);
 	render_raycast(ctxt);
+	render_hotbar(ctxt);
 	return (SUCCESS);
 }

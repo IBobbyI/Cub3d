@@ -70,6 +70,7 @@ SRC			:= core/main.c							\
 			   rendering/texture.c					\
 			   rendering/texture_mapping.c			\
 			   rendering/texture_mapping_utils.c	\
+			   rendering/hotbar.c					\
 			\
 			   utils/string_utils.c					\
 			   utils/char_utils.c					\
