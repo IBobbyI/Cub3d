@@ -12,7 +12,7 @@
 
 #include "../includes/get_next_line.h"
 
-static void	free_ptr(char **ptr)
+void	free_ptr(char **ptr)
 {
 	free(*ptr);
 	*ptr = NULL;
@@ -82,19 +82,9 @@ char	*get_next_line(int fd)
 {
 	static char	*stash[1025] = {NULL};
 	char		*line;
-	int			i;
 
-	i = 0;
 	if (fd < 0)
-	{
-		while (i < 1025)
-		{
-			if (stash[i])
-				free_ptr(&stash[i]);
-			i++;
-		}
-		return (NULL);
-	}
+		return (handle_stash(stash));
 	if (fd > 1024 || BUFFER_SIZE <= 0)
 	{
 		free_ptr(&stash[fd]);

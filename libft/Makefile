@@ -6,7 +6,7 @@
 #    By: boschwie <boschwie@student.42nice.fr>      +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2023/11/08 19:53:35 by bschwiet          #+#    #+#              #
-#    Updated: 2025/10/05 11:41:52 by boschwie         ###   ########.fr        #
+#    Updated: 2026/02/01 16:35:03 by boschwie         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -55,7 +55,7 @@ IO_SRC		:= putchar_fd.c putstr_fd.c putendl_fd.c putnbr_fd.c
 
 PRINTF_SRC	:= printf.c printf_hex.c printf_p.c printf_un.c printf_utils.c
 
-GNL_SRC		:= get_next_line.c get_next_line_utils.c
+GNL_SRC		:= get_next_line.c get_next_line_utils.c handle_stash.c
 
 # Add directory prefixes
 CORE_SRC	:= $(CORE_SRC:%=$(CORE_DIR)/%)

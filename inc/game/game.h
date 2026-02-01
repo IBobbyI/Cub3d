@@ -14,6 +14,7 @@
 # define GAME_H
 
 # include <math.h>
+
 # include "../core/types.h"
 # include "../utils/utils.h"
 
@@ -27,11 +28,9 @@ void		update_animations(t_context *ctxt);
 /* Input handling */
 int			key_handler(int key, t_context *ctxt);
 int			key_release_handler(int key, t_context *ctxt);
-int			mouse_motion_handler(int x, int y, t_context *ctxt);
 
 /* Mouse handling */
 int			mouse_motion_handler(int x, int y, t_context *ctxt);
-void		reset_mouse_state(t_context *ctxt);
 
 /* Player movement */
 void		move_forward_backward(t_context *ctxt, t_player *pl);

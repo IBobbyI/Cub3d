@@ -21,10 +21,12 @@
 # endif
 
 char	*get_next_line(int fd);
+char	*handle_stash(char **stash);
 
 /*						UTILS							*/
 
 size_t	gnl_strlen(char *str);
+void	free_ptr(char **ptr);
 char	*gnl_strchr(char *str, int c);
 char	*gnl_strdup(char *src);
 char	*gnl_strjoin(char *s1, char *s2);
