@@ -1,17 +1,17 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   textures.h                                         :+:      :+:    :+:   */
+/*   texture.h                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: boschwie <boschwie@student.42nice.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/10/08 08:19:03 by boschwie          #+#    #+#             */
-/*   Updated: 2025/10/08 08:19:03 by boschwie         ###   ########.fr       */
+/*   Created: 2026/02/01 15:37:51 by boschwie          #+#    #+#             */
+/*   Updated: 2026/02/01 15:37:51 by boschwie         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#ifndef TEXTURES_H
-# define TEXTURES_H
+#ifndef TEXTURE_H
+# define TEXTURE_H
 
 # define FIRE_0				"./assets/animations/fire_0.xpm"
 # define FIRE_1				"./assets/animations/fire_1.xpm"
@@ -22,4 +22,4 @@
 # define FIRE_6				"./assets/animations/fire_6.xpm"
 # define FIRE_7				"./assets/animations/fire_7.xpm"
 
-#endif /* TEXTURES_H */
+#endif /* TEXTURE_H */

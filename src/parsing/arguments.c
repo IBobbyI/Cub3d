@@ -6,7 +6,7 @@
 /*   By: boschwie <boschwie@student.42nice.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/01 16:24:28 by boschwie          #+#    #+#             */
-/*   Updated: 2026/01/31 11:05:16 by boschwie         ###   ########.fr       */
+/*   Updated: 2026/02/01 16:03:21 by boschwie         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,6 +15,7 @@
 #include "core/cub3d.h"
 #include "utils/utils.h"
 #include "config/constants.h"
+#include "parsing/parser.h"
 
 static int	validate_file_accessible(char *filename)
 {

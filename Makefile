@@ -6,7 +6,7 @@
 #    By: boschwie <boschwie@student.42nice.fr>      +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/08/30 17:30:27 by boschwie          #+#    #+#              #
-#    Updated: 2026/01/31 11:22:40 by boschwie         ###   ########.fr        #
+#    Updated: 2026/02/01 16:07:13 by boschwie         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -67,13 +67,11 @@ SRC			:= core/main.c							\
 			   utils/char_utils.c					\
 			   utils/array_utils.c					\
 			\
-			   debug/debug.c						\
-			\
 
 SRC			:= $(SRC:%=$(SRC_DIR)/%)
 
 INC			:= inc inc/core inc/game inc/parsing inc/rendering \
-			   inc/utils inc/config inc/debug
+			   inc/utils inc/config
 
 MLX_REPO	:= https://github.com/42Paris/minilibx-linux.git
 MLX_DIR		:= mlx_linux

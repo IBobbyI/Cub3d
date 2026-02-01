@@ -15,6 +15,7 @@
 
 #include "config/constants.h"
 #include "core/cub3d.h"
+#include "game/game.h"
 
 /* Apply player movement and rotation based on current input state */
 static void	apply_movement(t_context *ctxt)

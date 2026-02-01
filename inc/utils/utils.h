@@ -1,17 +1,17 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   helpers.h                                          :+:      :+:    :+:   */
+/*   utils.h                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: boschwie <boschwie@student.42nice.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/01 18:03:25 by boschwie          #+#    #+#             */
-/*   Updated: 2026/01/27 21:51:14 by boschwie         ###   ########.fr       */
+/*   Updated: 2026/02/01 15:37:31 by boschwie         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#ifndef HELPERS_H
-# define HELPERS_H
+#ifndef UTILS_H
+# define UTILS_H
 
 # include <unistd.h>
 
@@ -31,4 +31,4 @@ int			str_cmp(char *s1, char *s2);
 size_t		strarray_size(char **array);
 void		strarray_delete_all(char **array);
 
-#endif /* HELPERS_H */
+#endif /* UTILS_H */

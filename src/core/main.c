@@ -6,7 +6,7 @@
 /*   By: boschwie <boschwie@student.42nice.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/30 17:34:27 by boschwie          #+#    #+#             */
-/*   Updated: 2026/01/31 11:09:51 by boschwie         ###   ########.fr       */
+/*   Updated: 2026/02/01 16:07:35 by boschwie         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,12 +14,12 @@
 #include <stdio.h>
 
 #include "core/cub3d.h"
-#include "types.h"
+#include "core/types.h"
 #include "utils/utils.h"
 #include "config/constants.h"
-#include "debug/debug.h"
 
-typedef struct s_list	t_list;
+#include "parsing/parser.h"
+#include "game/game.h"
 
 static int	allocate_context_structs(t_context **ctxt)
 {

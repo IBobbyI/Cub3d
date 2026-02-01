@@ -17,6 +17,7 @@
 #include "config/constants.h"
 #include "utils/utils.h"
 #include "core/cub3d.h"
+#include "parsing/parser.h"
 
 /* Removes trailing newline and carriage return characters from string */
 static void	strip_eol(char *s)

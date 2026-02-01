@@ -17,8 +17,7 @@
 #include "config/constants.h"
 #include "utils/utils.h"
 #include "core/cub3d.h"
-
-#include "debug/debug.h"
+#include "parsing/parser.h"
 
 static void	cleanup_map_on_error(t_game *game, size_t current_row)
 {
