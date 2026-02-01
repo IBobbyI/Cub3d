@@ -40,6 +40,11 @@ void	free_mlx(t_context *ctxt)
 		kill(-ctxt->mlx->music_pid, SIGKILL);
 		kill(ctxt->mlx->music_pid, SIGKILL);
 	}
+	if (ctxt->mlx->intro_sound_pid > 0)
+	{
+		kill(-ctxt->mlx->intro_sound_pid, SIGKILL);
+		kill(ctxt->mlx->intro_sound_pid, SIGKILL);
+	}
 	if (ctxt->mlx->img)
 		mlx_destroy_image(ctxt->mlx->mlx, ctxt->mlx->img);
 	if (ctxt->mlx->mlx_win)

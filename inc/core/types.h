@@ -42,6 +42,7 @@ typedef struct s_mlx
 	int					screen_width;
 	int					screen_height;
 	int					music_pid;
+	int					intro_sound_pid;
 }						t_mlx;
 
 /* Used to collect map info */

@@ -13,6 +13,7 @@
 #include "core/cub3d.h"
 #include <math.h>
 #include <stdlib.h>
+#include <string.h>
 
 /* Allocate a door state row for the given map row */
 static char	*allocate_door_row(char *map_row)
@@ -99,7 +100,8 @@ int	should_door_block(t_context *ctxt, int x, int y)
 		&& ctxt->game->door_open_state[y][x] == '0' && is_near)
 	{
 		ctxt->game->door_open_state[y][x] = '1';
-		system("paplay assets/sounds/open1.wav 2>/dev/null &");
+		if (!strstr(ctxt->game->map_info.filename, "end.cub"))
+			system("paplay assets/sounds/open1.wav 2>/dev/null &");
 	}
 	else if (ctxt->game->door_open_state && ctxt->game->door_open_state[y]
 		&& ctxt->game->door_open_state[y][x] == '1' && !is_near)
