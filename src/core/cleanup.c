@@ -45,6 +45,8 @@ void	free_mlx(t_context *ctxt)
 		kill(-ctxt->mlx->intro_sound_pid, SIGKILL);
 		kill(ctxt->mlx->intro_sound_pid, SIGKILL);
 	}
+	if (ctxt->mlx->hotbar_item_img)
+		mlx_destroy_image(ctxt->mlx->mlx, ctxt->mlx->hotbar_item_img);
 	if (ctxt->mlx->img)
 		mlx_destroy_image(ctxt->mlx->mlx, ctxt->mlx->img);
 	if (ctxt->mlx->mlx_win)

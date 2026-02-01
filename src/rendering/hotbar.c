@@ -65,6 +65,34 @@ static void	draw_slot(t_context *c, int x, int y, int sel)
 	fill_rect(c, p);
 }
 
+static void	draw_item_icon(t_context *c, int x, int y)
+{
+	int		d[2];
+	int		s[2];
+	int		color;
+	float	scale_x;
+	float	scale_y;
+
+	if (!c->mlx->hotbar_item_img || !c->mlx->hotbar_item_addr)
+		return ;
+	scale_x = (float)c->mlx->hotbar_item_w / 52.0f;
+	scale_y = (float)c->mlx->hotbar_item_h / 52.0f;
+	d[1] = -1;
+	while (++d[1] < 52)
+	{
+		d[0] = -1;
+		while (++d[0] < 52)
+		{
+			s[0] = (int)(d[0] * scale_x);
+			s[1] = (int)(d[1] * scale_y);
+			color = ((int *)c->mlx->hotbar_item_addr)[s[1]
+				* c->mlx->hotbar_item_w + s[0]];
+			if ((color & 0xFF000000) != 0xFF000000)
+				put_pixel(c, x - 1 + d[0], y - 1 + d[1], color);
+		}
+	}
+}
+
 void	render_hotbar(t_context *ctxt)
 {
 	int	p[5];
@@ -82,4 +110,5 @@ void	render_hotbar(t_context *ctxt)
 		draw_slot(ctxt, p[0] + 10 + i * 52, p[1] + 10, i == 0);
 		i++;
 	}
+	draw_item_icon(ctxt, p[0] + 10, p[1] + 10);
 }

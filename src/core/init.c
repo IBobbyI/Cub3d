@@ -93,6 +93,12 @@ static int	init_mlx_image(t_context *ctxt, int screen_w, int screen_h)
 	ctxt->mlx->screen_height = screen_h;
 	ctxt->game->map_info.anim_frame_count = 0;
 	ctxt->game->map_info.anim_curr_frame = 0;
+	ctxt->mlx->hotbar_item_img = mlx_xpm_file_to_image(ctxt->mlx->mlx,
+			"assets/textures/diamond.xpm", &ctxt->mlx->hotbar_item_w,
+			&ctxt->mlx->hotbar_item_h);
+	if (ctxt->mlx->hotbar_item_img)
+		ctxt->mlx->hotbar_item_addr = mlx_get_data_addr(
+				ctxt->mlx->hotbar_item_img, &screen_w, &screen_h, &screen_w);
 	return (SUCCESS);
 }
 
