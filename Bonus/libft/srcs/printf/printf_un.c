@@ -31,7 +31,7 @@ char	*u_to_a(unsigned int n)
 	int		len;
 
 	len = length_num(n);
-	num = (char *)malloc((len + 1) * sizeof(char *));
+	num = (char *)malloc((len + 1) * sizeof(char));
 	if (!num)
 		return (NULL);
 	num[len] = '\0';

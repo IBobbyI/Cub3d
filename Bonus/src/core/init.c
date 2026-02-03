@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   init.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: rlarbi <rlarbi@student.42nice.fr>          +#+  +:+       +#+        */
+/*   By: boschwie <boschwie@student.42nice.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/24 12:19:50 by boschwie          #+#    #+#             */
-/*   Updated: 2026/02/01 17:40:35 by rlarbi           ###   ########.fr       */
+/*   Updated: 2026/02/03 14:56:59 by boschwie         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,21 +14,21 @@
 #include "core/cub3d.h"
 #include "rendering/texture.h"
 #include "utils/utils.h"
-#include <unistd.h>
 #include <string.h>
+#include <unistd.h>
 
 int	load_anim_frames(t_context *ctxt)
 {
 	int			i;
-	const char	*paths[] = {
-		FIRE_0, FIRE_1, FIRE_2, FIRE_3, FIRE_4, FIRE_5, FIRE_6, FIRE_7};
+	const char	*paths[] = {FIRE_0, FIRE_1, FIRE_2, FIRE_3, FIRE_4, FIRE_5,
+		FIRE_6, FIRE_7};
 
-	ctxt->game->map_info.anim_frame_count = 8;
-	ctxt->game->map_info.anim_frames = c_alloc(8, sizeof(t_texture));
+	ctxt->game->map_info.anim_frame_count = MAX_FRAMES;
+	ctxt->game->map_info.anim_frames = c_alloc(MAX_FRAMES, sizeof(t_texture));
 	if (!ctxt->game->map_info.anim_frames)
 		return (ERROR);
 	i = 0;
-	while (i < 8)
+	while (i < MAX_FRAMES)
 	{
 		if (load_xpm_into_texture(ctxt->mlx, paths[i],
 				&ctxt->game->map_info.anim_frames[i]) == ERROR)
@@ -50,7 +50,7 @@ static void	start_background_music(t_context *ctxt)
 {
 	char	*cmd;
 
-	if (strstr(ctxt->game->map_info.filename, "end.cub"))
+	if (str_nstr(ctxt->game->map_info.filename, "end.cub", 7))
 		cmd = "while true; do paplay --volume=65536 assets/sounds/Piano.wav "
 			"2>/dev/null; done";
 	else
@@ -67,7 +67,7 @@ static void	start_background_music(t_context *ctxt)
 
 static void	play_intro_sound(t_context *ctxt)
 {
-	if (!strstr(ctxt->game->map_info.filename, "end.cub"))
+	if (!str_nstr(ctxt->game->map_info.filename, "end.cub", 7))
 		return ;
 	ctxt->mlx->intro_sound_pid = fork();
 	if (ctxt->mlx->intro_sound_pid == 0)

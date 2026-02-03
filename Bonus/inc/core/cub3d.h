@@ -6,7 +6,7 @@
 /*   By: boschwie <boschwie@student.42nice.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/31 17:57:21 by boschwie          #+#    #+#             */
-/*   Updated: 2026/02/01 16:06:26 by boschwie         ###   ########.fr       */
+/*   Updated: 2026/02/03 14:40:18 by boschwie         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -43,6 +43,7 @@ int			draw_texture(t_context *ctxt, t_texture *tex, int x, int y);
 int			free_structs(t_context *ctxt);
 void		cleanup_context(t_context *ctxt);
 void		free_mlx(t_context *ctxt);
+void		stop_child(int pid);
 void		free_map_info(t_map_info *mi);
 void		free_map_grid(char **map, int height);
 void		free_game_maps(t_context *ctxt);

@@ -6,15 +6,14 @@
 /*   By: boschwie <boschwie@student.42nice.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/01 16:08:44 by boschwie          #+#    #+#             */
-/*   Updated: 2026/01/31 11:05:16 by boschwie         ###   ########.fr       */
+/*   Updated: 2026/02/03 14:54:31 by boschwie         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "config/constants.h"
 #include "core/cub3d.h"
-#include "types.h"
+#include "core/types.h"
 #include <stdlib.h>
-#include <signal.h>
 
 /* Free 2D map array by freeing each row then the array itself */
 void	free_map_grid(char **map, int height)
@@ -36,15 +35,9 @@ void	free_map_grid(char **map, int height)
 void	free_mlx(t_context *ctxt)
 {
 	if (ctxt->mlx->music_pid > 0)
-	{
-		kill(-ctxt->mlx->music_pid, SIGKILL);
-		kill(ctxt->mlx->music_pid, SIGKILL);
-	}
+		stop_child(ctxt->mlx->music_pid);
 	if (ctxt->mlx->intro_sound_pid > 0)
-	{
-		kill(-ctxt->mlx->intro_sound_pid, SIGKILL);
-		kill(ctxt->mlx->intro_sound_pid, SIGKILL);
-	}
+		stop_child(ctxt->mlx->intro_sound_pid);
 	if (ctxt->mlx->hotbar_item_img)
 		mlx_destroy_image(ctxt->mlx->mlx, ctxt->mlx->hotbar_item_img);
 	if (ctxt->mlx->img)
@@ -66,14 +59,14 @@ static void	free_game_textures(t_context *ctxt)
 	if (!ctxt->game || !ctxt->mlx || !ctxt->mlx->mlx)
 		return ;
 	i = 0;
-	while (i < 4)
+	while (i < TEXTURE_COUNT)
 	{
 		if (ctxt->game->map_info.textures[i].img)
 			destroy_texture(ctxt->mlx, &ctxt->game->map_info.textures[i]);
 		i++;
 	}
 	i = 0;
-	while (i < ctxt->game->map_info.anim_frame_count && i < 8)
+	while (i < ctxt->game->map_info.anim_frame_count && i < MAX_FRAMES)
 	{
 		if (ctxt->game->map_info.anim_frames
 			&& ctxt->game->map_info.anim_frames[i].img)

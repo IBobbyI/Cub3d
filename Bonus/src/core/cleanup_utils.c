@@ -6,14 +6,24 @@
 /*   By: boschwie <boschwie@student.42nice.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/01 16:30:00 by boschwie          #+#    #+#             */
-/*   Updated: 2026/02/01 16:30:00 by boschwie         ###   ########.fr       */
+/*   Updated: 2026/02/03 14:43:31 by boschwie         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "config/constants.h"
 #include "core/cub3d.h"
 #include "types.h"
+#include <signal.h>
 #include <stdlib.h>
+
+/* Helper to terminate a child (and its process group) */
+void	stop_child(int pid)
+{
+	if (pid <= 0)
+		return ;
+	kill(-pid, SIGKILL);
+	kill(pid, SIGKILL);
+}
 
 /* Free animation frame paths */
 static void	free_anim_frame_paths(t_map_info *mi)

@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   teleport.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: rlarbi <rlarbi@student.42nice.fr>          +#+  +:+       +#+        */
+/*   By: boschwie <boschwie@student.42nice.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/01 19:30:00 by rlarbi            #+#    #+#             */
-/*   Updated: 2026/02/01 19:30:00 by rlarbi           ###   ########.fr       */
+/*   Updated: 2026/02/03 14:45:37 by boschwie         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -69,11 +69,11 @@ static void	find_next_portal(t_context *ctxt, int curr_x, int curr_y)
 
 void	check_portal_sound(t_context *ctxt)
 {
-	int				px;
-	int				py;
-	static int		was_on_portal = 0;
+	int			px;
+	int			py;
+	static int	was_on_portal = 0;
 
-	if (!strstr(ctxt->game->map_info.filename, "end.cub"))
+	if (!str_nstr(ctxt->game->map_info.filename, "end.cub", 7))
 		return ;
 	px = (int)ctxt->player->pos.x;
 	py = (int)ctxt->player->pos.y;
@@ -91,11 +91,11 @@ void	check_portal_sound(t_context *ctxt)
 
 void	check_teleport(t_context *ctxt)
 {
-	int				px;
-	int				py;
-	static int		was_on_portal = 0;
+	int			px;
+	int			py;
+	static int	was_on_portal = 0;
 
-	if (!strstr(ctxt->game->map_info.filename, "end.cub"))
+	if (!str_nstr(ctxt->game->map_info.filename, "end.cub", 7))
 		return ;
 	px = (int)ctxt->player->pos.x;
 	py = (int)ctxt->player->pos.y;

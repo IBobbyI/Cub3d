@@ -6,7 +6,7 @@
 /*   By: boschwie <boschwie@student.42nice.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/04 00:00:00 by rlarbi            #+#    #+#             */
-/*   Updated: 2026/01/31 10:57:12 by boschwie         ###   ########.fr       */
+/*   Updated: 2026/02/03 14:45:19 by boschwie         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -100,7 +100,7 @@ int	should_door_block(t_context *ctxt, int x, int y)
 		&& ctxt->game->door_open_state[y][x] == '0' && is_near)
 	{
 		ctxt->game->door_open_state[y][x] = '1';
-		if (!strstr(ctxt->game->map_info.filename, "end.cub"))
+		if (!str_nstr(ctxt->game->map_info.filename, "end.cub", 7))
 			system("paplay assets/sounds/open1.wav 2>/dev/null &");
 	}
 	else if (ctxt->game->door_open_state && ctxt->game->door_open_state[y]
