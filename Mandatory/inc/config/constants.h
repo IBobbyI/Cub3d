@@ -6,12 +6,17 @@
 /*   By: boschwie <boschwie@student.42nice.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/31 18:02:04 by boschwie          #+#    #+#             */
-/*   Updated: 2026/02/02 10:10:35 by boschwie         ###   ########.fr       */
+/*   Updated: 2026/02/03 14:51:56 by boschwie         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef CONSTANTS_H
 # define CONSTANTS_H
+
+/*
+ * Texture
+ */
+# define TEXTURE_COUNT		4
 
 /*
  * Colors

@@ -31,7 +31,7 @@ char	*u_to_a(unsigned int n)
 	int		len;
 
 	len = length_num(n);
-	num = (char *)malloc((len + 1) * sizeof(char *));
+	num = (char *)malloc((len + 1) * sizeof(char));
 	if (!num)
 		return (NULL);
 	num[len] = '\0';
@@ -51,7 +51,7 @@ int	put_unsigned(unsigned int n)
 
 	len = 0;
 	if (n == 0)
-		len += write (1, "0", 1);
+		len += write(1, "0", 1);
 	else
 	{
 		num = u_to_a(n);

@@ -6,7 +6,7 @@
 /*   By: boschwie <boschwie@student.42nice.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/01 16:08:44 by boschwie          #+#    #+#             */
-/*   Updated: 2026/02/02 10:01:31 by boschwie         ###   ########.fr       */
+/*   Updated: 2026/02/03 14:52:47 by boschwie         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -56,7 +56,7 @@ static void	free_game_textures(t_context *ctxt)
 	if (!ctxt->game || !ctxt->mlx || !ctxt->mlx->mlx)
 		return ;
 	i = 0;
-	while (i < 4)
+	while (i < TEXTURE_COUNT)
 	{
 		if (ctxt->game->map_info.textures[i].img)
 			destroy_texture(ctxt->mlx, &ctxt->game->map_info.textures[i]);
