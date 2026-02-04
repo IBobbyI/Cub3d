@@ -6,14 +6,13 @@
 /*   By: boschwie <boschwie@student.42nice.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/01 19:30:00 by rlarbi            #+#    #+#             */
-/*   Updated: 2026/02/03 14:45:37 by boschwie         ###   ########.fr       */
+/*   Updated: 2026/02/04 09:09:44 by boschwie         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "config/constants.h"
 #include "core/cub3d.h"
 #include "game/game.h"
-#include <string.h>
 
 static void	search_from_start(t_context *ctxt, int curr_x, int curr_y)
 {

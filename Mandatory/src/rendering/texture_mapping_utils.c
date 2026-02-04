@@ -6,14 +6,15 @@
 /*   By: boschwie <boschwie@student.42nice.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/01 17:30:00 by boschwie          #+#    #+#             */
-/*   Updated: 2026/02/01 17:30:00 by boschwie         ###   ########.fr       */
+/*   Updated: 2026/02/04 09:15:16 by boschwie         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
+
+#include <math.h>
 
 #include "config/constants.h"
 #include "core/cub3d.h"
 #include "rendering/raycast.h"
-#include <math.h>
 
 /* Calculate horizontal texture coordinate (x-position on texture) */
 int	calc_texture_x(t_ray *ray, double wall_x, int tex_width)

@@ -6,12 +6,13 @@
 /*   By: boschwie <boschwie@student.42nice.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/07 17:30:00 by rlarbi            #+#    #+#             */
-/*   Updated: 2026/01/31 11:05:16 by boschwie         ###   ########.fr       */
+/*   Updated: 2026/02/04 09:14:08 by boschwie         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include <stdio.h>
 #include <stdlib.h>
+
 #include "core/cub3d.h"
 #include "config/constants.h"
 

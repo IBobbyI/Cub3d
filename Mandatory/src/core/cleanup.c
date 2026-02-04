@@ -6,15 +6,16 @@
 /*   By: boschwie <boschwie@student.42nice.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/01 16:08:44 by boschwie          #+#    #+#             */
-/*   Updated: 2026/02/03 14:52:47 by boschwie         ###   ########.fr       */
+/*   Updated: 2026/02/04 09:13:50 by boschwie         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
+
+#include <stdlib.h>
+#include <signal.h>
 
 #include "config/constants.h"
 #include "core/cub3d.h"
 #include "types.h"
-#include <stdlib.h>
-#include <signal.h>
 
 /* Free 2D map array by freeing each row then the array itself */
 void	free_map_grid(char **map, int height)

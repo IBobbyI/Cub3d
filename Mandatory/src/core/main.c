@@ -6,7 +6,7 @@
 /*   By: boschwie <boschwie@student.42nice.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/30 17:34:27 by boschwie          #+#    #+#             */
-/*   Updated: 2026/02/02 10:05:59 by boschwie         ###   ########.fr       */
+/*   Updated: 2026/02/04 09:14:01 by boschwie         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,7 +17,6 @@
 #include "core/types.h"
 #include "utils/utils.h"
 #include "config/constants.h"
-
 #include "parsing/parser.h"
 #include "game/game.h"
 

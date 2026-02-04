@@ -6,15 +6,16 @@
 /*   By: boschwie <boschwie@student.42nice.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/13 17:14:05 by rlarbi            #+#    #+#             */
-/*   Updated: 2026/01/31 11:05:16 by boschwie         ###   ########.fr       */
+/*   Updated: 2026/02/04 09:11:05 by boschwie         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
+
+#include <math.h>
 
 #include "config/constants.h"
 #include "core/cub3d.h"
 #include "rendering/raycast.h"
 #include "rendering/texture.h"
-#include <math.h>
 
 /* Check if position is special texture (door or animation) */
 static t_texture	*get_special_texture(t_context *ctxt, t_ray *ray)

@@ -6,16 +6,17 @@
 /*   By: boschwie <boschwie@student.42nice.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/24 12:19:50 by boschwie          #+#    #+#             */
-/*   Updated: 2026/02/02 10:04:17 by boschwie         ###   ########.fr       */
+/*   Updated: 2026/02/04 09:13:58 by boschwie         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
+
+#include <unistd.h>
+#include <string.h>
 
 #include "config/constants.h"
 #include "core/cub3d.h"
 #include "rendering/texture.h"
 #include "utils/utils.h"
-#include <unistd.h>
-#include <string.h>
 
 static int	init_mlx_image(t_context *ctxt, int screen_w, int screen_h)
 {

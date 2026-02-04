@@ -6,15 +6,16 @@
 /*   By: boschwie <boschwie@student.42nice.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/01 16:30:00 by boschwie          #+#    #+#             */
-/*   Updated: 2026/02/03 14:43:31 by boschwie         ###   ########.fr       */
+/*   Updated: 2026/02/04 09:08:48 by boschwie         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
+
+#include <signal.h>
+#include <stdlib.h>
 
 #include "config/constants.h"
 #include "core/cub3d.h"
 #include "types.h"
-#include <signal.h>
-#include <stdlib.h>
 
 /* Helper to terminate a child (and its process group) */
 void	stop_child(int pid)

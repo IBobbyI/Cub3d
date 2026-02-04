@@ -6,14 +6,14 @@
 /*   By: boschwie <boschwie@student.42nice.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/04 00:00:00 by rlarbi            #+#    #+#             */
-/*   Updated: 2026/02/04 08:42:39 by boschwie         ###   ########.fr       */
+/*   Updated: 2026/02/04 09:09:19 by boschwie         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "core/cub3d.h"
-
 #include <math.h>
 #include <stdlib.h>
+
+#include "core/cub3d.h"
 
 /* Allocate a door state row for the given map row */
 static char	*allocate_door_row(char *map_row)
