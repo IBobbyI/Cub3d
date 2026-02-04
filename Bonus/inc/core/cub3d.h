@@ -6,7 +6,7 @@
 /*   By: boschwie <boschwie@student.42nice.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/31 17:57:21 by boschwie          #+#    #+#             */
-/*   Updated: 2026/02/03 14:40:18 by boschwie         ###   ########.fr       */
+/*   Updated: 2026/02/04 08:46:31 by boschwie         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,6 +14,7 @@
 # define CUB3D_H
 
 # include <../mlx_linux/mlx.h>
+# include "../libft/includes/libft.h"
 # include <unistd.h>
 
 # include "types.h"
