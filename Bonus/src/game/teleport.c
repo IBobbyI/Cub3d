@@ -6,7 +6,7 @@
 /*   By: boschwie <boschwie@student.42nice.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/01 19:30:00 by rlarbi            #+#    #+#             */
-/*   Updated: 2026/02/04 09:09:44 by boschwie         ###   ########.fr       */
+/*   Updated: 2026/02/04 13:59:33 by boschwie         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -72,7 +72,7 @@ void	check_portal_sound(t_context *ctxt)
 	int			py;
 	static int	was_on_portal = 0;
 
-	if (!str_nstr(ctxt->game->map_info.filename, "end.cub", 7))
+	if (!str_nstr(ctxt->game->map_info.filename, "end.cub", str_len(ctxt->game->map_info.filename)))
 		return ;
 	px = (int)ctxt->player->pos.x;
 	py = (int)ctxt->player->pos.y;
@@ -94,7 +94,7 @@ void	check_teleport(t_context *ctxt)
 	int			py;
 	static int	was_on_portal = 0;
 
-	if (!str_nstr(ctxt->game->map_info.filename, "end.cub", 7))
+	if (!str_nstr(ctxt->game->map_info.filename, "end.cub", str_len(ctxt->game->map_info.filename)))
 		return ;
 	px = (int)ctxt->player->pos.x;
 	py = (int)ctxt->player->pos.y;

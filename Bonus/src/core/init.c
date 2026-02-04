@@ -6,7 +6,7 @@
 /*   By: boschwie <boschwie@student.42nice.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/24 12:19:50 by boschwie          #+#    #+#             */
-/*   Updated: 2026/02/04 09:09:04 by boschwie         ###   ########.fr       */
+/*   Updated: 2026/02/04 13:59:20 by boschwie         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -51,7 +51,7 @@ static void	start_background_music(t_context *ctxt)
 {
 	char	*cmd;
 
-	if (str_nstr(ctxt->game->map_info.filename, "end.cub", 7))
+	if (str_nstr(ctxt->game->map_info.filename, "end.cub", str_len(ctxt->game->map_info.filename)))
 		cmd = "while true; do paplay --volume=65536 assets/sounds/Piano.wav "
 			"2>/dev/null; done";
 	else
@@ -68,7 +68,7 @@ static void	start_background_music(t_context *ctxt)
 
 static void	play_intro_sound(t_context *ctxt)
 {
-	if (!str_nstr(ctxt->game->map_info.filename, "end.cub", 7))
+	if (!str_nstr(ctxt->game->map_info.filename, "end.cub", str_len(ctxt->game->map_info.filename)))
 		return ;
 	ctxt->mlx->intro_sound_pid = fork();
 	if (ctxt->mlx->intro_sound_pid == 0)
